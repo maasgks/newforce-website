@@ -1,0 +1,111 @@
+<!--meta {"title": "Contact Newforce | Services and OpenDhi Product Inquiries", "description": "Tell us what you need delivered. Send an inquiry about Newforce services or the OpenDhi products, or reach our UK and India teams directly.", "path": "/contact", "out": "contact.html", "nav": "contact"} -->
+
+<section class="hero hero--page hero--compact" data-theme="light">
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div>
+        <p class="hero-eyebrow" data-reveal>Contact</p>
+        <h1 class="h1" data-split>Tell us what you need delivered.</h1>
+      </div>
+      <p class="lede" data-reveal data-delay="0.35">Send us the scope, or the problem if the scope is not settled yet. We will come back with an honest view of whether we are the right supplier — and what it would realistically take.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="enquiry" data-theme="light">
+  <div class="wrap contact-grid">
+    <div class="form-card" data-reveal>
+      <p class="eyebrow">Send an inquiry</p>
+      <form id="enqForm" class="form" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label for="f_website">Leave this field blank</label>
+          <input id="f_website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f_name">Your name <span class="req">*</span></label>
+          <input id="f_name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f_org">Organization</label>
+          <input id="f_org" name="organization" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f_email">Email <span class="req">*</span></label>
+          <input id="f_email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f_phone">Phone</label>
+          <input id="f_phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field field--full">
+          <label for="f_need">What is this about?</label>
+          <!-- Values are sent as-is to /contact-submit. The four new values
+               (NetSuite + three products) must be accepted by the server. -->
+          <select id="f_need" name="interest">
+            <option value="">Select one</option>
+            <option value="Staff augmentation">Staff augmentation</option>
+            <option value="BPO solutions">BPO solutions</option>
+            <option value="IT consulting">IT consulting</option>
+            <option value="AI data centers">AI data centers</option>
+            <option value="NetSuite managed services">NetSuite managed services</option>
+            <option value="OpenDhi ADT">OpenDhi ADT</option>
+            <option value="OpenDhi SEL">OpenDhi SEL</option>
+            <option value="OpenDhi ONC">OpenDhi ONC</option>
+            <option value="Partnership or supplier onboarding">Partnership or supplier onboarding</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for="f_msg">Your message <span class="req">*</span></label>
+          <textarea id="f_msg" name="message" required></textarea>
+        </div>
+        <div class="form-foot">
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Send inquiry <span class="ico">{{arrow}}</span></button>
+        </div>
+      </form>
+      <!-- PENDING: company email. When decided, add: "You can also write to us directly at …" -->
+      <p class="form-note">This form sends your inquiry directly to our team. See our <a href="/privacy">Privacy Policy</a> for how inquiries are handled.</p>
+    </div>
+
+    <aside class="contact-side" data-stagger>
+      <div class="block">
+        <span class="k">Direct contact</span>
+        <ul class="phones">
+          <li><a href="tel:+447897019789">+44 78970 19789</a><span>United Kingdom</span></li>
+          <li><a href="tel:+918179490909">+91 81794 90909</a><span>India</span></li>
+        </ul>
+        <!-- PENDING: US number only if confirmed ours and answered; US inquiries email to be decided -->
+        <p class="body mt-s" style="font-size:15px">We are entering the US market. For US inquiries, use the form.</p>
+      </div>
+      <div class="block">
+        <span class="k">Procurement and supplier onboarding</span>
+        <p class="body" style="font-size:15px">If you are running a formal evaluation, tell us in your first message and we will route it straight to the right people with entity details, certification status and commercial terms.</p>
+      </div>
+      <div class="block">
+        <span class="k">Offices · Where we operate from</span>
+        <ul class="ticks">
+          <li><strong>United Kingdom, registered office</strong><br>26 Bow Road, Brooklands, Milton Keynes, MK10 7GN</li>
+          <li><strong>India, delivery center</strong><br>Unit 16, 19th Floor, The Headquarters, Orbit, Knowledge City, Raidurg, Hyderabad 500032</li>
+          <li><strong>Netherlands, office</strong><br>Queens Towers, Delflandlaan 1, 1062 EA Amsterdam</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tight" data-theme="dark">
+  <div class="wrap">
+    <div class="cta-panel cta">
+      <div class="glow" aria-hidden="true"></div>
+      <h2 class="h2" data-split>Not sure which capability you need?</h2>
+      <!-- Changed "which of the four fits" to "which of our services fits": there are now five services plus three products. Logged in PENDING-SIGNOFF.md. -->
+      <p class="lede" data-reveal>Describe the outcome you are trying to reach and we will tell you which of our services fits — or whether none of them do.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn" href="#enquiry" data-magnetic>Send an inquiry <span class="ico">{{arrow}}</span></a>
+      </div>
+    </div>
+  </div>
+</section>

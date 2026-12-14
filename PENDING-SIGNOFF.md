@@ -1,0 +1,99 @@
+# Pending sign-off — Newforce website
+
+These are the points from the draft copy doc ("Newforce website: draft page copy",
+9 Dec 2026) that were **not confirmed** when the site was built. Per the brief, the
+website does not show them as "unconfirmed": each one is either left out or
+replaced with a neutral line (usually a link to the enquiry form). Every spot is
+also marked in the page source with an HTML comment starting `PENDING:`, so a
+search for `PENDING` in `_src/` finds them all.
+
+When a point is confirmed: edit the page in `_src/pages/`, run `python _src/build.py`,
+and tick it off here.
+
+## Do not publish until signed off
+
+| Page | Item | Owner | What the site does now |
+|---|---|---|---|
+| OpenDhi ONC | Every claim on the page needs ONC owner sign-off | Rahul | Page built as drafted, minus the items below |
+| OpenDhi ADT | US trademark check on the name "ADT" before any US-facing use | Deepali | Page built as drafted |
+
+## Contact details
+
+| Item | Owner | What the site does now |
+|---|---|---|
+| Company email (one address) | To be decided | No email shown anywhere. Footer, Contact page, Offices and Home point to the enquiry form instead |
+| US phone +1 972-360-9816 | Confirm ours and answered | Removed (Contact, footer) |
+| UK phone +44 78970 19789 | Confirm ours and answered | **Shown** (it is on the live site today and the doc says "no change") |
+| India phone +91 81794 90909 | Confirm ours and answered | **Shown** (same reason) |
+| Netherlands phone, if any | Avinash | Not shown |
+| US inquiries email | To be decided | "For US inquiries, write to us" links to the form |
+
+## Legal and company details
+
+| Item | Owner | What the site does now |
+|---|---|---|
+| Footer brand line "OpenDhi is the product brand of Newforce." | Avinash to clear wording | Left out of the footer ("Who is who" on Home/About still says OpenDhi is our product brand — that line was not flagged) |
+| India company legal name for CIN U74999MH2018PTC314735 (Open Dhi Private Limited vs Newforce Global Services India Private Limited) | Avinash | India legal line left out of the footer; India row left out of About → "Our companies" |
+| Netherlands company: legal name, KvK number, registered address | Avinash | Left out of footer, About table, Offices card |
+| Other companies on the signed facts sheet (separate Newforce India company, Dhi Hyperlocal Private Limited, ADT Belgium) | Avinash | No rows added |
+
+## About page
+
+| Item | Owner | What the site does now |
+|---|---|---|
+| Headline: new ("A services and products company, built to be audited.") or current | Sada | Uses the new headline |
+| What the company first did | Shrini | Sentence left out of the hero summary |
+| Year Newforce opened in the Netherlands | Avinash | Timeline shows "Europe" instead of a year; hero says "We then opened…" |
+| 2018 for Hyderabad (from the MCA listing) | Avinash | Timeline shows "Delivery" instead of 2018 |
+| Leadership section | Shrini to approve | Not built |
+
+## Product pages
+
+| Item | Owner | What the site does now |
+|---|---|---|
+| ADT immigration scope (countries, permit types) | — | General line only, as drafted |
+| ADT regions / any country count with a named source | Sada, Avinash | Only "operates from our office in the Netherlands" |
+| SEL: which systems can be named (e.g. SAP S/4HANA) | Sada | No systems named |
+| SEL "Where SEL is running today" | Sada | Section left out |
+| ONC flexi-benefit cards are live | Rahul | Shown as drafted (it is also in the hero, title and meta) — **remove all four mentions if not live** |
+| ONC "Live in India today" | Rahul | Section left out |
+| ONC section URL on opendhi.com | — | Links to https://www.opendhi.com/ |
+| ADT dashboard screenshot shows people's names (Meera Iyer, Rajan Kumar, Priya Sharma, Shaun Test1) and the "Dhi Hyperlocal" company switcher | Product owner | Shown as supplied. If these are real people or must not appear, retake the screenshot with demo data |
+| ADT mobile screenshot shows "Tarak" and the Hyderabad office | Product owner | Shown as supplied |
+| SEL hero is now a walkthrough video of the ADT "Hire and Onboard" journey (recorded 9 Dec 2026 on opendhiai.com); the onboarding band below still uses an ADT screen | Sada | Shown on the SEL page. Confirm visitors should see these as SEL, or supply SEL screens |
+| SEL video shows demo names and money: "Anika Shah", "Norrbridge Logistics B.V.", the "Shiv Kumar … Helix Marine … EUR 18,500" prompt chip, €6,500 salary, €10,218 / €9,963 quotes, €119,556 deal, €7,865 deposit | Product owner | Shown as recorded. Copy rules: no client names; check none of these are real clients or people |
+| The live demo itself has three visible bugs (kept out of the video): a chat bubble reading "undefined" at the Working step, "€ -261,038 indicative" in the payroll log, and the first-pay date shown as "Feb 28, 5" | Dev team | Not on the website; fix in the product before demos |
+
+## Home page
+
+| Item | Owner | What the site does now |
+|---|---|---|
+| Four live sections not in the direction doc | Sada | Followed the doc's recommendation: kept "How we engage" after the service tiles; kept "Why Newforce" without point 3; merged "How engagements start" into the Contact block as one line; removed "Operating models" |
+
+## Service pages and Contact (edits beyond the copy doc — please confirm)
+
+| Page | Change | Why |
+|---|---|---|
+| Staff Augmentation | Certification note removed | Doc: keep only if it names the company holding the ISO 27001 certificate (Shrikant) |
+| AI Data Centers | Removed "₹10,371.92 crore over five years" and "widely reported at ₹65 per GPU-hour" | As the doc instructs (Sada to confirm) |
+| AI Data Centers | GPU count kept, with a source link to PIB, 25 March 2026 (PRID 2245069) | Doc: keep the GPU count only with a source link |
+| AI Data Centers | Also removed "several times below commercial cloud pricing" and "Further expansion toward 100,000 GPUs has been announced" | The first depended on the removed price figure; the second is an unsourced count |
+| NetSuite | "one operating model across the group's managed services" → "…across our managed services" | Site rule: no "group" wording. Doc said "no body changes", so please confirm |
+| Contact | "which of the four fits" → "which of our services fits" | There are now five services and three products. Doc said "unchanged", so please confirm |
+| Contact | "Email us directly" button → "Send an inquiry" | No company email yet |
+
+## For the dev team before launch
+
+- **Form topics:** the enquiry form posts to `/contact-submit` exactly as today, but the
+  "What is this about?" list now also sends `NetSuite managed services`, `OpenDhi ADT`,
+  `OpenDhi SEL` and `OpenDhi ONC`. Check the server accepts these values.
+- **Logo:** added (colour + white versions, from the files supplied on 9 Dec). The logo's
+  tagline reads "powered by Dhi" — ownership-style wording the copy rules remove elsewhere.
+  Sada to confirm this is the logo version to use.
+- **Social share image:** copy `og-newforce.png` from the current site into `assets/img/`.
+- **Privacy, Terms, Accessibility pages** are linked but not part of this build; keep the
+  existing ones.
+
+## Office locator (home + about "Where we are")
+- Office hours are assumed to be Mon–Fri 09:00–18:00 local for UK, Netherlands and India. They drive the "Open now / Closed" badges and the working-hours overlap strip. Confirm real hours (and public holidays are not handled). Edit `data-open` / `data-close` in `_src/partials/pv-offices.html` (generated by the offices script).
+- One-line descriptions per office ("Company registration and contracts", "Our base for work in Europe", "Product and delivery teams") come from the existing Offices page copy; confirm.
