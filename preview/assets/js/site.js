@@ -650,7 +650,7 @@
   }
 })();
 
-/* ADT and SEL illustrations: each is drawn on a 1200x615 stage and scaled to cover its box, so text stays sharp.
+/* ADT and SEL illustrations: each is drawn on a fixed stage (1200x615 unless data-w/data-h say otherwise) and scaled to cover its box, so text stays sharp.
    Below 520px the box switches to a stacked layout on a 560px stage and grows to fit it. */
 (function () {
   var boxes = Array.prototype.slice.call(document.querySelectorAll(".adti"));
@@ -660,15 +660,16 @@
     var host = b.parentElement, w = host.clientWidth;
     if (!w) return;
     var stage = b.firstElementChild;
-    if (w < NARROW) {
+    if (w < (+b.getAttribute("data-narrow") || NARROW)) {
       b.classList.add("is-narrow"); host.classList.add("adti-host-narrow");
       var s = w / NW;
       b.style.setProperty("--as", s); b.style.setProperty("--ax", "0px"); b.style.setProperty("--ay", "0px");
       b.style.height = Math.ceil(stage.offsetHeight * s) + "px";
     } else {
       b.classList.remove("is-narrow"); host.classList.remove("adti-host-narrow"); b.style.height = "";
-      var h = host.clientHeight, s2 = Math.max(w / 1200, h / 615);
-      b.style.setProperty("--as", s2); b.style.setProperty("--ax", ((w - 1200 * s2) / 2) + "px"); b.style.setProperty("--ay", ((h - 615 * s2) / 2) + "px");
+      var SW = +b.getAttribute("data-w") || 1200, SH = +b.getAttribute("data-h") || 615, h = host.clientHeight;
+      var s2 = b.getAttribute("data-fit") === "contain" ? Math.min(w / SW, h / SH) : Math.max(w / SW, h / SH);
+      b.style.setProperty("--as", s2); b.style.setProperty("--ax", ((w - SW * s2) / 2) + "px"); b.style.setProperty("--ay", ((h - SH * s2) / 2) + "px");
     }
   }
   function all() { boxes.forEach(fit); }

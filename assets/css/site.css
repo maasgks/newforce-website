@@ -1129,27 +1129,27 @@ html.reduced .story-art .drive--rtl { transform: translateX(-110px); }
 .adti .ai-card{transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s ease}
 .adti .ai-flow .ai-card:nth-of-type(2){transition-delay:.05s}.adti .ai-flow .ai-card:nth-of-type(3){transition-delay:.1s}
 .adti .ai-arrow{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-:is(.feat:hover,.fv-art:hover,.feat:focus-within) .adti .ai-glow{opacity:1;transform:scale(1.12)}
-:is(.feat:hover,.fv-art:hover,.feat:focus-within) .adti .ai-card{transform:translateY(-8px);box-shadow:0 44px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
-:is(.feat:hover,.fv-art:hover,.feat:focus-within) .adti .ai-float{transform:translate(10px,-16px)}
-:is(.feat:hover,.fv-art:hover) .adti .ai-arrow{transform:translateX(4px)}
-:is(.feat:hover,.fv-art:hover) .adti .ai-dash{animation:ai-march .6s linear infinite}
+:is(.feat:hover,.fv-art:hover,.pcard:hover,.feat:focus-within) .adti .ai-glow{opacity:1;transform:scale(1.12)}
+:is(.feat:hover,.fv-art:hover,.pcard:hover,.feat:focus-within) .adti .ai-card{transform:translateY(-8px);box-shadow:0 44px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+:is(.feat:hover,.fv-art:hover,.pcard:hover,.feat:focus-within) .adti .ai-float{transform:translate(10px,-16px)}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-arrow{transform:translateX(4px)}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-dash{animation:ai-march .6s linear infinite}
 @keyframes ai-march{to{stroke-dashoffset:-12}}
-:is(.feat:hover,.fv-art:hover) .adti .ai-ring{animation:ai-ring 1.3s cubic-bezier(.2,.8,.2,1) both}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-ring{animation:ai-ring 1.3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ai-ring{from{stroke-dasharray:0 999}}
-:is(.feat:hover,.fv-art:hover) .adti .ai-now{animation:ai-pulse 1.2s ease-out infinite}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-now{animation:ai-pulse 1.2s ease-out infinite}
 @keyframes ai-pulse{0%{box-shadow:0 0 0 0 rgba(47,127,214,.45)}100%{box-shadow:0 0 0 14px rgba(47,127,214,0)}}
-:is(.feat:hover,.fv-art:hover) .adti .ai-li .ai-chk,:is(.feat:hover,.fv-art:hover) .adti .ai-step .ai-chk{animation:ai-pop .5s cubic-bezier(.3,1.6,.5,1) both}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-li .ai-chk,:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-step .ai-chk{animation:ai-pop .5s cubic-bezier(.3,1.6,.5,1) both}
 .adti .ai-li:nth-of-type(2) .ai-chk,.adti .ai-step:nth-of-type(2) .ai-chk{animation-delay:.08s}
 .adti .ai-li:nth-of-type(3) .ai-chk,.adti .ai-step:nth-of-type(3) .ai-chk{animation-delay:.16s}
 .adti .ai-li:nth-of-type(4) .ai-chk,.adti .ai-step:nth-of-type(4) .ai-chk{animation-delay:.24s}
 @keyframes ai-pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
 .adti .ai-chip i{transition:transform .3s}
-:is(.feat:hover,.fv-art:hover) .adti .ai-a i{animation:ai-blink 1s ease-in-out infinite}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-a i{animation:ai-blink 1s ease-in-out infinite}
 @keyframes ai-blink{50%{opacity:.25;transform:scale(1.4)}}
-:is(.feat:hover,.fv-art:hover) .adti .ai-tr{animation:ai-row .6s cubic-bezier(.2,.8,.2,1) both}
-:is(.feat:hover,.fv-art:hover) .adti .ai-tr:nth-of-type(2){animation-delay:.05s}:is(.feat:hover,.fv-art:hover) .adti .ai-tr:nth-of-type(3){animation-delay:.1s}
-:is(.feat:hover,.fv-art:hover) .adti .ai-tr:nth-of-type(4){animation-delay:.15s}:is(.feat:hover,.fv-art:hover) .adti .ai-tr:nth-of-type(5){animation-delay:.2s}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-tr{animation:ai-row .6s cubic-bezier(.2,.8,.2,1) both}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-tr:nth-of-type(2){animation-delay:.05s}:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-tr:nth-of-type(3){animation-delay:.1s}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-tr:nth-of-type(4){animation-delay:.15s}:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-tr:nth-of-type(5){animation-delay:.2s}
 @keyframes ai-row{from{opacity:.2;transform:translateX(-10px)}}
 @media (prefers-reduced-motion: reduce){.adti *{animation:none!important;transition:none!important}}
 /* Feature cards: CSS transitions stay off while GSAP reveals them (site.js) */
@@ -1158,7 +1158,7 @@ html.reduced .story-art .drive--rtl { transform: translateX(-110px); }
 .adti .ai-tile{flex:1;background:#f7f5f1;border-radius:16px;padding:18px 20px}
 .adti .ai-time{width:62px;font-size:18px;font-weight:600;color:#6b6862;font-variant-numeric:tabular-nums}
 .adti .ai-ev{padding:18px 0}
-:is(.feat:hover,.fv-art:hover) .adti .ai-hub{box-shadow:0 0 0 8px rgba(242,138,26,.12),0 30px 60px rgba(0,0,0,.5)}
+:is(.feat:hover,.fv-art:hover,.pcard:hover) .adti .ai-hub{box-shadow:0 0 0 8px rgba(242,138,26,.12),0 30px 60px rgba(0,0,0,.5)}
 
 /* Illustrations on phones: below 520px the cards stack in one column, drawn on a 560px-wide stage, so the text stays readable */
 .adti.is-narrow{position:relative;inset:auto;display:block}
@@ -1198,3 +1198,10 @@ html.reduced .story-art .drive--rtl { transform: translateX(-110px); }
   .showcase .shot-frame { overflow: hidden; }
   .showcase img { width: 175%; max-width: none; margin-left: -37.5%; }   /* zoom to the middle of the screen on phones */
 }
+
+.adti-stage{width:var(--sw,1200px);height:var(--sh,615px)}
+.adti.is-narrow .ai-trio{position:relative!important;left:auto!important;top:auto!important;width:100%!important}
+.adti.is-narrow .ai-trio .ai-card{width:auto!important;flex:1 1 0;min-width:0}
+.pcard .media:has(.adti){background:#0f0e12}
+.adti .ai-trio .ai-card{position:relative}
+@media (max-width: 1100px) { .pcards { grid-template-columns: 1fr; } .pcard .media { aspect-ratio: 16 / 10; } }   /* product cards: one per row until there is room for three readable illustrations */
