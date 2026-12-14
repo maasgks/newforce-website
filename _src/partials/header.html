@@ -66,27 +66,43 @@
 </header>
 
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
-  <details>
-    <summary>Services</summary>
-    <ul>
-      <li><a href="/staff-augmentation">Staff Augmentation<small>Specialists who join your team</small></a></li>
-      <li><a href="/bpo-solutions">BPO Solutions<small>Back-office operations and GCC</small></a></li>
-      <li><a href="/it-consulting">IT Consulting<small>Enterprise and cloud implementation</small></a></li>
-      <li><a href="/ai-data-centers">AI Data Centers<small>Infrastructure implementation and staffing</small></a></li>
-      <li><a href="/netsuite-services">NetSuite Managed Services<small>Operations, staffing and assurance</small></a></li>
-    </ul>
-  </details>
-  <details>
-    <summary>Products</summary>
-    <ul>
-      <li><a href="/products/opendhi-adt">OpenDhi ADT<small>Hire, pay and manage people across countries</small></a></li>
-      <li><a href="/products/opendhi-sel">OpenDhi SEL<small>Single Enterprise Landscape</small></a></li>
-      <li><a href="/products/opendhi-onc">OpenDhi ONC<small>Online Nearby Commerce</small></a></li>
-    </ul>
-  </details>
-  <a class="m-link" href="/about">About</a>
-  <a class="m-link" href="/offices">Offices</a>
-  <a class="m-link" href="/contact">Contact</a>
-  <a class="btn" href="/contact#enquiry">Talk to us <span class="ico">{{arrow}}</span></a>
-  <a class="m-careers" href="https://www.newforceltd.com/in/jobs" rel="noopener">Careers ↗</a>
+  <div class="mm-stack" data-at="root">
+    <div class="mm-panel mm-root" data-panel="root">
+      <ul class="mm-rows">
+        <li><button type="button" data-go="svc" aria-controls="mm-svc" aria-expanded="false">Services <i aria-hidden="true">{{chev}}</i></button></li>
+        <li><button type="button" data-go="prd" aria-controls="mm-prd" aria-expanded="false">Products <i aria-hidden="true">{{chev}}</i></button></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/offices">Offices</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <div class="mm-meta">
+        <a class="mm-careers" href="https://www.newforceltd.com/in/jobs" rel="noopener">Careers {{ext}}</a>
+        <p class="mm-call"><a href="tel:+447897019789">+44 78970 19789</a> <span>UK</span></p>
+        <p class="mm-call"><a href="tel:+918179490909">+91 81794 90909</a> <span>India</span></p>
+      </div>
+    </div>
+    <div class="mm-panel mm-sub" id="mm-svc" data-panel="svc" aria-label="Services">
+      <button class="mm-back" type="button" data-back><span aria-hidden="true">←</span> Back</button>
+      <p class="mm-title">Services</p>
+      <ul class="mm-sublist">
+        <li><a href="/staff-augmentation"><span><b>Staff Augmentation</b><small>Specialists who join your team</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+        <li><a href="/bpo-solutions"><span><b>BPO Solutions</b><small>Back-office operations and GCC</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+        <li><a href="/it-consulting"><span><b>IT Consulting</b><small>Enterprise and cloud implementation</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+        <li><a href="/ai-data-centers"><span><b>AI Data Centers</b><small>Infrastructure implementation and staffing</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+        <li><a href="/netsuite-services"><span><b>NetSuite Managed Services</b><small>Operations, staffing and assurance</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+      </ul>
+    </div>
+    <div class="mm-panel mm-sub" id="mm-prd" data-panel="prd" aria-label="OpenDhi products">
+      <button class="mm-back" type="button" data-back><span aria-hidden="true">←</span> Back</button>
+      <p class="mm-title">OpenDhi products</p>
+      <ul class="mm-sublist">
+        <li><a href="/products/opendhi-adt"><span><b>OpenDhi ADT</b><small>Hire, pay and manage people across countries</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+        <li><a href="/products/opendhi-sel"><span><b>OpenDhi SEL</b><small>Business journeys across your systems</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+        <li><a href="/products/opendhi-onc"><span><b>OpenDhi ONC</b><small>Benefits, expenses and local commerce</small></span><i aria-hidden="true">{{arrow}}</i></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mm-foot">
+    <a class="btn" href="/contact#enquiry">Talk to us <span class="ico">{{arrow}}</span></a>
+  </div>
 </div>

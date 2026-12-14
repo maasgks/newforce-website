@@ -16,58 +16,61 @@
 
 <section class="section" id="enquiry" data-theme="light">
   <div class="wrap contact-grid">
-    <div class="form-card" data-reveal>
-      <p class="eyebrow">Send an inquiry</p>
-      <form id="enqForm" class="form" novalidate>
+    <div class="form-card fx" data-reveal>
+      <div class="fx-head">
+        <p class="eyebrow">Send an inquiry</p>
+        <h2 class="fx-title">Tell us what you need.</h2>
+        <p class="fx-sub">Three short steps. Fields marked <span class="req">*</span> are required.</p>
+      </div>
+      <form id="enqForm" class="fx-form" novalidate>
         <div class="hp" aria-hidden="true">
           <label for="f_website">Leave this field blank</label>
           <input id="f_website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <div class="field">
-          <label for="f_name">Your name <span class="req">*</span></label>
-          <input id="f_name" name="name" type="text" autocomplete="name" required>
+        <!-- Values are sent as-is to /contact-submit as "interest". The four newer values
+             (NetSuite + three products) must be accepted by the server. -->
+        <fieldset class="fx-step">
+          <legend><span class="fx-n">01</span>What is this about?</legend>
+          <div class="fx-group" role="group" aria-label="Services">
+            <p class="fx-glabel" aria-hidden="true">Services</p>
+            <div class="fx-chips"><label class="fx-chip"><input type="radio" name="interest" value="Staff augmentation"><span>Staff augmentation</span></label><label class="fx-chip"><input type="radio" name="interest" value="BPO solutions"><span>BPO solutions</span></label><label class="fx-chip"><input type="radio" name="interest" value="IT consulting"><span>IT consulting</span></label><label class="fx-chip"><input type="radio" name="interest" value="AI data centers"><span>AI data centers</span></label><label class="fx-chip"><input type="radio" name="interest" value="NetSuite managed services"><span>NetSuite managed services</span></label></div>
+          </div>
+          <div class="fx-group" role="group" aria-label="OpenDhi products">
+            <p class="fx-glabel" aria-hidden="true">OpenDhi products</p>
+            <div class="fx-chips"><label class="fx-chip"><input type="radio" name="interest" value="OpenDhi ADT"><span>OpenDhi ADT</span></label><label class="fx-chip"><input type="radio" name="interest" value="OpenDhi SEL"><span>OpenDhi SEL</span></label><label class="fx-chip"><input type="radio" name="interest" value="OpenDhi ONC"><span>OpenDhi ONC</span></label></div>
+          </div>
+          <div class="fx-group" role="group" aria-label="Other">
+            <p class="fx-glabel" aria-hidden="true">Other</p>
+            <div class="fx-chips"><label class="fx-chip"><input type="radio" name="interest" value="Partnership or supplier onboarding"><span>Partnership or supplier onboarding</span></label><label class="fx-chip"><input type="radio" name="interest" value="Something else"><span>Something else</span></label></div>
+          </div>
+        </fieldset>
+        <fieldset class="fx-step">
+          <legend><span class="fx-n">02</span>How can we reach you?</legend>
+          <div class="fx-grid">
+            <div class="fx-field"><input id="f_name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="e_name"><label for="f_name">Your name <span class="req">*</span></label><p class="fx-err" id="e_name">Add your name.</p></div>
+            <div class="fx-field"><input id="f_email" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required aria-describedby="e_email"><label for="f_email">Work email <span class="req">*</span></label><p class="fx-err" id="e_email">Enter a valid email address.</p></div>
+            <div class="fx-field"><input id="f_org" name="organization" type="text" autocomplete="organization" placeholder=" "><label for="f_org">Organization</label></div>
+            <div class="fx-field"><input id="f_phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" "><label for="f_phone">Phone <span class="opt">optional</span></label></div>
+          </div>
+        </fieldset>
+        <fieldset class="fx-step">
+          <legend><span class="fx-n">03</span>What do you need?</legend>
+          <div class="fx-field fx-field--area"><textarea id="f_msg" name="message" rows="5" placeholder=" " required aria-describedby="h_msg e_msg"></textarea><label for="f_msg">Your message <span class="req">*</span></label><p class="fx-err" id="e_msg">Add a short message.</p></div>
+          <p class="fx-hint" id="h_msg"><span>The role, process or product you are looking at, and roughly when you need it.</span><span class="fx-count" aria-hidden="true">0</span></p>
+        </fieldset>
+        <div class="fx-foot">
+          <!-- PENDING: company email. When decided, add: "You can also write to us directly at …" -->
+          <p class="fx-legal">This form sends your inquiry directly to our team. See our <a href="/privacy">Privacy Policy</a> for how inquiries are handled.</p>
+          <button class="btn fx-submit" type="submit">Send inquiry <span class="ico">{{arrow}}</span></button>
         </div>
-        <div class="field">
-          <label for="f_org">Organization</label>
-          <input id="f_org" name="organization" type="text" autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f_email">Email <span class="req">*</span></label>
-          <input id="f_email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="f_phone">Phone</label>
-          <input id="f_phone" name="phone" type="tel" autocomplete="tel">
-        </div>
-        <div class="field field--full">
-          <label for="f_need">What is this about?</label>
-          <!-- Values are sent as-is to /contact-submit. The four new values
-               (NetSuite + three products) must be accepted by the server. -->
-          <select id="f_need" name="interest">
-            <option value="">Select one</option>
-            <option value="Staff augmentation">Staff augmentation</option>
-            <option value="BPO solutions">BPO solutions</option>
-            <option value="IT consulting">IT consulting</option>
-            <option value="AI data centers">AI data centers</option>
-            <option value="NetSuite managed services">NetSuite managed services</option>
-            <option value="OpenDhi ADT">OpenDhi ADT</option>
-            <option value="OpenDhi SEL">OpenDhi SEL</option>
-            <option value="OpenDhi ONC">OpenDhi ONC</option>
-            <option value="Partnership or supplier onboarding">Partnership or supplier onboarding</option>
-            <option value="Something else">Something else</option>
-          </select>
-        </div>
-        <div class="field field--full">
-          <label for="f_msg">Your message <span class="req">*</span></label>
-          <textarea id="f_msg" name="message" required></textarea>
-        </div>
-        <div class="form-foot">
-          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-          <button class="btn" type="submit">Send inquiry <span class="ico">{{arrow}}</span></button>
-        </div>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
       </form>
-      <!-- PENDING: company email. When decided, add: "You can also write to us directly at …" -->
-      <p class="form-note">This form sends your inquiry directly to our team. See our <a href="/privacy">Privacy Policy</a> for how inquiries are handled.</p>
+      <div class="fx-done" hidden tabindex="-1">
+        <span class="fx-done-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3 class="fx-done-t">Thank you<span data-name></span>.</h3>
+        <p class="fx-done-p">Your inquiry has reached our team and we will reply shortly.</p>
+        <button class="btn btn--ghost" type="button" data-again>Send another inquiry <span class="ico">{{arrow}}</span></button>
+      </div>
     </div>
 
     <aside class="contact-side" data-stagger>

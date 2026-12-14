@@ -128,6 +128,30 @@
       burger.addEventListener("click", function () { setOpen(burger.getAttribute("aria-expanded") !== "true"); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); burger.focus(); } });
       $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+
+      // Services and Products open as their own panel; Back returns to the main list
+      var stack = $(".mm-stack", menu);
+      var goTo = function (key, focusEl) {
+        if (!stack) return;
+        stack.setAttribute("data-at", key);
+        $$("[data-go]", menu).forEach(function (b) { b.setAttribute("aria-expanded", b.getAttribute("data-go") === key ? "true" : "false"); });
+        if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, 60);
+      };
+      $$("[data-go]", menu).forEach(function (b) {
+        b.addEventListener("click", function () { var k = b.getAttribute("data-go"); goTo(k, $("#mm-" + k + " .mm-back", menu)); });
+      });
+      $$("[data-back]", menu).forEach(function (b) {
+        b.addEventListener("click", function () { var from = stack.getAttribute("data-at"); goTo("root", $('[data-go="' + from + '"]', menu)); });
+      });
+      burger.addEventListener("click", function () { if (burger.getAttribute("aria-expanded") === "false") setTimeout(function () { goTo("root"); }, 600); });
+      // mark the page you are on
+      var here = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/$/, "") || "/";
+      $$("a", menu).forEach(function (a) {
+        var h = (a.getAttribute("href") || "").split("#")[0].replace(/\.html$/, "").replace(/^\.\//, "");
+        if (!h || /^(https?:|tel:)/.test(h)) return;
+        var hh = h.replace(/^(\.\.\/)+/, "/"); if (hh.charAt(0) !== "/") hh = "/" + hh;
+        if (here === hh || (hh !== "/" && here.slice(-hh.length) === hh)) a.setAttribute("aria-current", "page");
+      });
     }
   })();
 
@@ -427,10 +451,16 @@
 
     // Preselect the topic when arriving from a "Request a demo" link (?topic=…)
     var topic = new URLSearchParams(location.search).get("topic");
-    var need = document.getElementById("f_need");
-    if (topic && need) {
-      $$("option", need).forEach(function (o) { if (o.value === topic) need.value = topic; });
-    }
+    var radios = $$('input[name="interest"]', f);
+    if (topic) radios.forEach(function (r) { if (r.value === topic) r.checked = true; });
+    var interest = function () { var r = radios.filter(function (x) { return x.checked; })[0]; return r ? r.value : ""; };
+
+    // Message length shown under the box; errors clear as soon as the field is edited
+    var msgEl = document.getElementById("f_msg"), count = $(".fx-count", f);
+    var upd = function () { if (count && msgEl) count.textContent = msgEl.value.trim().length + " characters"; };
+    if (msgEl) { msgEl.addEventListener("input", upd); upd(); }
+    $$("input, textarea", f).forEach(function (el) { el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); }); });
+    var card = f.closest(".fx"), done = card && $(".fx-done", card);
 
     var shownAt = performance.now(), inFlight = false;
     var status = document.getElementById("formStatus");
@@ -454,7 +484,9 @@
       $$("[aria-invalid]", f).forEach(function (el) { el.removeAttribute("aria-invalid"); });
       if (!name || !mail || !msg) {
         say("Add your name, email and a short message, then send again.", "error");
-        [["f_name", name], ["f_email", mail], ["f_msg", msg]].forEach(function (p) { if (!p[1]) document.getElementById(p[0]).setAttribute("aria-invalid", "true"); });
+        var first = null;
+        [["f_name", name], ["f_email", mail], ["f_msg", msg]].forEach(function (p) { if (!p[1]) { var el = document.getElementById(p[0]); el.setAttribute("aria-invalid", "true"); first = first || el; } });
+        if (first) first.focus();
         return;
       }
       if (!emailOk(mail)) {
@@ -473,7 +505,7 @@
       body.set("organization", val("f_org"));
       body.set("email", mail);
       body.set("phone", val("f_phone"));
-      body.set("interest", val("f_need"));
+      body.set("interest", interest());
       body.set("message", msg);
       body.set("website", val("f_website")); // honeypot
       body.set("elapsed", ((performance.now() - shownAt) / 1000).toFixed(1));
@@ -487,8 +519,12 @@
         return res.json().catch(function () { return { status: 0 }; }).then(function (data) { return { ok: res.ok, data: data }; });
       }).then(function (r) {
         if (r.ok && r.data.status === 1) {
-          f.reset();
+          f.reset(); upd();
           say("Thank you. Your inquiry has reached our team and we will reply shortly.", "ok");
+          if (done) {
+            var nm = $("[data-name]", done); if (nm) nm.textContent = name ? ", " + name.split(" ")[0] : "";
+            f.hidden = true; done.hidden = false; done.focus();
+          }
         } else {
           say((r.data && r.data.error) || "We couldn't send that just now. Please try again in a moment.", "error");
         }
@@ -499,6 +535,8 @@
         if (submit) submit.disabled = false;
       });
     });
+    var again = done && $("[data-again]", done);
+    if (again) again.addEventListener("click", function () { done.hidden = true; f.hidden = false; say(""); var n = document.getElementById("f_name"); if (n) n.focus(); });
   })();
 
   /* Our story line (About) ---------------------------------------------
@@ -515,7 +553,8 @@
     var line = document.createElementNS(NS, "path"); line.setAttribute("class", "swirl-line");
     var halo = document.createElementNS(NS, "circle"); halo.setAttribute("class", "swirl-halo"); halo.setAttribute("r", "12");
     var head = document.createElementNS(NS, "circle"); head.setAttribute("class", "swirl-head"); head.setAttribute("r", "5");
-    [ghost, line, halo, head].forEach(function (n) { svg.appendChild(n); });
+    var scratch = document.createElementNS(NS, "path"); scratch.setAttribute("fill", "none"); scratch.setAttribute("stroke", "none");
+    [ghost, line, halo, head, scratch].forEach(function (n) { svg.appendChild(n); });
     main.appendChild(svg);
 
     var items = $$(".story-item", list), dots = $$(".story-dot", list);
@@ -586,54 +625,85 @@
       }
 
       ghost.setAttribute("d", d); line.setAttribute("d", d);
-      total = line.getTotalLength();
-      line.style.strokeDasharray = total + " " + total;
+      // Walk the path once and keep the points: [length, x, y]. Measuring the path is slow in browsers,
+      // so nothing below (dot positions, the scroll-driven head) measures it again.
       samples = [];
-      for (var L = 0; L <= total; L += 8) samples.push([L, line.getPointAtLength(L).y]);
+      var STEP = 12;
+      // Measure each curve on its own: one lookup on the full page-long path re-walks it from the start.
+      var tok = d.match(/[MCA]|-?[\d.]+(?:e-?\d+)?/g), segs = [], cx = 0, cy = 0, ii = 0;
+      while (ii < tok.length) {
+        var cmd = tok[ii++], cnt = cmd === "M" ? 2 : cmd === "C" ? 6 : 7, nums = tok.slice(ii, ii + cnt); ii += cnt;
+        if (cmd !== "M") segs.push("M" + cx + " " + cy + " " + cmd + nums.join(" "));
+        cx = nums[cnt - 2]; cy = nums[cnt - 1];
+      }
+      scratch.setAttribute("d", segs[0] || d);
+      var acc = 0, next = 0;
+      segs.forEach(function (sd) {
+        scratch.setAttribute("d", sd);
+        var sl = scratch.getTotalLength();
+        for (; next <= acc + sl; next += STEP) { var q = scratch.getPointAtLength(next - acc); samples.push([next, q.x, q.y]); }
+        acc += sl;
+      });
+      total = acc;
+      line.style.strokeDasharray = total + " " + total;
+      var qe = scratch.getPointAtLength(scratch.getTotalLength()); samples.push([total, qe.x, qe.y]);
       dotAt = pts.map(function (p) {
         var best = 0, bd = Infinity;
         for (var j = 0; j < samples.length; j++) {
-          var q = line.getPointAtLength(samples[j][0]), dd = (q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y);
+          var sx = samples[j][1] - p.x, sy = samples[j][2] - p.y, dd = sx * sx + sy * sy;
           if (dd < bd) { bd = dd; best = samples[j][0]; }
-          if (samples[j][1] > p.y + 60) break;
+          if (samples[j][2] > p.y + 60 && bd < 400) break;
         }
         return best;
       });
+      lastDrawn = -1; sy = window.scrollY;
       paint();
     }
 
+    var vh = window.innerHeight, sy = window.scrollY, lastDrawn = -1;
+    window.addEventListener("resize", function () { vh = window.innerHeight; });
     function paint() {
       if (!total) return;
-      var drawn;
-      if (reduced) drawn = total;
-      else {
-        var target = window.scrollY + window.innerHeight * 0.66 - mainTop;
-        drawn = 0;
-        for (var j = 0; j < samples.length; j++) { if (samples[j][1] > target) break; drawn = samples[j][0]; }
+      var drawn = total, j = samples.length;
+      if (!reduced) {
+        var target = sy + vh * 0.66 - mainTop, lo = 0, hi = samples.length;
+        while (lo < hi) { var mid = (lo + hi) >> 1; if (samples[mid][2] > target) hi = mid; else lo = mid + 1; }
+        j = lo; drawn = j ? samples[j - 1][0] : 0;
       }
+      if (drawn === lastDrawn) return;
+      lastDrawn = drawn;
       line.style.strokeDashoffset = String(total - drawn);
       var showHead = !reduced && drawn > 0 && drawn < total - 1;
       head.style.display = halo.style.display = showHead ? "" : "none";
       if (showHead) {
-        var p = line.getPointAtLength(drawn);
-        head.setAttribute("cx", p.x); head.setAttribute("cy", p.y);
-        halo.setAttribute("cx", p.x); halo.setAttribute("cy", p.y);
+        var s0 = samples[j - 1];
+        head.setAttribute("cx", s0[1]); head.setAttribute("cy", s0[2]);
+        halo.setAttribute("cx", s0[1]); halo.setAttribute("cy", s0[2]);
       }
-      items.forEach(function (it, i) { it.classList.toggle("is-lit", !it.classList.contains("is-now") && drawn >= dotAt[i] - 2); });
+      items.forEach(function (it, i) {
+        var lit = !it.classList.contains("is-now") && drawn >= dotAt[i] - 2;
+        if (it.classList.contains("is-lit") !== lit) it.classList.toggle("is-lit", lit);
+      });
     }
 
     var queued = false;
     window.addEventListener("scroll", function () {
+      sy = window.scrollY;   // read here, while layout is clean; reading it inside the frame forces a re-layout
       if (queued) return; queued = true;
       requestAnimationFrame(function () { queued = false; paint(); });
     }, { passive: true });
-    var t;
-    var rebuild = function () { clearTimeout(t); t = setTimeout(build, 120); };
+    var t, lastKey = "";
+    var buildIfChanged = function () {
+      var key = main.clientWidth + "x" + main.scrollHeight;
+      if (key === lastKey) return;
+      lastKey = key; build();
+    };
+    var rebuild = function () { clearTimeout(t); t = setTimeout(buildIfChanged, 200); };
     window.addEventListener("resize", rebuild);
     window.addEventListener("load", rebuild);
     if ("ResizeObserver" in window) new ResizeObserver(rebuild).observe(main);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
-    build();
+    rebuild();
   })();
 
   // Recalculate trigger positions once fonts and images have loaded
@@ -660,7 +730,8 @@
     var host = b.parentElement, w = host.clientWidth;
     if (!w) return;
     var stage = b.firstElementChild;
-    if (w < (+b.getAttribute("data-narrow") || NARROW)) {
+    var nAttr = b.getAttribute("data-narrow");
+    if (w < (nAttr !== null ? +nAttr : NARROW)) {
       b.classList.add("is-narrow"); host.classList.add("adti-host-narrow");
       var s = w / NW;
       b.style.setProperty("--as", s); b.style.setProperty("--ax", "0px"); b.style.setProperty("--ay", "0px");
@@ -670,6 +741,7 @@
       b.classList.remove("is-narrow"); host.classList.remove("adti-host-narrow"); b.style.height = ""; b._h = 0;
       var SW = +b.getAttribute("data-w") || 1200, SH = +b.getAttribute("data-h") || 615, h = host.clientHeight;
       var s2 = b.getAttribute("data-fit") === "contain" ? Math.min(w / SW, h / SH) : Math.max(w / SW, h / SH);
+      var cap = +b.getAttribute("data-max"); if (cap && s2 > cap) s2 = cap;
       b.style.setProperty("--as", s2); b.style.setProperty("--ax", ((w - SW * s2) / 2) + "px"); b.style.setProperty("--ay", ((h - SH * s2) / 2) + "px");
     }
   }
