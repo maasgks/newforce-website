@@ -664,16 +664,41 @@
       b.classList.add("is-narrow"); host.classList.add("adti-host-narrow");
       var s = w / NW;
       b.style.setProperty("--as", s); b.style.setProperty("--ax", "0px"); b.style.setProperty("--ay", "0px");
-      b.style.height = Math.ceil(stage.offsetHeight * s) + "px";
+      b._h = Math.ceil(stage.offsetHeight * s);
+      b.style.height = b._h + "px";
     } else {
-      b.classList.remove("is-narrow"); host.classList.remove("adti-host-narrow"); b.style.height = "";
+      b.classList.remove("is-narrow"); host.classList.remove("adti-host-narrow"); b.style.height = ""; b._h = 0;
       var SW = +b.getAttribute("data-w") || 1200, SH = +b.getAttribute("data-h") || 615, h = host.clientHeight;
       var s2 = b.getAttribute("data-fit") === "contain" ? Math.min(w / SW, h / SH) : Math.max(w / SW, h / SH);
       b.style.setProperty("--as", s2); b.style.setProperty("--ax", ((w - SW * s2) / 2) + "px"); b.style.setProperty("--ay", ((h - SH * s2) / 2) + "px");
     }
   }
-  function all() { boxes.forEach(fit); }
-  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { var b = e.target.querySelector(".adti"); if (b) fit(b); }); }); boxes.forEach(function (b) { ro.observe(b.parentElement); }); }
+  /* Stacked illustrations that sit side by side in one row take the height of the tallest,
+     with the shorter ones centred, so the cards' text always starts on the same line. */
+  var eqQueued = false, eqIds = 0;
+  function equalize() {
+    eqQueued = false;
+    var rows = {};
+    boxes.forEach(function (b) {
+      if (!b._h) return;
+      var item = b.parentElement.parentElement;            // the card in the grid
+      var grid = item.parentElement; if (!grid) return;
+      if (!grid._eqid) grid._eqid = ++eqIds;
+      var key = grid._eqid + ":" + item.offsetTop;
+      (rows[key] = rows[key] || []).push(b);
+    });
+    Object.keys(rows).forEach(function (k) {
+      var g = rows[k], max = 0;
+      g.forEach(function (b) { max = Math.max(max, b._h); });
+      g.forEach(function (b) {
+        b.style.height = (g.length > 1 ? max : b._h) + "px";
+        b.style.setProperty("--ay", (g.length > 1 ? (max - b._h) / 2 : 0) + "px");
+      });
+    });
+  }
+  function queueEq() { if (!eqQueued) { eqQueued = true; requestAnimationFrame(equalize); } }
+  function all() { boxes.forEach(fit); queueEq(); }
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { var b = e.target.querySelector(".adti"); if (b) fit(b); }); queueEq(); }); boxes.forEach(function (b) { ro.observe(b.parentElement); }); }
   window.addEventListener("resize", all);
   window.addEventListener("load", all);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
