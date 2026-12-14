@@ -1321,3 +1321,36 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
 }
 @media (prefers-reduced-motion: reduce) { .fx-field label, .fx-chip span { transition: none; } .fx-done-ic { animation: none; } }
 @media (max-width: 400px) { .btn { white-space: normal; height: auto; min-height: var(--h); padding-top: 7px; padding-bottom: 7px; line-height: 1.2; text-align: left; } .btn .ico { flex: none; } }   /* long button labels wrap instead of being cut on small phones */
+
+/* Contact form, compact pass: one topic row, slimmer fields, a message box that grows, optional timing */
+.fx-head { margin-bottom: 20px; }
+.fx-title { font-size: clamp(1.5rem, 2.3vw, 2rem); margin-top: 8px; }
+.fx-sub { font-size: 14.5px; margin-top: 8px; }
+.fx-form { gap: 14px; }
+.fx-row { border: 0; padding: 0; margin: 0 0 4px; min-width: 0; }
+.fx-lbl { padding: 0; margin-bottom: 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fx-lbl .opt { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 12px; margin-left: 4px; opacity: .8; }
+.fx-chips { gap: 6px; }
+.fx-chip span { min-height: 36px; padding: 6px 13px; font-size: 14px; }
+.fx-chip--prod span { border-style: dashed; }
+.fx-chip--prod input:checked + span { border-style: solid; }
+.fx-chip--sm span { min-height: 32px; padding: 5px 12px; font-size: 13.5px; }
+.fx-chip--sm input:checked + span::before { display: none; }
+.fx-grid { gap: 10px; }
+.fx-field input, .fx-field textarea { height: 52px; padding: 22px 14px 6px; border-radius: 12px; }
+.fx-field label { left: 15px; top: 15px; font-size: 15px; }
+.fx-field input:focus + label, .fx-field input:not(:placeholder-shown) + label,
+.fx-field textarea:focus + label, .fx-field textarea:not(:placeholder-shown) + label { top: 7px; font-size: 10.5px; }
+.fx-field textarea { height: auto; min-height: 84px; max-height: 320px; padding-top: 26px; resize: none; overflow-y: auto; }
+.fx-hint { display: block; margin: 6px 2px 0; font-size: 13px; transition: color .2s; }
+.fx-hint.is-topic { color: var(--fg-2); }
+.fx-row--inline { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.fx-row--inline .fx-lbl { float: left; margin: 0; }
+.fx-foot { padding-top: 16px; margin-top: 4px; }
+.fx-legal { font-size: 13px; }
+@media (max-width: 640px) {
+  .fx-grid { grid-template-columns: 1fr 1fr; }
+  .fx-grid .fx-field:nth-child(-n+2) { grid-column: 1 / -1; }
+  .fx-chip span { font-size: 13.5px; padding: 6px 11px; }
+}
+@media (max-width: 360px) { .fx-grid { grid-template-columns: 1fr; } }

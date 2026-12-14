@@ -210,25 +210,48 @@
 
   /* 4. Reveals and headline splits ----------------------------------------- */
   if (motion) {
+    // Reveals play exactly once. A tween is built paused (its hidden start state applied at once) and a
+    // ScrollTrigger only calls play(). A layout refresh (resize, zoom, scrollbar appearing) can then never
+    // rewind it to hidden, and anything above or inside the screen is played whichever way it was reached.
+    var pending = [];
+    var revealOnce = function (el, tween, start) {
+      var go = function () { if (!tween.isActive() && tween.progress() < 1) tween.play(); };
+      pending.push({ el: el, go: go, tween: tween });
+      if (el.closest(".hero")) { go(); return; }   // the hero plays on load, never tied to scrolling
+      ScrollTrigger.create({ trigger: el, start: start, once: true, onEnter: go, onEnterBack: go, onLeave: go });
+    };
+    // Safety net: anything on screen or above it that is still waiting gets played
+    var sweep = function () {
+      var vh = window.innerHeight;
+      pending = pending.filter(function (p) {
+        if (p.tween.progress() >= 1) return false;
+        if (p.el.getBoundingClientRect().top < vh) { p.go(); }
+        return true;
+      });
+    };
+    var sweepT;
+    window.addEventListener("scroll", function () { clearTimeout(sweepT); sweepT = setTimeout(sweep, 180); }, { passive: true });
+    window.addEventListener("resize", function () { clearTimeout(sweepT); sweepT = setTimeout(sweep, 250); });
+    window.addEventListener("load", function () { setTimeout(sweep, 400); });
+    window.addEventListener("pageshow", function () { setTimeout(sweep, 100); });
+
     // Headlines marked data-split rise in word by word
     $$("[data-split]").forEach(function (el) {
       if (!window.SplitText) return;
       var split = new SplitText(el, { type: "words", wordsClass: "word", aria: "auto" });
       var inHero = !!el.closest(".hero");
-      gsap.from(split.words, {
+      revealOnce(el, gsap.from(split.words, {
         yPercent: 110, opacity: 0, rotate: 2, duration: 1.1, ease: "expo.out", stagger: 0.06,
-        delay: inHero ? 0.15 : 0,
-        scrollTrigger: inHero ? null : { trigger: el, start: "top 85%" }
-      });
+        delay: inHero ? 0.15 : 0, paused: true, immediateRender: true
+      }), "top 85%");
     });
 
     // Single elements fade up
     $$("[data-reveal]").forEach(function (el) {
-      gsap.from(el, {
+      revealOnce(el, gsap.from(el, {
         y: 36, opacity: 0, duration: 1.1, ease: "expo.out",
-        delay: parseFloat(el.getAttribute("data-delay") || 0),
-        scrollTrigger: { trigger: el, start: "top 88%" }
-      });
+        delay: parseFloat(el.getAttribute("data-delay") || 0), paused: true, immediateRender: true
+      }), "top 88%");
     });
 
     // Groups: children fade up one after another
@@ -239,13 +262,12 @@
       // styles are removed afterwards, so cards always end level and the CSS hover
       // lift still works.
       var list = Array.prototype.slice.call(kids);
-      gsap.from(list, {
+      revealOnce(group, gsap.from(list, {
         y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.09,
-        immediateRender: true, clearProps: "transform,opacity",
+        paused: true, immediateRender: true, clearProps: "transform,opacity",
         onStart: function () { list.forEach(function (k) { k.classList.add("is-gsap"); }); },
-        onComplete: function () { list.forEach(function (k) { k.classList.remove("is-gsap"); }); },
-        scrollTrigger: { trigger: group, start: "top 85%", once: true }
-      });
+        onComplete: function () { list.forEach(function (k) { k.classList.remove("is-gsap"); }); }
+      }), "top 85%");
     });
 
     // Product screenshots start tilted back and settle flat as the page scrolls
@@ -453,13 +475,52 @@
     var topic = new URLSearchParams(location.search).get("topic");
     var radios = $$('input[name="interest"]', f);
     if (topic) radios.forEach(function (r) { if (r.value === topic) r.checked = true; });
+    var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
     var interest = function () { var r = radios.filter(function (x) { return x.checked; })[0]; return r ? r.value : ""; };
 
-    // Message length shown under the box; errors clear as soon as the field is edited
-    var msgEl = document.getElementById("f_msg"), count = $(".fx-count", f);
-    var upd = function () { if (count && msgEl) count.textContent = msgEl.value.trim().length + " characters"; };
-    if (msgEl) { msgEl.addEventListener("input", upd); upd(); }
+    // Hint under the message follows the topic; the box grows as you type
+    var msgEl = document.getElementById("f_msg"), hint = document.getElementById("h_msg");
+    var baseHint = hint ? hint.textContent : "";
+    var HINTS = {
+      "Staff augmentation": "Roles, how many people, and when they should start.",
+      "BPO solutions": "The process, rough monthly volume, and the systems it runs on.",
+      "IT consulting": "The system or project, and what is not working today.",
+      "AI data centers": "Site or capacity you are planning, and the stage you are at.",
+      "NetSuite managed services": "Your NetSuite setup, and what you need: support, fixes or new work.",
+      "OpenDhi ADT": "Countries you hire in, and how many people.",
+      "OpenDhi SEL": "The process you want to run, and the systems it touches.",
+      "OpenDhi ONC": "How many staff would get cards, and what they spend on.",
+      "Partnership or supplier onboarding": "Your company, and what you would like to offer or partner on.",
+      "Something else": baseHint
+    };
+    var grow = function () { if (!msgEl) return; msgEl.style.height = "auto"; msgEl.style.height = Math.min(msgEl.scrollHeight + 2, 320) + "px"; };
+    var setHint = function () { if (!hint) return; var t = HINTS[interest()]; hint.textContent = t || baseHint; hint.classList.toggle("is-topic", !!t && t !== baseHint); };
+    radios.forEach(function (r) { r.addEventListener("change", function () { setHint(); save(); }); });
+    if (msgEl) msgEl.addEventListener("input", grow);
+    var upd = function () { grow(); setHint(); };
+    var whenVal = function () { var r = $$('input[name="when"]', f).filter(function (x) { return x.checked; })[0]; return r ? r.value : ""; };
+
+    // Keep a draft on this device, so leaving the page does not lose what was typed
+    var KEY = "nf-enquiry-draft", FIELDS = ["f_name", "f_email", "f_org", "f_phone", "f_msg"];
+    var save = function () {
+      try {
+        var d = { topic: interest(), when: whenVal() };
+        FIELDS.forEach(function (id) { d[id] = val(id); });
+        localStorage.setItem(KEY, JSON.stringify(d));
+      } catch (e) {}
+    };
+    try {
+      var dr = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (dr) {
+        FIELDS.forEach(function (id) { var el = document.getElementById(id); if (el && !el.value && dr[id]) el.value = dr[id]; });
+        if (!topic && dr.topic) radios.forEach(function (r) { if (r.value === dr.topic) r.checked = true; });
+        if (dr.when) $$('input[name="when"]', f).forEach(function (r) { if (r.value === dr.when) r.checked = true; });
+      }
+    } catch (e) {}
+    f.addEventListener("input", save);
+    f.addEventListener("change", save);
     $$("input, textarea", f).forEach(function (el) { el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); }); });
+    upd();
     var card = f.closest(".fx"), done = card && $(".fx-done", card);
 
     var shownAt = performance.now(), inFlight = false;
@@ -469,7 +530,6 @@
       status.textContent = msg;
       status.className = "form-status" + (kind ? " is-" + kind : "");
     };
-    var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
     var emailOk = function (mail) {
       // Same rule as the server (isValidEmail in src/lib/contact/enquiry.ts)
       var local = mail.split("@")[0];
@@ -483,7 +543,7 @@
       var name = val("f_name"), mail = val("f_email"), msg = val("f_msg");
       $$("[aria-invalid]", f).forEach(function (el) { el.removeAttribute("aria-invalid"); });
       if (!name || !mail || !msg) {
-        say("Add your name, email and a short message, then send again.", "error");
+        say("Add your name, email and a line about what you need, then send again.", "error");
         var first = null;
         [["f_name", name], ["f_email", mail], ["f_msg", msg]].forEach(function (p) { if (!p[1]) { var el = document.getElementById(p[0]); el.setAttribute("aria-invalid", "true"); first = first || el; } });
         if (first) first.focus();
@@ -506,7 +566,7 @@
       body.set("email", mail);
       body.set("phone", val("f_phone"));
       body.set("interest", interest());
-      body.set("message", msg);
+      body.set("message", whenVal() ? msg + "\n\nTimeline: " + whenVal() : msg);
       body.set("website", val("f_website")); // honeypot
       body.set("elapsed", ((performance.now() - shownAt) / 1000).toFixed(1));
 
@@ -519,7 +579,7 @@
         return res.json().catch(function () { return { status: 0 }; }).then(function (data) { return { ok: res.ok, data: data }; });
       }).then(function (r) {
         if (r.ok && r.data.status === 1) {
-          f.reset(); upd();
+          f.reset(); try { localStorage.removeItem(KEY); } catch (e) {} upd();
           say("Thank you. Your inquiry has reached our team and we will reply shortly.", "ok");
           if (done) {
             var nm = $("[data-name]", done); if (nm) nm.textContent = name ? ", " + name.split(" ")[0] : "";
@@ -574,8 +634,11 @@
       var narrow = W < 900;
       var pts = dots.map(center);
       var sec = list.closest("section");
-      var d = "M" + f(pts[0].x) + " " + f(pts[0].y - (narrow ? 60 : 200));
-      d += " C" + f(pts[0].x) + " " + f(pts[0].y - 120) + " " + f(pts[0].x + (narrow ? 0 : 60)) + " " + f(pts[0].y - 60) + " " + f(pts[0].x) + " " + f(pts[0].y);
+      // Start just under the section heading, never through it
+      var hd = $("h2", sec), floor = hd ? hd.getBoundingClientRect().bottom - mr.top + 14 : -Infinity;
+      var y0s = Math.max(pts[0].y - (narrow ? 60 : 200), floor), lead = pts[0].y - y0s;
+      var d = "M" + f(pts[0].x) + " " + f(y0s);
+      d += " C" + f(pts[0].x) + " " + f(y0s + lead * 0.4) + " " + f(pts[0].x + (narrow ? 0 : 60)) + " " + f(y0s + lead * 0.7) + " " + f(pts[0].x) + " " + f(pts[0].y);
 
       // between offices: an S-curve with a loop in the middle (just a gentle wave on phones)
       for (var i = 1; i < pts.length; i++) {
