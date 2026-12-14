@@ -1159,3 +1159,42 @@ html.reduced .story-art .drive--rtl { transform: translateX(-110px); }
 .adti .ai-time{width:62px;font-size:18px;font-weight:600;color:#6b6862;font-variant-numeric:tabular-nums}
 .adti .ai-ev{padding:18px 0}
 :is(.feat:hover,.fv-art:hover) .adti .ai-hub{box-shadow:0 0 0 8px rgba(242,138,26,.12),0 30px 60px rgba(0,0,0,.5)}
+
+/* Illustrations on phones: below 520px the cards stack in one column, drawn on a 560px-wide stage, so the text stays readable */
+.adti.is-narrow{position:relative;inset:auto;display:block}
+.adti-host-narrow{aspect-ratio:auto!important;height:auto!important}
+.adti.is-narrow .adti-stage{width:560px;height:auto;padding:34px 28px;display:flex;flex-direction:column;gap:20px}
+.adti.is-narrow .ai-card{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important}
+.adti.is-narrow .ai-glow{left:50%!important;top:8%!important;width:540px!important;height:540px!important;margin-left:-270px}
+.adti.is-narrow .adti-stage > svg{display:none}
+.adti.is-narrow .ai-flow{position:relative;inset:auto;flex-direction:column;align-items:stretch;gap:12px}
+.adti.is-narrow .ai-arrow{align-self:center;transform:rotate(90deg)!important}
+.adti.is-narrow .ai-tiles{flex-direction:column}
+.adti.is-narrow .ai-lbl{font-size:16px}
+.adti.is-narrow .ai-sub{font-size:19px}
+.adti.is-narrow.ai-s-payroll .ai-tr{display:grid;grid-template-columns:34px 1fr auto;column-gap:14px;row-gap:8px}
+.adti.is-narrow.ai-s-payroll .ai-tr > span:last-child{width:auto!important;grid-column:3}
+.adti.is-narrow.ai-s-systems .adti-stage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.adti.is-narrow.ai-s-systems .ai-hub{grid-column:1 / -1;order:-1}
+.adti.is-narrow.ai-s-systems .ai-card:not(.ai-hub){padding:20px!important}
+.adti.is-narrow .ai-float{transform:none}
+.adti.is-narrow.ai-s-immigration .ai-float{order:2}
+
+/* Phones: every section sized for a small screen (14 Dec 2026) ------------------------- */
+@media (max-width: 700px) {
+  :root { --section: 76px; }                         /* was at least 96px top and bottom */
+  .hero-card { min-height: 0; gap: 40px; }           /* no empty band between headline and text */
+  .hero--page .hero-card { min-height: 0; }
+  .way { min-height: 0; gap: 28px; padding-bottom: 36px; }
+  .way > *:not(.glyph) { position: relative; z-index: 1; }
+  .way .glyph { width: 170px; height: 170px; right: -46px; bottom: -46px; opacity: 0.35; }
+  .om-label { display: none; }                       /* the office cards below name each city */
+  .om-dot { r: 7; }
+  [data-tilt] { transform: none !important; }        /* product shots sit flat on phones */
+}
+@media (hover: none), (pointer: coarse) { .card-art .h-hover { display: none; } .card-art .h-touch { display: inline; } }
+.showcase img { width: 100%; height: auto; display: block; }   /* keep the screenshot's own shape at every width */
+@media (max-width: 700px) {
+  .showcase .shot-frame { overflow: hidden; }
+  .showcase img { width: 175%; max-width: none; margin-left: -37.5%; }   /* zoom to the middle of the screen on phones */
+}

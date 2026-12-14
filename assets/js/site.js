@@ -650,15 +650,31 @@
   }
 })();
 
-/* ADT illustrations: scale each 1200x615 stage to cover its box, so the text is drawn sharp at its real size */
+/* ADT and SEL illustrations: each is drawn on a 1200x615 stage and scaled to cover its box, so text stays sharp.
+   Below 520px the box switches to a stacked layout on a 560px stage and grows to fit it. */
 (function () {
-  var boxes = document.querySelectorAll(".adti");
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".adti"));
   if (!boxes.length) return;
+  var NARROW = 520, NW = 560;
   function fit(b) {
-    var w = b.clientWidth, h = b.clientHeight; if (!w || !h) return;
-    var s = Math.max(w / 1200, h / 615);
-    b.style.setProperty("--as", s); b.style.setProperty("--ax", ((w - 1200 * s) / 2) + "px"); b.style.setProperty("--ay", ((h - 615 * s) / 2) + "px");
+    var host = b.parentElement, w = host.clientWidth;
+    if (!w) return;
+    var stage = b.firstElementChild;
+    if (w < NARROW) {
+      b.classList.add("is-narrow"); host.classList.add("adti-host-narrow");
+      var s = w / NW;
+      b.style.setProperty("--as", s); b.style.setProperty("--ax", "0px"); b.style.setProperty("--ay", "0px");
+      b.style.height = Math.ceil(stage.offsetHeight * s) + "px";
+    } else {
+      b.classList.remove("is-narrow"); host.classList.remove("adti-host-narrow"); b.style.height = "";
+      var h = host.clientHeight, s2 = Math.max(w / 1200, h / 615);
+      b.style.setProperty("--as", s2); b.style.setProperty("--ax", ((w - 1200 * s2) / 2) + "px"); b.style.setProperty("--ay", ((h - 615 * s2) / 2) + "px");
+    }
   }
-  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); }); boxes.forEach(function (b) { ro.observe(b); }); }
-  else { boxes.forEach(fit); window.addEventListener("resize", function () { boxes.forEach(fit); }); }
+  function all() { boxes.forEach(fit); }
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { var b = e.target.querySelector(".adti"); if (b) fit(b); }); }); boxes.forEach(function (b) { ro.observe(b.parentElement); }); }
+  window.addEventListener("resize", all);
+  window.addEventListener("load", all);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  all();
 })();
