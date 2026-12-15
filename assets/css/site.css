@@ -1641,5 +1641,6 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 /* Phones: scenes laid out as screen-left / details-right (ADT scenes, ONC benefits) get a taller frame focused on the details; other scenes keep their full frame */
 @media (max-width: 600px) {
   .fr-art:has(> img[src*="adt-scene-"]), .fr-art:has(> img[src*="onc-benefits"]) { aspect-ratio: 5 / 4; }
-  .fr-art > img[src*="adt-scene-"], .fr-art > img[src*="onc-benefits"] { object-position: 88% 50%; }
+  .fr-art > img[src*="onc-benefits"] { object-position: 88% 50%; }
+  .fr-art > img[src*="adt-scene-"] { object-position: 0% 50%; }          /* ADT scenes: data card on the left */
 }
