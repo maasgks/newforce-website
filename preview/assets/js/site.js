@@ -236,24 +236,42 @@
     window.addEventListener("load", function () { setTimeout(sweep, 400); });
     window.addEventListener("pageshow", function () { setTimeout(sweep, 100); });
 
+    // The hero (top of every page) animates with CSS, not GSAP: a CSS animation always ends visible,
+    // even when the browser pauses scripts and animation frames (window covered or minimised while the
+    // page loads, power saving, a background tab). A GSAP hidden start state could stay stuck there.
+    var heroEls = [];
+
     // Headlines marked data-split rise in word by word
     $$("[data-split]").forEach(function (el) {
       if (!window.SplitText) return;
       var split = new SplitText(el, { type: "words", wordsClass: "word", aria: "auto" });
-      var inHero = !!el.closest(".hero");
+      if (el.closest(".hero")) {
+        split.words.forEach(function (w, i) { w.style.setProperty("--i", i); });
+        el.classList.add("hero-split"); heroEls.push(el);
+        return;
+      }
       revealOnce(el, gsap.from(split.words, {
         yPercent: 110, opacity: 0, rotate: 2, duration: 1.1, ease: "expo.out", stagger: 0.06,
-        delay: inHero ? 0.15 : 0, paused: true, immediateRender: true
+        paused: true, immediateRender: true
       }), "top 85%");
     });
 
     // Single elements fade up
     $$("[data-reveal]").forEach(function (el) {
+      if (el.closest(".hero")) {
+        el.style.setProperty("--d", (parseFloat(el.getAttribute("data-delay") || 0)) + "s");
+        heroEls.push(el);
+        return;
+      }
       revealOnce(el, gsap.from(el, {
         y: 36, opacity: 0, duration: 1.1, ease: "expo.out",
         delay: parseFloat(el.getAttribute("data-delay") || 0), paused: true, immediateRender: true
       }), "top 88%");
     });
+    // Belt and braces: whatever happened, the hero is fully shown 2.5 s after the page loads
+    var heroDone = function () { root.classList.add("hero-done"); };
+    setTimeout(heroDone, 2500);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) heroDone(); });
 
     // Groups: children fade up one after another
     $$("[data-stagger]").forEach(function (group) {
