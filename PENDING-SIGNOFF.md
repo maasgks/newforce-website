@@ -119,3 +119,6 @@ and tick it off here.
 - ADT "Workforce compliance": statuses are now Done / In review / Scheduled with short notes
   ("Filed and recorded", "With the local authority", "Due before the start date"); the summary says "0 overdue". Sample data.
 - ADT "Employer of record": role descriptions for the client, ADT Netherlands and the employee shown on hover/tap.
+- SEL "Maker and checker": batch breakdown (NL 5 / €21,400, DE 4 / €17,300, IN 3 / €9,500 = €48,200) is sample data.
+- SEL "Audit trail": roles (Hiring manager, Finance, Client, Treasury) and before→after values are sample data.
+- Insights strip: topic chips "Workforce", "Finance and BPO", "IT and NetSuite", "AI data centers" are my wording; marketing to confirm.

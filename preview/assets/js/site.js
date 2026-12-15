@@ -561,6 +561,7 @@
           el.classList.toggle("is-in", i <= k); el.classList.toggle("is-new", i === k);
           if (animate && i === k && !was) $$("[data-mx-count]", el).forEach(function (c) { count(c, 900); }); });
         $$("[data-mx-at]", v).forEach(function (el) { el.classList.toggle("is-in", parseInt(el.getAttribute("data-mx-at"), 10) <= k); });
+        $$("[data-mx-row-at]", v).forEach(function (el) { el.classList.toggle("is-new", parseInt(el.getAttribute("data-mx-row-at"), 10) === k && k < n); });
         $$("[data-mx-num]", v).forEach(function (el) { el.textContent = $$("[data-mx-at][data-done]", v).filter(function (x) { return parseInt(x.getAttribute("data-mx-at"), 10) <= k; }).length; });
         v.classList.toggle("is-done", k >= n);
       };

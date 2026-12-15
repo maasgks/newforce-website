@@ -2295,3 +2295,60 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 @container (max-width: 470px) {
   .mx-mcnet { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "mk ck" "bt bt"; gap: 4.2em 10%; }
 }
+
+/* ---- .mx audit trail: entries land one by one on a growing line, each shows what changed ---- */
+.mx-audit .mx-pill .b { display: none; align-items: center; gap: .35em; } .mx-audit .mx-pill .b svg { width: 1em; height: 1em; }
+.mx-audit.is-done .mx-pill .b { display: inline-flex; }
+.mx-audit.is-done .mx-pill { color: #e7e5e4; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
+.mx-tl { position: relative; padding: .9em .9em .9em 0; border-radius: 1.1em; border: 1px solid var(--line);
+  background: radial-gradient(90% 100% at 0% 0%, rgba(124,156,255,.08), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); }
+.mx-tl ol { display: grid; gap: .55em; }
+.mx-tline { position: absolute; left: 5.05em; top: 1.6em; bottom: 1.6em; width: 2px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
+.mx-tline .mx-fill { display: block; position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--p, 0));
+  background: linear-gradient(#f0a35e, #7c9cff 40%, #34d399 70%, #a78bfa); transition: transform var(--beat) var(--spring); }
+.mx-ev { display: grid; grid-template-columns: 4.2em 1.7em minmax(0,1fr); align-items: center; gap: 0 .2em; opacity: .25; transition: opacity .5s; }
+.mx-ev.is-in { opacity: 1; }
+.mx-ev time { justify-self: end; padding-right: .4em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8em; color: var(--mut); }
+.mx-evdot { justify-self: center; position: relative; z-index: 1; width: .75em; height: .75em; border-radius: 50%; background: #2a2622; border: 2px solid rgba(255,255,255,.2); transition: background .4s, border-color .4s, box-shadow .4s, transform .5s var(--spring); }
+.mx-ev.is-in .mx-evdot { background: #f4f1ea; border-color: #f4f1ea; transform: scale(1.05); }
+.mx-ev.is-new .mx-evdot { background: #f28a1a; border-color: #ffb562; box-shadow: 0 0 0 .3em rgba(242,138,26,.2), 0 0 1em rgba(242,138,26,.7); }
+.mx-evc { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .7em; padding: .6em .75em; border-radius: .9em; border: 1px solid transparent;
+  transform: translateX(.6em); transition: transform .6s var(--spring), background .5s, border-color .5s; }
+.mx-ev.is-in .mx-evc { transform: none; background: rgba(255,255,255,.035); border-color: var(--line); }
+.mx-ev.is-new .mx-evc { background: linear-gradient(90deg, rgba(242,138,26,.16), rgba(242,138,26,.04)); border-color: rgba(242,138,26,.45); }
+.mx-evc .mx-av { width: 2.1em; height: 2.1em; font-size: .85em; }
+.mx-evt { display: grid; min-width: 0; } .mx-evt b { font-size: .93em; } .mx-evt small { color: var(--mut); font-size: .78em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx-chg { display: inline-flex; align-items: center; gap: .35em; font-size: .74em; font-weight: 600; white-space: nowrap; opacity: 0; transform: scale(.85); transition: opacity .4s .2s, transform .5s var(--spring) .2s; }
+.mx-ev.is-in .mx-chg { opacity: 1; transform: none; }
+.mx-chg s { color: #8f887d; text-decoration-color: rgba(255,255,255,.35); } .mx-chg svg { width: .9em; height: .9em; color: #8f887d; }
+.mx-chg em { font-style: normal; padding: .22em .6em; border-radius: 99px; }
+.mx-chg em.g { color: var(--ok); background: rgba(74,222,128,.12); } .mx-chg em.b { color: #93c5fd; background: rgba(96,165,250,.13); }
+@container (max-width: 460px) {
+  .mx-ev { grid-template-columns: 3.4em 1.5em minmax(0,1fr); } .mx-tline { left: 4.15em; }
+  .mx-evc { grid-template-columns: auto minmax(0,1fr); row-gap: .35em; } .mx-chg { grid-column: 2; justify-self: start; }
+}
+
+/* Insights strip v2: richer card — eyebrow, topic chips, glowing icon, dot texture, gradient edge */
+.nl { padding: clamp(28px, 3.4vw, 44px) clamp(24px, 3.6vw, 52px); align-items: center;
+  background:
+    radial-gradient(420px 260px at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(520px 260px at 100% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    color-mix(in srgb, var(--fg) 4%, transparent); }
+.nl::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 60%, transparent), transparent 35%, transparent 65%, color-mix(in srgb, var(--accent) 40%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.nl-copy { align-items: flex-start; gap: 20px; }
+.nl-ic { width: 56px; height: 56px; border-radius: 16px; color: #1b1206; border: 0;
+  background: linear-gradient(135deg, #ffb562, var(--accent)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent), 0 12px 30px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+.nl-ic svg { width: 26px; height: 26px; }
+.nl-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.nl-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: mx-ping 2s ease-out infinite; }
+.nl-topics { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nl-topics li { font-size: 13px; padding: 5px 12px; border-radius: 99px; color: color-mix(in srgb, var(--fg) 82%, transparent);
+  background: color-mix(in srgb, var(--fg) 6%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); }
+@media (max-width: 560px) {
+  .nl-copy { gap: 16px; } .nl-ic { width: 46px; height: 46px; border-radius: 13px; } .nl-ic svg { width: 22px; height: 22px; }
+  .nl-topics li { font-size: 12.5px; padding: 4px 10px; }
+}
+.reduced .nl-eyebrow span { animation: none; }
