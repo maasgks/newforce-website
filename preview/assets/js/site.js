@@ -562,6 +562,7 @@
           if (animate && i === k && !was) $$("[data-mx-count]", el).forEach(function (c) { count(c, 900); }); });
         $$("[data-mx-at]", v).forEach(function (el) { el.classList.toggle("is-in", parseInt(el.getAttribute("data-mx-at"), 10) <= k); });
         $$("[data-mx-row-at]", v).forEach(function (el) { el.classList.toggle("is-new", parseInt(el.getAttribute("data-mx-row-at"), 10) === k && k < n); });
+        if (animate && k === 1) $$("[data-mx-count]", v).forEach(function (c) { if (!c.closest("[data-mx-row]")) count(c, 1000); });
         $$("[data-mx-num]", v).forEach(function (el) { el.textContent = $$("[data-mx-at][data-done]", v).filter(function (x) { return parseInt(x.getAttribute("data-mx-at"), 10) <= k; }).length; });
         v.classList.toggle("is-done", k >= n);
       };
@@ -1312,12 +1313,20 @@
 
 /* ONC Prepaid Card: on touch screens a tap turns the card over (hover does it elsewhere) */
 (function () {
+  // Each tap (touch or pen) turns the card over and back again. Mouse users get the hover turn from CSS.
   var cards = document.querySelectorAll(".card-art .flipcard");
-  for (var i = 0; i < cards.length; i++) {
-    cards[i].addEventListener("click", function () {
-      if (window.matchMedia && window.matchMedia("(hover: none)").matches) this.classList.toggle("is-flipped");
+  for (var i = 0; i < cards.length; i++) (function (c) {
+    var ptr = "mouse";
+    c.addEventListener("pointerdown", function (e) { ptr = e.pointerType || "mouse"; });
+    c.addEventListener("click", function (e) {
+      var touchy = ptr !== "mouse" || (window.matchMedia && window.matchMedia("(hover: none)").matches);
+      if (touchy || e.detail === 0) {                      // e.detail 0 = keyboard (Enter/Space)
+        var on = c.classList.toggle("is-flipped");
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      ptr = "mouse";
     });
-  }
+  })(cards[i]);
 })();
 
 /* ADT and SEL illustrations: each is drawn on a fixed stage (1200x615 unless data-w/data-h say otherwise) and scaled to cover its box, so text stays sharp.
