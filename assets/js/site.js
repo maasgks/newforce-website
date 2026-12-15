@@ -875,6 +875,42 @@
     if (again) again.addEventListener("click", function () { done.hidden = true; f.hidden = false; say(""); var n = document.getElementById("f_name"); if (n) n.focus(); });
   })();
 
+  /* Insights sign-up on service pages ---------------------------------------
+     Posts to /contact-submit (the only form endpoint today) as an "Insights subscription",
+     so each sign-up reaches the business mailbox. See PENDING in _src/partials/pv-insights.html. */
+  $$("[data-nl]").forEach(function (f) {
+    var input = $("input[type=email]", f), status = $(".nl-status", f), btn = $("button[type=submit]", f), shown = performance.now(), busy = false;
+    var say = function (t, cls) { status.textContent = t; status.className = "nl-status" + (cls ? " " + cls : ""); };
+    input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); if (status.classList.contains("error")) say(""); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var mail = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { input.setAttribute("aria-invalid", "true"); say("Please enter a valid work email.", "error"); input.focus(); return; }
+      if (busy) return; busy = true; btn.disabled = true; say("Signing you up…");
+      var body = new URLSearchParams();
+      body.set("name", "Insights subscriber");
+      body.set("organization", "");
+      body.set("email", mail);
+      body.set("phone", "");
+      body.set("interest", "Insights subscription");
+      body.set("message", "Please send me Newforce insights when you publish. Signed up on " + location.pathname + ".");
+      body.set("website", ($("#nl-website", f) || {}).value || "");
+      body.set("elapsed", ((performance.now() - shown) / 1000).toFixed(1));
+      fetch("/contact-submit", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, body: body.toString(), credentials: "same-origin" })
+        .then(function (res) { return res.json().catch(function () { return { status: 0 }; }).then(function (d) { return { ok: res.ok, d: d }; }); })
+        .then(function (r) {
+          if (r.ok && r.d.status === 1) {
+            var done = document.createElement("p"); done.className = "nl-done"; done.setAttribute("tabindex", "-1");
+            done.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span></span>';
+            done.lastChild.textContent = "You're on the list. We'll send insights to " + mail + " when we publish.";
+            f.replaceWith(done); done.focus();
+          } else { say((r.d && r.d.error) || "We couldn't sign you up just now. Please try again in a moment.", "error"); }
+        })
+        .catch(function () { say("We couldn't sign you up just now. Please check your connection and try again.", "error"); })
+        .then(function () { busy = false; btn.disabled = false; });
+    });
+  });
+
   /* Our story line (About) ---------------------------------------------
      One orange line passes through every office on the timeline, loops between
      them, then carries on down the side margins to the end of the page. It

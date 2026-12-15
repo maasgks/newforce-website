@@ -1918,3 +1918,42 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 @container (max-width: 560px) {
   .vz-rail i::after, .vz-srail i::after { right: auto; top: auto; left: 50%; bottom: -5.5px; transform: translateX(-50%); }
 }
+
+/* Insights sign-up above the footer on service pages (15 Dec 2026) */
+.nl-section { padding-top: 0; padding-bottom: clamp(40px, 5vw, 72px); margin-top: calc(-1 * clamp(48px, 7vw, 110px)); }   /* sits just under the CTA panel */
+.nl { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); align-items: center; gap: 24px clamp(28px, 4vw, 64px);
+  padding: clamp(24px, 3vw, 36px) clamp(24px, 3.4vw, 44px); border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  background: radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), color-mix(in srgb, var(--fg) 4%, transparent); }
+.nl::before { content: ""; position: absolute; left: 32px; right: 32px; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .7; }
+.nl-copy { display: flex; align-items: center; gap: 18px; }
+.nl-ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.nl-ic svg { width: 24px; height: 24px; }
+.nl-h { font-size: clamp(1.3rem, 2.1vw, 1.75rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; color: var(--fg); }
+.nl-sub { margin-top: 6px; color: var(--muted); font-size: 15.5px; }
+.nl-field { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); transition: border-color .2s, box-shadow .2s; }
+.nl-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.nl-field:has([aria-invalid="true"]) { border-color: #f87171; box-shadow: 0 0 0 4px rgba(248,113,113,.15); }
+.nl-field input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px; outline: none; }
+.nl-field input::placeholder { color: var(--muted); }
+.nl-btn { flex: none; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--accent); color: var(--ink); font: inherit; font-size: 15px; font-weight: 500; transition: background-color .2s, transform .2s; }
+.nl-btn .ico { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.14); }
+.nl-btn .ico svg { width: 13px; height: 13px; transition: transform .3s var(--ease); }
+.nl-btn:hover { background: #ff9d33; } .nl-btn:hover .ico svg { transform: translateX(2px); }
+.nl-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.nl-btn[disabled] { opacity: .6; cursor: progress; }
+.nl-small { margin-top: 10px; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.nl-status { padding-left: 18px; font-size: 14px; min-height: 0; }
+.nl-status:not(:empty) { margin-top: 6px; } .nl-status.ok { color: #86efac; } .nl-status.error { color: #fca5a5; }
+.nl-done { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: rgba(34,197,94,.1); border: 1px solid rgba(74,222,128,.35); color: #bbf7d0; font-size: 15px; }
+.nl-done svg { flex: none; width: 20px; height: 20px; color: #4ade80; }
+@media (max-width: 860px) { .nl { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .nl-copy { align-items: flex-start; } .nl-ic { width: 44px; height: 44px; }
+  .nl-field { flex-direction: column; align-items: stretch; border-radius: 18px; padding: 8px; }
+  .nl-field input { height: 46px; } .nl-btn { justify-content: space-between; height: 48px; }
+  .nl-small, .nl-status { padding-left: 4px; }
+}
