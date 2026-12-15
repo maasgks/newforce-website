@@ -1623,8 +1623,8 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
   border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
   background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--accent) 9%, #17140f), #0f0d0a);
   box-shadow: 0 50px 90px -50px rgba(0,0,0,.8); }
-.fr-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-.fr-row:hover .fr-art > img { transform: scale(1.02); }
+.fr-art > img, .fr-art > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.fr-row:hover .fr-art > img, .fr-row:hover .fr-art > picture > img { transform: scale(1.02); }
 .fr-text { max-width: 30rem; }
 .fr-num { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--accent); }
 .fr-num::after { content: ""; width: 36px; height: 1px; background: color-mix(in srgb, var(--accent) 60%, transparent); }
@@ -1640,7 +1640,7 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 }
 /* Phones: scenes laid out as screen-left / details-right (ADT scenes, ONC benefits) get a taller frame focused on the details; other scenes keep their full frame */
 @media (max-width: 600px) {
-  .fr-art:has(> img[src*="adt-scene-"]), .fr-art:has(> img[src*="onc-benefits"]) { aspect-ratio: 5 / 4; }
+  .fr-art:has(> img[src*="onc-benefits"]) { aspect-ratio: 5 / 4; }
   .fr-art > img[src*="onc-benefits"] { object-position: 88% 50%; }
-  .fr-art > img[src*="adt-scene-"] { object-position: 0% 50%; }          /* ADT scenes: data card on the left */
+  .fr-art:has(> picture) { aspect-ratio: 720 / 900; }                     /* ADT visuals have their own portrait version for phones */
 }
