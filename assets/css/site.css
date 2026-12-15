@@ -1814,7 +1814,7 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
   background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.08); }
 .vz-nnum { font-family: var(--mono); font-size: .78em; color: var(--mut); white-space: nowrap; } .vz-nnum b { color: var(--or); font-weight: 600; }
 .vz-narr ol { list-style: none; margin: 0; padding: 0; display: grid; min-height: 2.7em; align-items: center; }
-.vz-narr li { grid-area: 1 / 1; font-size: .95em; line-height: 1.4; color: #e9e5dd; opacity: 0; transform: translateY(.4em); transition: opacity .45s ease, transform .45s ease; }
+.vz-narr li { grid-area: 1 / 1; font-size: .95em; line-height: 1.4; color: #e9e5dd; opacity: 0; transform: translateY(.4em); transition: opacity .25s ease, transform .25s ease; }
 .vz-narr li b { color: #fff; }
 .vz-narr li.cur { opacity: 1; transform: none; }
 .vz:not(.vz-armed) .vz-narr li { opacity: 0; } .vz:not(.vz-armed) .vz-narr li:last-child { opacity: 1; transform: none; }
@@ -1830,26 +1830,26 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
   .vz-narr ol { min-height: 4.2em; }
 }
 /* armed (script running): hidden and pending states */
-.vz.vz-armed [data-at] { opacity: 0; transform: translateY(.5em); transition: opacity .5s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+.vz.vz-armed [data-at] { opacity: 0; transform: translateY(.5em); transition: opacity .3s ease, transform .35s cubic-bezier(.16,1,.3,1); }
 .vz.vz-armed [data-at].on { opacity: 1; transform: none; }
 .vz.vz-armed .vz-link[data-at] { transform: none; }
-.vz.vz-armed .vz-link::before { transform: scaleY(0); transition: transform .5s ease; } .vz.vz-armed .vz-link.on::before { transform: none; }
-.vz.vz-armed [data-st] { transition: opacity .5s ease, border-color .5s ease, background-color .5s ease, box-shadow .5s ease; }
+.vz.vz-armed .vz-link::before { transform: scaleY(0); transition: transform .3s ease; } .vz.vz-armed .vz-link.on::before { transform: none; }
+.vz.vz-armed [data-st] { transition: opacity .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
 .vz.vz-armed [data-st]:not(.on) { opacity: .4; }
 .vz.vz-armed .vz-hl[data-st]:not(.on) { border-color: rgba(255,255,255,.1); background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.025)); box-shadow: none; }
 .vz.vz-armed [data-st]:not(.on) > .vz-sd { background: #1b1916 !important; border: 1.5px dashed #5d5850; color: #8a857c !important; box-shadow: none !important; }
 .vz.vz-armed [data-st]:not(.on) > .vz-sd .pend { display: inline; } .vz.vz-armed [data-st]:not(.on) > .vz-sd .done { display: none; }
 .vz.vz-armed .vz-ticks li[data-st] { transition-delay: var(--dd, 0s); }
 .vz.vz-armed .vz-ticks li[data-st]:not(.on) i { background: rgba(255,255,255,.12); color: transparent; }
-.vz.vz-armed .vz-lane[data-st] .vz-bar i { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.16,1,.3,1); } .vz.vz-armed .vz-lane[data-st].on .vz-bar i { transform: none; }
-.vz.vz-armed [data-prog] { transition: width 1s cubic-bezier(.16,1,.3,1), height 1s cubic-bezier(.16,1,.3,1); }
-.vz.vz-armed .vz-ring:not(.on) .r-fg { stroke-dasharray: 0 100; } .vz.vz-armed .r-fg { transition: stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1) .2s; }
+.vz.vz-armed .vz-lane[data-st] .vz-bar i { transform: scaleX(0); transition: transform .6s cubic-bezier(.16,1,.3,1); } .vz.vz-armed .vz-lane[data-st].on .vz-bar i { transform: none; }
+.vz.vz-armed [data-prog] { transition: width .55s cubic-bezier(.65,0,.35,1), height .55s cubic-bezier(.65,0,.35,1); }
+.vz.vz-armed .vz-ring:not(.on) .r-fg { stroke-dasharray: 0 100; } .vz.vz-armed .r-fg { transition: stroke-dasharray .8s cubic-bezier(.16,1,.3,1) .1s; }
 .vz.vz-armed .vz-sysrow.on .vz-sic { box-shadow: 0 0 0 2px var(--or), 0 0 1.2em rgba(242,138,26,.55); transition: box-shadow .4s ease; }
 .vz.vz-armed .vz-sysrow.cur-step .vz-sic { animation: vz-ping 1.2s ease 1; }
 .vz.vz-armed .vz-stamp[data-at] { transform: scale(1.4) rotate(-6deg); transition: opacity .3s ease, transform .45s cubic-bezier(.34,1.56,.64,1); } .vz.vz-armed .vz-stamp[data-at].on { transform: none; }
 .vz.vz-armed .vz-arr[data-at] { transform: translateX(-.4em); } .vz.vz-armed .vz-arr[data-at].on { transform: none; }
-.vz.vz-armed .vz-arc { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s ease; } .vz.vz-armed.flying .vz-arc { clip-path: inset(0 0 0 0); }
-.vz.vz-armed .vz-plane { left: 3%; top: 85%; opacity: 0; } .vz.vz-armed.flying .vz-plane { animation: vz-fly 1.8s cubic-bezier(.45,0,.25,1) forwards; }
+.vz.vz-armed .vz-arc { clip-path: inset(0 100% 0 0); transition: clip-path 1s ease; } .vz.vz-armed.flying .vz-arc { clip-path: inset(0 0 0 0); }
+.vz.vz-armed .vz-plane { left: 3%; top: 85%; opacity: 0; } .vz.vz-armed.flying .vz-plane { animation: vz-fly 1.1s cubic-bezier(.45,0,.25,1) forwards; }
 .vz [data-st].now.on > .vz-sd { animation: vz-pulse 2.4s ease-in-out .6s infinite; }
 .vz-st[data-st].now.on > .vz-sd { animation-name: vz-pulse-o; }
 .vz.is-in .vz-dot { animation: vz-pulse 2.4s ease-in-out 1s infinite; }
@@ -1860,3 +1860,61 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 @keyframes vz-pulse { 0%, 100% { box-shadow: 0 0 0 .35em rgba(96,165,250,.28); } 50% { box-shadow: 0 0 0 .75em rgba(96,165,250,0); } }
 @keyframes vz-pulse-o { 0%, 100% { box-shadow: 0 0 0 .35em rgba(242,138,26,.28); } 50% { box-shadow: 0 0 0 .75em rgba(242,138,26,0); } }
 @media (prefers-reduced-motion: reduce) { .vz *, .vz *::before { animation: none !important; transition: none !important; } }
+
+/* Connected look (15 Dec 2026): every progress line carries a glowing head that travels with the story */
+.vz-flow, .vz-trail, .vz-rail, .vz-srail { overflow: visible; }
+.vz-flow i, .vz-trail i, .vz-rail i, .vz-srail i { position: relative; }
+.vz-flow i::after, .vz-trail i::after, .vz-rail i::after, .vz-srail i::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #ffd29b;
+  box-shadow: 0 0 0 3px rgba(242,138,26,.35), 0 0 14px 3px rgba(242,138,26,.7); }
+.vz-flow i::after, .vz-trail i::after { left: 50%; bottom: -5.5px; transform: translateX(-50%); }
+.vz-rail i::after, .vz-srail i::after { right: -5.5px; top: 50%; transform: translateY(-50%); }
+.vz-rail i::after { background: #bfdbfe; box-shadow: 0 0 0 3px rgba(96,165,250,.35), 0 0 14px 3px rgba(96,165,250,.7); }
+.vz:not(.is-in) [data-prog]::after { opacity: 0; }
+
+/* SEL systems: one panel, one unbroken line through every system */
+.vz-syslist.vz-card { gap: 0; padding: .35em 0; }
+.vz-sysrow { padding: .85em 1.1em; border-radius: 0; }
+.vz-sysrow + .vz-sysrow { border-top: 1px solid rgba(255,255,255,.06); }
+.vz-flow { left: calc(1.1em + 1.35em - 1.5px); top: calc(.35em + .85em + 1.35em); bottom: calc(.35em + .85em + 1.35em); background: rgba(255,255,255,.08); }
+.vz-flow i { background: linear-gradient(var(--or), #ffb45e); border-radius: 3px; }
+.vz-sysrow .vz-sic { box-shadow: 0 0 0 4px #1f1b17; }
+.vz.vz-armed .vz-sysrow.on .vz-sic { box-shadow: 0 0 0 4px #1f1b17, 0 0 0 6px var(--or), 0 0 1.2em rgba(242,138,26,.55); }
+.vz.vz-armed .vz-sysrow[data-st]:not(.on) { opacity: .45; }
+.vz.vz-armed .vz-sysrow.cur-step { background: linear-gradient(90deg, rgba(242,138,26,.1), transparent 70%); }
+
+/* SEL journey: quote and contract hang from their own steps */
+.vz-jr .vz-docs { grid-template-columns: repeat(5, minmax(0,1fr)); padding: 0 .6em; margin-top: 1.1em; row-gap: .7em; column-gap: .7em; }
+.vz-doc-q { grid-column: 1 / 4; grid-row: 1; } .vz-doc-c { grid-column: 3 / 6; grid-row: 2; }
+.vz-doc { position: relative; justify-items: center; text-align: center; }
+.vz-doc::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: var(--stem, 1.1em); background: linear-gradient(rgba(34,197,94,.9), rgba(34,197,94,.3)); transform: translateX(-50%); }
+.vz-doc-c::before { --stem: calc(1.1em + 100% + .7em); background: linear-gradient(var(--or), rgba(242,138,26,.35)); height: var(--stem); }
+.vz-doc-q::after, .vz-doc-c::after { content: ""; position: absolute; left: 50%; bottom: calc(100% + var(--stem, 1.1em) - 4px); width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); background: #22c55e; }
+.vz-doc-c::after { background: var(--or); bottom: calc(100% + 1.1em + 100% + .7em - 4px); }
+.vz-stages { margin-bottom: 0; }
+
+/* SEL maker / checker: real connectors instead of loose arrows */
+.vz-mcgrid { grid-template-columns: minmax(0,1fr) 2.6em minmax(0,1.2fr) 2.6em minmax(0,1fr); gap: 0; }
+.vz-arr { width: 100%; height: 1.2em; display: flex; align-items: center; }
+.vz-arr::before { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(242,138,26,.25), var(--or)); }
+.vz-arr svg { width: .9em; height: .9em; margin-left: -.35em; flex: none; }
+.vz-who, .vz-batch { position: relative; z-index: 1; }
+
+/* ADT EOR: the links glow as the relationship is made */
+.vz-link::after { content: ""; position: absolute; left: -4.5px; top: -2px; width: 11px; height: 11px; border-radius: 50%; background: #ffd29b; box-shadow: 0 0 12px 3px rgba(242,138,26,.7); opacity: 0; }
+.vz.vz-armed .vz-link.on::after { animation: vz-drop .45s ease-in forwards; }
+@keyframes vz-drop { 0% { opacity: 1; top: -2px; } 100% { opacity: 0; top: calc(100% - 6px); } }
+
+@container (max-width: 560px) {
+  .vz-jr .vz-docs { grid-template-columns: 1fr 1fr; padding: 0; } .vz-doc-q, .vz-doc-c { grid-column: auto; grid-row: auto; }
+  .vz-doc::before, .vz-doc::after { display: none; } .vz-doc { justify-items: start; text-align: left; }
+  .vz-mcgrid { grid-template-columns: 1fr; } .vz-arr { width: 2.6em; height: 2.6em; justify-self: center; transform: rotate(90deg); }
+  .vz-flow { left: calc(1.1em + 1.35em - 1.5px); }
+}
+
+.vz-flow { width: 4px !important; margin-left: -.5px; background: rgba(255,255,255,.1) !important; border-radius: 4px; }
+.vz-flow i { display: block; width: 100%; background: linear-gradient(#f28a1a, #ffb45e) !important; box-shadow: 0 0 10px rgba(242,138,26,.6); border-radius: 4px; }
+.vz-narr li { transition: opacity .12s ease, transform .12s ease; }
+.vz-narr li.cur { transition: opacity .28s ease .1s, transform .28s ease .1s; }
+@container (max-width: 560px) {
+  .vz-rail i::after, .vz-srail i::after { right: auto; top: auto; left: 50%; bottom: -5.5px; transform: translateX(-50%); }
+}

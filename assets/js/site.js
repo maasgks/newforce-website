@@ -461,7 +461,7 @@
   (function featureStories() {
     var vis = $$("[data-vz]");
     if (!vis.length) return;
-    var STEP = 2600;                                    // time each caption stays up
+    var STEP = 1500;                                    // time each caption stays up
     vis.forEach(function (v) {
       var n = parseInt(v.getAttribute("data-stages"), 10) || 1, stage = 0, timer = null;
       var says = $$("[data-say]", v), dots = $$("[data-go]", v), cur = $(".vz-cur", v), replay = $(".vz-replay", v);
@@ -492,7 +492,7 @@
       if (reduced || !("IntersectionObserver" in window)) { set(n); v.classList.add("is-in"); return; }
       v.classList.add("vz-armed"); set(0);
       var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { io.disconnect(); v.classList.add("is-in"); setTimeout(play, 300); }
+        if (es[0].isIntersecting) { io.disconnect(); v.classList.add("is-in"); setTimeout(play, 120); }
       }, { threshold: 0.35 });
       io.observe(v);
     });
