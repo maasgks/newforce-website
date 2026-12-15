@@ -498,6 +498,40 @@
     });
   })();
 
+  /* 4d. Motion visuals v2 ([data-mx]): one timeline per visual, plays once in view */
+  (function motionStories() {
+    var vis = $$("[data-mx]");
+    if (!vis.length) return;
+    var fmt = function (n) { return Math.round(n).toLocaleString("en-GB"); };
+    var count = function (el, ms) {
+      var to = parseFloat(el.getAttribute("data-mx-count")), pre = el.getAttribute("data-prefix") || "", suf = el.getAttribute("data-suffix") || "", t0 = null;
+      var tick = function (t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(2, -10 * k);
+        el.textContent = pre + fmt(to * (k === 1 ? 1 : e)) + suf; if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    vis.forEach(function (v) {
+      var n = parseInt(v.getAttribute("data-steps"), 10) || 1, gap = parseInt(v.getAttribute("data-gap"), 10) || 750, t0 = parseInt(v.getAttribute("data-t0"), 10) || 300;
+      var fill = $(".mx-fill", v);
+      var set = function (k, animate) {
+        if (fill) fill.style.setProperty("--p", n > 1 ? Math.min(1, (k - 1) / (n - 1)) : 1);
+        $$("[data-mx-node]", v).forEach(function (el) { var i = parseInt(el.getAttribute("data-mx-node"), 10);
+          el.classList.toggle("is-done", i < k || (k >= n && i === n)); el.classList.toggle("is-cur", i === k && k < n); });
+        $$("[data-mx-row]", v).forEach(function (el) { var i = parseInt(el.getAttribute("data-mx-row"), 10), was = el.classList.contains("is-in");
+          el.classList.toggle("is-in", i <= k); el.classList.toggle("is-new", i === k);
+          if (animate && i === k && !was) $$("[data-mx-count]", el).forEach(function (c) { count(c, 900); }); });
+        $$("[data-mx-at]", v).forEach(function (el) { el.classList.toggle("is-in", parseInt(el.getAttribute("data-mx-at"), 10) <= k); });
+        v.classList.toggle("is-done", k >= n);
+      };
+      if (reduced || !("IntersectionObserver" in window)) { set(n, false); return; }
+      set(0, false);
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        for (var k = 1; k <= n; k++) (function (k) { setTimeout(function () { set(k, true); }, t0 + (k - 1) * gap); })(k);
+      }, { threshold: 0.4 });
+      io.observe(v);
+    });
+  })();
+
   /* 4b. Legal pages: "On this page" list follows the section being read ---- */
   (function legalToc() {
     var toc = $("[data-toc]");
