@@ -513,14 +513,22 @@ a.card:hover { border-color: var(--fg); transform: translateY(-4px); }
 
 /* Office detail cards (Offices page) */
 .office-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
-.ocard { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); padding: clamp(26px, 3vw, 44px); display: grid; grid-template-columns: 1fr auto; gap: 18px 24px; }
-.ocard .beacon { width: 96px; height: 96px; margin: 0; grid-column: 2; grid-row: 1 / span 2; }
+.ocard { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; gap: 0; height: 100%; }
+.ocard-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 96px; padding-bottom: 22px; }   /* fixed head height: the divider sits at the same line in every card */
+.ocard-title { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ocard .beacon { width: 72px; height: 72px; margin: 0; flex: none; }
 .ocard .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.ocard h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 500; letter-spacing: -0.03em; }
-.ocard dl { grid-column: 1 / -1; display: grid; grid-template-columns: 110px 1fr; gap: 10px 20px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 6px; }
-.ocard dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 3px; }
-.ocard dd { color: var(--fg-2); }
-.ocard .actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.ocard .k .clock { color: var(--accent); }
+.ocard h2 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.ocard dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line); }
+.ocard dt, .ocard dd { padding: 16px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.ocard dl > :nth-last-child(-n+2) { border-bottom: 0; }
+.ocard dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 20px; }
+.ocard dd { color: var(--fg-2); font-size: 1.02rem; line-height: 1.5; margin: 0; }
+.ocard dd a:not(.link-arrow) { color: var(--fg); transition: color 0.25s; }
+.ocard dd a:not(.link-arrow):hover { color: var(--accent); }
+.ocard .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); }   /* pinned to the bottom so buttons line up across a row */
+.office-cards > * { min-width: 0; }
 .chip-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; transition: border-color 0.25s, background-color 0.25s; }
 .chip-btn:hover { border-color: var(--fg); }
 .chip-btn svg { width: 13px; height: 13px; }
@@ -1210,10 +1218,12 @@ html.reduced .story-art .drive--rtl { transform: translateX(-110px); }
 
 /* Phones, second pass (14 Dec 2026) */
 @media (max-width: 600px) {
-  .ocard { grid-template-columns: 1fr 64px; gap: 14px 16px; }
-  .ocard .beacon { width: 64px; height: 64px; }
-  .ocard dl { grid-template-columns: 1fr; gap: 2px; }       /* label above its value, so addresses use the full width */
-  .ocard dd + dt { margin-top: 12px; }
+  .ocard-head { min-height: 0; gap: 16px; padding-bottom: 18px; }
+  .ocard .beacon { width: 52px; height: 52px; }
+  .ocard dl { grid-template-columns: 1fr; }                  /* label above its value, so addresses use the full width */
+  .ocard dt { padding: 14px 0 2px; border-bottom: 0; }
+  .ocard dd { padding: 0 0 14px; }
+  .ocard dl > dt:nth-last-child(2) { border-bottom: 0; }
   .ocard .actions { flex-direction: row; flex-wrap: wrap; }
   .ocard .actions { gap: 8px; }
   .ocard .actions .chip-btn { flex: 0 0 auto; padding: 0 12px; gap: 7px; font-size: 13.5px; }
