@@ -520,8 +520,19 @@
           el.classList.toggle("is-in", i <= k); el.classList.toggle("is-new", i === k);
           if (animate && i === k && !was) $$("[data-mx-count]", el).forEach(function (c) { count(c, 900); }); });
         $$("[data-mx-at]", v).forEach(function (el) { el.classList.toggle("is-in", parseInt(el.getAttribute("data-mx-at"), 10) <= k); });
+        $$("[data-mx-num]", v).forEach(function (el) { el.textContent = $$("[data-mx-at][data-done]", v).filter(function (x) { return parseInt(x.getAttribute("data-mx-at"), 10) <= k; }).length; });
         v.classList.toggle("is-done", k >= n);
       };
+      // legend filters (hover, keyboard focus or tap a status to pick out its items)
+      var fl = $$("[data-filter]", v), canHover = window.matchMedia("(hover: hover)").matches;
+      var pick = function (f) { if (f) v.setAttribute("data-filter", f); else v.removeAttribute("data-filter");
+        fl.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === f)); }); };
+      fl.forEach(function (b) { var f = b.getAttribute("data-filter");
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { pick(v.getAttribute("data-filter") === f && !canHover ? null : f); });
+        b.addEventListener("focus", function () { if (b.matches(":focus-visible")) pick(f); });
+        if (canHover) { b.addEventListener("mouseenter", function () { pick(f); }); b.addEventListener("mouseleave", function () { pick(null); }); }
+        b.addEventListener("blur", function () { pick(null); }); });
       if (reduced || !("IntersectionObserver" in window)) { set(n, false); return; }
       set(0, false);
       var io = new IntersectionObserver(function (es) {
