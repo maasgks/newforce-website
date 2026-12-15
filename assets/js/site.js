@@ -532,6 +532,67 @@
     });
   })();
 
+  /* 4e. Hub visual ([data-mx-hub]): systems wire up to SEL one by one, then data keeps flowing.
+     Hover, focus or tap a system to see what moves through its connection. */
+  (function motionHub() {
+    $$("[data-mx-hub]").forEach(function (v) {
+      var net = $(".mx-net", v), svg = $(".mx-wires", v), core = $(".mx-core", v), tiles = $$(".mx-sys", v);
+      var gap = parseInt(v.getAttribute("data-gap"), 10) || 520, t0 = parseInt(v.getAttribute("data-t0"), 10) || 400;
+      var NS = "http://www.w3.org/2000/svg", wires = [];
+      svg.innerHTML = '<defs><linearGradient id="mx-wg" x1="0" x2="1"><stop offset="0" stop-color="#f28a1a" stop-opacity=".25"/><stop offset=".5" stop-color="#f28a1a" stop-opacity=".9"/><stop offset="1" stop-color="#f28a1a" stop-opacity=".25"/></linearGradient></defs>';
+      tiles.forEach(function (t, i) {
+        var g = document.createElementNS(NS, "g"); g.setAttribute("class", "mx-w"); g.setAttribute("data-w", i + 1);
+        ["base", "lit", "pk in", "pk out"].forEach(function (c) { var p = document.createElementNS(NS, "path"); p.setAttribute("class", c); p.setAttribute("pathLength", "100"); g.appendChild(p); });
+        g.style.setProperty("--d", (i * 0.6).toFixed(2)); svg.appendChild(g); wires.push(g);
+      });
+      var draw = function () {
+        var nb = net.getBoundingClientRect(), cb = core.getBoundingClientRect();
+        tiles.forEach(function (t, i) {
+          var r = t.getBoundingClientRect(), left = r.left + r.width / 2 < cb.left + cb.width / 2;
+          var x1 = (left ? r.right : r.left) - nb.left, y1 = r.top + r.height / 2 - nb.top;
+          var x2 = (left ? cb.left : cb.right) - nb.left, y2 = cb.top + cb.height / 2 - nb.top + (i % 2 ? 1 : -1) * cb.height * 0.18;
+          var dx = (x2 - x1) * 0.55;
+          var d = "M" + x1 + "," + y1 + " C" + (x1 + dx) + "," + y1 + " " + (x2 - dx) + "," + y2 + " " + x2 + "," + y2;
+          $$("path", wires[i]).forEach(function (p) { p.setAttribute("d", d); });
+        });
+      };
+      draw();
+      if ("ResizeObserver" in window) new ResizeObserver(draw).observe(net);
+      window.addEventListener("load", draw);
+      var cnt = $(".mx-cnt", v);
+      var on = function (k) {
+        core.classList.add("is-in");
+        tiles.forEach(function (t, i) { t.classList.toggle("is-in", true); t.classList.toggle("is-on", i < k); wires[i].classList.toggle("is-on", i < k); });
+        if (cnt) cnt.textContent = k;
+        v.classList.toggle("is-done", k >= tiles.length);
+      };
+      // interaction
+      var act = function (k) {
+        if (!k) v.removeAttribute("data-act"); else v.setAttribute("data-act", k);
+        tiles.forEach(function (t, i) { t.setAttribute("aria-pressed", String(i + 1 === k)); });
+        wires.forEach(function (w, i) { w.classList.toggle("is-act", i + 1 === k); });
+        $$("[data-info]", v).forEach(function (p) { p.classList.toggle("is-on", parseInt(p.getAttribute("data-info"), 10) === (k || 0)); });
+      };
+      var hover = window.matchMedia("(hover: hover)").matches;
+      tiles.forEach(function (t, i) {
+        t.addEventListener("click", function () { act(t.getAttribute("aria-pressed") === "true" && !hover ? 0 : i + 1); });
+        t.addEventListener("focus", function () { if (t.matches(":focus-visible")) act(i + 1); });   // keyboard only; taps are handled by click
+        if (hover) t.addEventListener("mouseenter", function () { act(i + 1); });
+      });
+      if (hover) $(".mx-net", v).addEventListener("mouseleave", function () { act(0); });
+      v.addEventListener("focusout", function (e) { if (!v.contains(e.relatedTarget)) act(0); });
+      if (reduced || !("IntersectionObserver" in window)) { on(tiles.length); return; }
+      tiles.forEach(function (t) { t.classList.remove("is-in"); });
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect(); draw();
+        setTimeout(function () { core.classList.add("is-in"); }, 100);
+        tiles.forEach(function (t, i) { setTimeout(function () { t.classList.add("is-in"); }, 250 + i * 90); });
+        for (var k = 1; k <= tiles.length; k++) (function (k) { setTimeout(function () { on(k); }, t0 + k * gap); })(k);
+      }, { threshold: 0.4 });
+      io.observe(v);
+    });
+  })();
+
   /* 4b. Legal pages: "On this page" list follows the section being read ---- */
   (function legalToc() {
     var toc = $("[data-toc]");
