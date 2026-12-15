@@ -2352,3 +2352,18 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
   .nl-topics li { font-size: 12.5px; padding: 4px 10px; }
 }
 .reduced .nl-eyebrow span { animation: none; }
+
+/* ---- Small-phone fixes for the .mx visuals and the insights strip (QA at 320–430px) ---- */
+.mx-leg button { min-height: 32px; }
+.nl-form { min-width: 0; }
+@media (max-width: 560px) { .nl-field input, .nl-btn { width: 100%; min-width: 0; } }
+@container (max-width: 360px) {
+  .mx-imm .mx-node b { font-size: .7em; }
+  .mx-imm .mx-date { font-size: .64em; white-space: nowrap; }
+  .mx-imm .mx-date.cur { font-size: 0; } .mx-imm .mx-date.cur::after { content: "Now"; font-size: .64rem; }
+  .mx-net:has(.mx-col) { gap: 0 1em; }
+  .mx-hubv .mx-sys { padding: .7em .25em .6em; } .mx-hubv .mx-sys-t b { font-size: .86em; }
+  .mx-hubv .mx-core-in { padding: .8em .55em; } .mx-hubv .mx-core-in b { font-size: 1.15em; } .mx-hubv .mx-core-in small { font-size: .66em; }
+  .mx-tri { gap: 4.4em 7%; } .mx-rel .mx-sys .mx-sys-t b { font-size: .88em; }
+  .mx-node b { font-size: .7em; }
+}
