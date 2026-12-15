@@ -61,8 +61,8 @@
     <div class="fr">
       <article class="fr-row" data-reveal>
 
-        <!-- ADT feature visuals (15 Dec 2026, v3): each feature drawn as a diagram of its data (who employs whom, pay run by country, the relocation journey, compliance by country); desktop and phone versions. No product screenshots, at the user's request. Demo data from the ADT prototype. Was: live HTML from _src/partials/pv-adti-*.html (14 Dec 2026). Names and figures are demo data from the ADT Revamp prototype; the country mix and amounts are illustrative. PENDING: sign-off on names and figures. -->
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/adt-viz-eor-m.webp 720w, /assets/img/adt-viz-eor-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/adt-viz-eor.webp" srcset="/assets/img/adt-viz-eor.webp 1200w, /assets/img/adt-viz-eor@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="Employer of record: your company directs the work, ADT's local entity in the Netherlands is the legal employer and handles contract, payroll and tax, benefits and labour law, and Sanne de Vries, Payroll Specialist, is employed on a permanent contract. Ready for payroll."></picture></div>
+        <!-- ADT feature visuals (15 Dec 2026, v4): live HTML diagrams from _src/partials/pv-vz-*.html, animated on scroll. No product screenshots, at the user's request. Demo data from the ADT prototype. Was: live HTML from _src/partials/pv-adti-*.html (14 Dec 2026). Names and figures are demo data from the ADT Revamp prototype; the country mix and amounts are illustrative. PENDING: sign-off on names and figures. -->
+        <div class="fr-art vz-host">{{pv_vz_eor}}</div>
         <div class="fr-text">
           <span class="fr-num">01</span>
           <h3 class="fr-title">Employer of record</h3>
@@ -71,7 +71,7 @@
       </article>
       <article class="fr-row" data-reveal>
 
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/adt-viz-payroll-m.webp 720w, /assets/img/adt-viz-payroll-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/adt-viz-payroll.webp" srcset="/assets/img/adt-viz-payroll.webp 1200w, /assets/img/adt-viz-payroll@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="May 2026 pay run for 128 employees in four countries: Netherlands EUR 184,200 paid, Germany EUR 212,450 paid, United Kingdom GBP 98,760 processing, Spain EUR 121,300 scheduled. Payslip sent to Sanne de Vries, €4,612 net, taxes filed."></picture></div>
+        <div class="fr-art vz-host">{{pv_vz_payroll}}</div>
         <div class="fr-text">
           <span class="fr-num">02</span>
           <h3 class="fr-title">Global payroll</h3>
@@ -80,7 +80,7 @@
       </article>
       <article class="fr-row" data-reveal>
 
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/adt-viz-immigration-m.webp 720w, /assets/img/adt-viz-immigration-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/adt-viz-immigration.webp" srcset="/assets/img/adt-viz-immigration.webp 1200w, /assets/img/adt-viz-immigration@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="Priya Raman, Solutions Architect, moving from India to Germany: documents collected 12 May, application submitted 20 May, authority review in progress, then permit issued and arrival and registration."></picture></div>
+        <div class="fr-art vz-host">{{pv_vz_immigration}}</div>
         <div class="fr-text">
           <span class="fr-num">03</span>
           <h3 class="fr-title">Immigration support</h3>
@@ -89,7 +89,7 @@
       </article>
       <article class="fr-row" data-reveal>
 
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/adt-viz-compliance-m.webp 720w, /assets/img/adt-viz-compliance-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/adt-viz-compliance.webp" srcset="/assets/img/adt-viz-compliance.webp 1200w, /assets/img/adt-viz-compliance@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="Compliance items by country, 3 of 5 active: Netherlands Final Settlement Approval (PEO) and Employee KYC Review (EOR) active; India Provident Fund Registration (EOR) active and Gratuity Registration (PEO) inactive; Spain Work Permit Verification (EOR) inactive."></picture></div>
+        <div class="fr-art vz-host">{{pv_vz_compliance}}</div>
         <div class="fr-text">
           <span class="fr-num">04</span>
           <h3 class="fr-title">Workforce compliance</h3>

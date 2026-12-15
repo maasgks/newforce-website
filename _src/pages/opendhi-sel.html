@@ -55,11 +55,11 @@
     </div>
     <!-- Feature showcase (15 Dec 2026): list on the left, the selected feature's illustration on one large stage; stacked cards on phones. -->
     <!-- PENDING: which systems can be named on the page (e.g. SAP S/4HANA) — Sada. The labels in the illustration are generic. -->
-    <!-- SEL feature visuals (15 Dec 2026, v3): data diagrams matching the ADT page; desktop and phone versions. Demo data from the earlier illustrations. -->
+    <!-- SEL feature visuals (15 Dec 2026, v4): live HTML diagrams from _src/partials/pv-vz-*.html, animated on scroll. Demo data from the earlier illustrations. -->
     <div class="fr">
       <article class="fr-row" data-reveal>
 
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/sel-viz-journey-m.webp 720w, /assets/img/sel-viz-journey-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/sel-viz-journey.webp" srcset="/assets/img/sel-viz-journey.webp 1200w, /assets/img/sel-viz-journey@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="Anika Shah's hire and onboard journey in the Netherlands: request, quote and approval done, the contract being signed, then live. Quote €9,963 a month, approved; contract EC-7102, signing."></picture></div>
+        <div class="fr-art vz-host">{{pv_vz_journey}}</div>
         <div class="fr-text">
           <span class="fr-num">01</span>
           <h3 class="fr-title">Business journeys, end to end</h3>
@@ -68,7 +68,7 @@
       </article>
       <article class="fr-row" data-reveal>
 
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/sel-viz-systems-m.webp 720w, /assets/img/sel-viz-systems-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/sel-viz-systems.webp" srcset="/assets/img/sel-viz-systems.webp 1200w, /assets/img/sel-viz-systems@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="One SEL flow running through four connected systems: ERP for orders and stock, finance for ledger and invoices, HR for people and payroll, and operations for tickets and SLAs."></picture></div>
+        <div class="fr-art vz-host">{{pv_vz_systems}}</div>
         <div class="fr-text">
           <span class="fr-num">02</span>
           <h3 class="fr-title">Works with the systems you have</h3>
@@ -77,7 +77,7 @@
       </article>
       <article class="fr-row" data-reveal>
 
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/sel-viz-approval-m.webp 720w, /assets/img/sel-viz-approval-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/sel-viz-approval.webp" srcset="/assets/img/sel-viz-approval.webp 1200w, /assets/img/sel-viz-approval@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="Maker and checker: Priya R. prepares payment batch #2041, €48,200.00 for 12 payments in 3 countries, submitted at 10:12; Karan M. approves it at 10:40 as the second-person check."></picture></div>
+        <div class="fr-art vz-host">{{pv_vz_approval}}</div>
         <div class="fr-text">
           <span class="fr-num">03</span>
           <h3 class="fr-title">Maker and checker approval</h3>
@@ -86,7 +86,7 @@
       </article>
       <article class="fr-row" data-reveal>
 
-        <div class="fr-art feat-art--shot"><picture><source media="(max-width: 600px)" srcset="/assets/img/sel-viz-audit-m.webp 720w, /assets/img/sel-viz-audit-m@2x.webp 1440w" sizes="100vw" width="720" height="900"><img src="/assets/img/sel-viz-audit.webp" srcset="/assets/img/sel-viz-audit.webp 1200w, /assets/img/sel-viz-audit@2x.webp 2400w" sizes="(min-width: 901px) 58vw, 100vw" width="1200" height="615" loading="lazy" alt="Audit trail for contract EC-7102 on 14 May 2026: request created by Anika S. at 09:02, quote approved by Karan M. at 09:14, agreement signed by Norrbridge at 10:31, deposit cleared by Meera I. at 11:05. Locked record."></picture></div>
+        <div class="fr-art vz-host">{{pv_vz_audit}}</div>
         <div class="fr-text">
           <span class="fr-num">04</span>
           <h3 class="fr-title">Full audit trail</h3>

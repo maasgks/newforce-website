@@ -455,6 +455,49 @@
     sel.addEventListener("change", mark);
   });
 
+  /* 4c. Feature visuals on product pages: each plays its story step by step with a caption.
+     [data-at] appears at its step, [data-st] turns from pending to done, [data-prog] fills to the
+     value given for the step. Plays once when scrolled into view; dots jump to a step; Replay restarts. */
+  (function featureStories() {
+    var vis = $$("[data-vz]");
+    if (!vis.length) return;
+    var STEP = 2600;                                    // time each caption stays up
+    vis.forEach(function (v) {
+      var n = parseInt(v.getAttribute("data-stages"), 10) || 1, stage = 0, timer = null;
+      var says = $$("[data-say]", v), dots = $$("[data-go]", v), cur = $(".vz-cur", v), replay = $(".vz-replay", v);
+      var set = function (k) {
+        stage = k;
+        $$("[data-at],[data-st]", v).forEach(function (el) {
+          var at = parseInt(el.getAttribute("data-at") || el.getAttribute("data-st"), 10);
+          el.classList.toggle("on", at <= k);
+        });
+        $$("[data-st]", v).forEach(function (el) { el.classList.toggle("cur-step", parseInt(el.getAttribute("data-st"), 10) === k); });
+        $$("[data-prog]", v).forEach(function (el) {
+          var map = JSON.parse(el.getAttribute("data-prog")), val = 0;
+          Object.keys(map).forEach(function (s) { if (parseInt(s, 10) <= k) val = map[s]; });
+          el.style.setProperty("--p", val + "%");
+        });
+        says.forEach(function (li) { li.classList.toggle("cur", parseInt(li.getAttribute("data-say"), 10) === k); });
+        dots.forEach(function (d) { var g = parseInt(d.getAttribute("data-go"), 10); d.classList.toggle("cur", g === k); d.classList.toggle("done", g < k); });
+        if (cur) cur.textContent = Math.max(1, k);
+        if (k >= 1 && $("[data-fly]", v)) v.classList.add("flying");
+      };
+      var stop = function () { clearInterval(timer); timer = null; };
+      var play = function () {
+        stop(); v.classList.remove("flying"); void v.offsetWidth; set(1);
+        timer = setInterval(function () { if (stage >= n) { stop(); return; } set(stage + 1); }, STEP);
+      };
+      dots.forEach(function (d) { d.addEventListener("click", function () { stop(); set(parseInt(d.getAttribute("data-go"), 10)); }); });
+      if (replay) replay.addEventListener("click", function () { set(0); setTimeout(play, 250); });
+      if (reduced || !("IntersectionObserver" in window)) { set(n); v.classList.add("is-in"); return; }
+      v.classList.add("vz-armed"); set(0);
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { io.disconnect(); v.classList.add("is-in"); setTimeout(play, 300); }
+      }, { threshold: 0.35 });
+      io.observe(v);
+    });
+  })();
+
   /* 4b. Legal pages: "On this page" list follows the section being read ---- */
   (function legalToc() {
     var toc = $("[data-toc]");
