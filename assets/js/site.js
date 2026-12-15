@@ -604,6 +604,76 @@
     });
   })();
 
+  /* 4f. Relation diagram ([data-mx-rel]): nodes, labelled wires drawn on a timeline, role info on hover/tap */
+  (function motionRel() {
+    $$("[data-mx-rel]").forEach(function (v) {
+      var net = $(".mx-net", v), svg = $(".mx-wires", v), NS = "http://www.w3.org/2000/svg";
+      var spec = JSON.parse(v.getAttribute("data-wires") || "[]"), n = parseInt(v.getAttribute("data-steps"), 10) || 1;
+      var gap = parseInt(v.getAttribute("data-gap"), 10) || 600, t0 = parseInt(v.getAttribute("data-t0"), 10) || 300;
+      var node = function (id) { return $('[data-node="' + id + '"]', v); };
+      var W = spec.map(function (w, i) {
+        var g = document.createElementNS(NS, "g"); g.setAttribute("class", "mx-w " + w.c);
+        ["base", "lit", "pk in", "pk out"].forEach(function (c) { var p = document.createElementNS(NS, "path"); p.setAttribute("class", c); p.setAttribute("pathLength", "100"); g.appendChild(p); });
+        g.style.setProperty("--d", (i * 0.7).toFixed(2)); svg.appendChild(g);
+        var lab = document.createElement("span"); lab.className = "mx-lab " + w.c; lab.textContent = w.lab; lab.setAttribute("aria-hidden", "true"); net.appendChild(lab);
+        return { s: w, g: g, lab: lab };
+      });
+      var pt = function (r, a, nb) {
+        var x = r.left - nb.left, y = r.top - nb.top;
+        if (a === "top") return [x + r.width / 2, y, 0, -1];
+        if (a === "top-l") return [x + r.width * 0.26, y, 0, -1];
+        if (a === "top-r") return [x + r.width * 0.74, y, 0, -1];
+        if (a === "bottom") return [x + r.width / 2, y + r.height, 0, 1];
+        if (a === "left") return [x, y + r.height / 2, -1, 0];
+        return [x + r.width, y + r.height / 2, 1, 0];
+      };
+      var draw = function () {
+        var nb = net.getBoundingClientRect();
+        W.forEach(function (w) {
+          var a = pt(node(w.s.f).getBoundingClientRect(), w.s.fa, nb), b = pt(node(w.s.t).getBoundingClientRect(), w.s.ta, nb);
+          var dist = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(28, dist * (w.s.fa === w.s.ta ? 0.32 : 0.45));
+          if (w.s.fa === "top" && w.s.ta === "top") k = Math.min(k, (Math.min(a[1], b[1]) - 12) / 0.75);   // keep the arc inside the diagram
+          if (a[3] && b[3] && a[3] !== b[3]) k = Math.min(k, Math.abs(b[1] - a[1]) * 0.55);   // vertical S-curves stay inside the gap
+          var c1 = [a[0] + a[2] * k, a[1] + a[3] * k], c2 = [b[0] + b[2] * k, b[1] + b[3] * k];
+          var d = "M" + a[0] + "," + a[1] + " C" + c1[0] + "," + c1[1] + " " + c2[0] + "," + c2[1] + " " + b[0] + "," + b[1];
+          $$("path", w.g).forEach(function (p) { p.setAttribute("d", d); });
+          w.lab.style.left = ((a[0] + 3 * c1[0] + 3 * c2[0] + b[0]) / 8) + "px";
+          w.lab.style.top = ((a[1] + 3 * c1[1] + 3 * c2[1] + b[1]) / 8) + "px";
+        });
+      };
+      draw();
+      if ("ResizeObserver" in window) new ResizeObserver(draw).observe(net);
+      window.addEventListener("load", draw);
+      var set = function (k) {
+        $$("[data-mx-at]", v).forEach(function (el) { el.classList.toggle("is-in", parseInt(el.getAttribute("data-mx-at"), 10) <= k); });
+        W.forEach(function (w) { var on = w.s.at <= k; w.g.classList.toggle("is-on", on); w.lab.classList.toggle("is-on", on); });
+        v.classList.toggle("is-done", k >= n);
+        if (k >= 1) draw();
+      };
+      var hover = window.matchMedia("(hover: hover)").matches;
+      var act = function (id) {
+        if (id) v.setAttribute("data-act", id); else v.removeAttribute("data-act");
+        $$("[data-node]", v).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-node") === id)); });
+        W.forEach(function (w) { var hit = !!id && (w.s.f === id || w.s.t === id); w.g.classList.toggle("is-act", hit); w.lab.classList.toggle("is-act", hit); });
+        $$("[data-info]", v).forEach(function (p) { p.classList.toggle("is-on", p.getAttribute("data-info") === (id || "0")); });
+      };
+      $$("[data-node]", v).forEach(function (b) { var id = b.getAttribute("data-node");
+        b.addEventListener("click", function () { act(v.getAttribute("data-act") === id && !hover ? null : id); });
+        b.addEventListener("focus", function () { if (b.matches(":focus-visible")) act(id); });
+        if (hover) b.addEventListener("mouseenter", function () { act(id); });
+      });
+      if (hover) net.addEventListener("mouseleave", function () { act(null); });
+      v.addEventListener("focusout", function (e) { if (!v.contains(e.relatedTarget)) act(null); });
+      if (reduced || !("IntersectionObserver" in window)) { set(n); return; }
+      set(0);
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        for (var k = 1; k <= n; k++) (function (k) { setTimeout(function () { set(k); }, t0 + (k - 1) * gap); })(k);
+      }, { threshold: 0.4 });
+      io.observe(v);
+    });
+  })();
+
   /* 4b. Legal pages: "On this page" list follows the section being read ---- */
   (function legalToc() {
     var toc = $("[data-toc]");

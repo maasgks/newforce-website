@@ -112,3 +112,10 @@ and tick it off here.
 - Before launch: add subscribers to a mailing tool that sends an unsubscribe link (the small print says
   "Unsubscribe any time"), and update the Privacy Policy, which today covers inquiries only.
 - Check that the server accepts a submission with no phone and no organisation (the sign-up sends only an email).
+
+## Feature visuals v2 (ADT and SEL pages, 15 Dec 2026): copy to confirm
+- SEL "Works with the systems you have": the one-line descriptions shown on hover/tap for ERP, Finance,
+  HR and Operations describe what SEL exchanges with each system. They're written as examples; product should confirm.
+- ADT "Workforce compliance": statuses are now Done / In review / Scheduled with short notes
+  ("Filed and recorded", "With the local authority", "Due before the start date"); the summary says "0 overdue". Sample data.
+- ADT "Employer of record": role descriptions for the client, ADT Netherlands and the employee shown on hover/tap.
