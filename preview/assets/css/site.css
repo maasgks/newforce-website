@@ -1359,8 +1359,65 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
 .fx-foot { padding-top: 16px; margin-top: 4px; }
 .fx-legal { font-size: 13px; }
 @media (max-width: 640px) {
-  .fx-grid { grid-template-columns: 1fr 1fr; }
-  .fx-grid .fx-field:nth-child(-n+2) { grid-column: 1 / -1; }
+  .fx-grid { grid-template-columns: 1fr; }                      /* one field per row: the phone label needs the width */
   .fx-chip span { font-size: 13.5px; padding: 6px 11px; }
 }
 @media (max-width: 360px) { .fx-grid { grid-template-columns: 1fr; } }
+
+/* Contact page, form first (15 Dec 2026)
+   The form is the page's job: it gets most of the width, a solid surface, an orange top edge and depth.
+   The side column is reduced to one quiet card for calls and a link to the Offices page. */
+.contact-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 3.6vw, 56px); }
+.form-card.fx { position: relative; background: #fffdf9; border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 80px -30px rgba(40, 24, 6, .28), 0 8px 24px -12px rgba(40, 24, 6, .12); }
+.form-card.fx::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--accent), #ffb45e 60%, var(--accent)); }
+.form-card.fx::after { content: ""; position: absolute; right: -120px; top: -140px; width: 360px; height: 360px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent); }
+.form-card.fx > * { position: relative; z-index: 1; }
+.fx-head { margin-bottom: 26px; }
+.fx-title { font-size: clamp(1.8rem, 2.9vw, 2.6rem); margin-top: 10px; }
+.fx-form { gap: 18px; }
+.fx-lbl { color: var(--fg-2); }
+.fx-topics { display: grid; gap: 10px; }
+.fx-tgroup { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: start; gap: 6px 14px; }
+.fx-tname { font-size: 13px; color: var(--muted); padding-top: 8px; }
+.fx-chip span { background: #fff; }
+.fx-chip input:checked + span { background: var(--ink); }
+.fx-field input, .fx-field textarea { background: #fff; border-color: color-mix(in srgb, var(--fg) 14%, transparent); }
+.fx-field input:hover, .fx-field textarea:hover { border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
+.fx-field textarea { min-height: 110px; }
+.fx-foot { border-top-color: color-mix(in srgb, var(--fg) 10%, transparent); }
+.fx-submit { min-height: 52px; padding-left: 26px; }
+
+.contact-side { gap: 14px; position: sticky; top: 110px; }
+.cside-card { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 24px; background: color-mix(in srgb, var(--fg) 2.5%, transparent); }
+.cside-card--quiet { background: transparent; }
+.contact-side .k { font-size: 11px; margin-bottom: 10px; }
+.contact-side .phones li { padding: 9px 0; align-items: baseline; }
+.contact-side .phones a { font-size: 1.05rem; color: var(--fg); transition: color .25s; }
+.contact-side .phones a:hover { color: var(--accent); }
+.contact-side .phones span { font-size: 13px; }
+.cside-note { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
+.cside-card--quiet .cside-note { margin-top: 0; }
+.cside-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); font-size: 14.5px; color: var(--fg-2); transition: border-color .25s, color .25s; }
+.cside-link .k { margin-bottom: 4px; }
+.cside-link:hover { border-color: var(--fg); color: var(--fg); }
+.cside-link .ico svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
+.cside-link:hover .ico svg { transform: translateX(4px); }
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-side { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cside-link { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .contact-side { grid-template-columns: 1fr; }
+  .fx-tgroup { grid-template-columns: 1fr; gap: 6px; }
+  .fx-tname { padding-top: 0; }
+  .form-card.fx::after { display: none; }
+}
+
+/* About: registered offices table (15 Dec 2026) */
+.table .tsub { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.table .row-future td { color: var(--muted); }
+.table .row-future td:first-child { color: var(--fg); }
+.tag-future { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-right: 10px; border-radius: 999px; border: 1px dashed var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); vertical-align: 2px; }

@@ -20,7 +20,7 @@
       <div class="fx-head">
         <p class="eyebrow">Send an inquiry</p>
         <h2 class="fx-title">Tell us what you need.</h2>
-        <p class="fx-sub">Takes about a minute. Only name, email and a line about what you need are required.</p>
+        <p class="fx-sub">Takes about a minute. Fields marked <span class="req">*</span> are required.</p>
       </div>
       <form id="enqForm" class="fx-form" novalidate>
         <div class="hp" aria-hidden="true">
@@ -29,14 +29,14 @@
         </div>
         <!-- Values are sent as-is to /contact-submit as "interest". Chip text is shortened; the values are not. -->
         <fieldset class="fx-row">
-          <legend class="fx-lbl">Topic</legend>
-          <div class="fx-chips"><label class="fx-chip"><input type="radio" name="interest" value="Staff augmentation"><span>Staff augmentation</span></label><label class="fx-chip"><input type="radio" name="interest" value="BPO solutions"><span>BPO</span></label><label class="fx-chip"><input type="radio" name="interest" value="IT consulting"><span>IT consulting</span></label><label class="fx-chip"><input type="radio" name="interest" value="AI data centers"><span>AI data centers</span></label><label class="fx-chip"><input type="radio" name="interest" value="NetSuite managed services"><span>NetSuite</span></label><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi ADT"><span>OpenDhi ADT</span></label><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi SEL"><span>OpenDhi SEL</span></label><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi ONC"><span>OpenDhi ONC</span></label><label class="fx-chip"><input type="radio" name="interest" value="Partnership or supplier onboarding"><span>Partnership</span></label><label class="fx-chip"><input type="radio" name="interest" value="Something else"><span>Something else</span></label></div>
+          <legend class="fx-lbl">What is it about?</legend>
+          <div class="fx-topics"><div class="fx-tgroup"><span class="fx-tname">Services</span><div class="fx-chips"><label class="fx-chip"><input type="radio" name="interest" value="Staff augmentation"><span>Staff augmentation</span></label><label class="fx-chip"><input type="radio" name="interest" value="BPO solutions"><span>BPO</span></label><label class="fx-chip"><input type="radio" name="interest" value="IT consulting"><span>IT consulting</span></label><label class="fx-chip"><input type="radio" name="interest" value="AI data centers"><span>AI data centers</span></label><label class="fx-chip"><input type="radio" name="interest" value="NetSuite managed services"><span>NetSuite</span></label><label class="fx-chip"><input type="radio" name="interest" value="Partnership or supplier onboarding"><span>Partnership</span></label><label class="fx-chip"><input type="radio" name="interest" value="Something else"><span>Something else</span></label></div></div><div class="fx-tgroup"><span class="fx-tname">OpenDhi products</span><div class="fx-chips"><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi ADT"><span>OpenDhi ADT</span></label><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi SEL"><span>OpenDhi SEL</span></label><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi ONC"><span>OpenDhi ONC</span></label></div></div></div>
         </fieldset>
         <div class="fx-grid">
           <div class="fx-field"><input id="f_name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="e_name"><label for="f_name">Your name <span class="req">*</span></label><p class="fx-err" id="e_name">Add your name.</p></div>
           <div class="fx-field"><input id="f_email" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required aria-describedby="e_email"><label for="f_email">Work email <span class="req">*</span></label><p class="fx-err" id="e_email">Enter a valid email address.</p></div>
-          <div class="fx-field"><input id="f_org" name="organization" type="text" autocomplete="organization" placeholder=" "><label for="f_org">Company</label></div>
-          <div class="fx-field"><input id="f_phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" "><label for="f_phone">Phone <span class="opt">optional</span></label></div>
+          
+          <div class="fx-field"><input id="f_phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required aria-describedby="e_phone"><label for="f_phone">Phone, with country code <span class="req">*</span></label><p class="fx-err" id="e_phone">Enter a phone number with country code, e.g. +44 7700 900123.</p></div><div class="fx-field"><input id="f_org" name="organization" type="text" autocomplete="organization" placeholder=" "><label for="f_org">Company</label></div>
         </div>
         <div class="fx-field fx-field--area"><textarea id="f_msg" name="message" rows="2" placeholder=" " required aria-describedby="h_msg e_msg"></textarea><label for="f_msg">What do you need? <span class="req">*</span></label><p class="fx-err" id="e_msg">Add a line about what you need.</p>
           <p class="fx-hint" id="h_msg">A line or two is enough: what you are looking at, and roughly how big.</p></div>
@@ -59,28 +59,21 @@
       </div>
     </div>
 
-    <aside class="contact-side" data-stagger>
-      <div class="block">
-        <span class="k">Direct contact</span>
+    <aside class="contact-side" data-reveal data-delay="0.15">
+      <div class="cside-card">
+        <span class="k">Prefer to talk?</span>
         <ul class="phones">
           <li><a href="tel:+447897019789">+44 78970 19789</a><span>United Kingdom</span></li>
           <li><a href="tel:+918179490909">+91 81794 90909</a><span>India</span></li>
         </ul>
         <!-- PENDING: US number only if confirmed ours and answered; US inquiries email to be decided -->
-        <p class="body mt-s" style="font-size:15px">We are entering the US market. For US inquiries, use the form.</p>
+        <p class="cside-note">US inquiries: please use the form.</p>
       </div>
-      <div class="block">
-        <span class="k">Procurement and supplier onboarding</span>
-        <p class="body" style="font-size:15px">If you are running a formal evaluation, tell us in your first message and we will route it straight to the right people with entity details, certification status and commercial terms.</p>
+      <div class="cside-card cside-card--quiet">
+        <span class="k">Running a formal evaluation?</span>
+        <p class="cside-note">Say so in your message and we'll include entity details, certification status and commercial terms.</p>
       </div>
-      <div class="block">
-        <span class="k">Offices · Where we operate from</span>
-        <ul class="ticks">
-          <li><strong>United Kingdom, registered office</strong><br>26 Bow Road, Brooklands, Milton Keynes, MK10 7GN</li>
-          <li><strong>India, delivery center</strong><br>Unit 16, 19th Floor, The Headquarters, Orbit, Knowledge City, Raidurg, Hyderabad 500032</li>
-          <li><strong>Netherlands, office</strong><br>Queens Towers, Delflandlaan 1, 1062 EA Amsterdam</li>
-        </ul>
-      </div>
+      <a class="cside-link" href="/offices"><span><span class="k">Offices</span>Milton Keynes · Amsterdam · Hyderabad</span><span class="ico">{{arrow}}</span></a>
     </aside>
   </div>
 </section>

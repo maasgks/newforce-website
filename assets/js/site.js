@@ -182,6 +182,7 @@
       for (var k = 0; k < edges.length; k++) {
         var top = edges[k].el.getBoundingClientRect().top;
         var p = (ref - (top - band / 2)) / band;   // 0 before the band, 1 after it
+        p = Math.min(p, window.scrollY / band);      // at the very top the page keeps the first section's theme (short heroes)
         if (p <= 0) break;                           // this and later edges are still below
         t = p >= 1 ? edges[k].to : edges[k].from + (edges[k].to - edges[k].from) * ease(p);
         if (p < 1) break;
@@ -538,20 +539,32 @@
         local.charAt(0) !== "." && local.charAt(local.length - 1) !== "." && mail.indexOf("..") === -1;
     };
 
+    // Phone: digits with optional +, spaces, dashes, dots and brackets; 8 to 15 digits (E.164 allows up to 15)
+    var phoneOk = function (ph) {
+      if (!/^\+?[0-9\s().-]+$/.test(ph)) return false;
+      var digits = ph.replace(/\D/g, "").length;
+      return digits >= 8 && digits <= 15;
+    };
+
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var name = val("f_name"), mail = val("f_email"), msg = val("f_msg");
+      var name = val("f_name"), mail = val("f_email"), phone = val("f_phone"), msg = val("f_msg");
       $$("[aria-invalid]", f).forEach(function (el) { el.removeAttribute("aria-invalid"); });
-      if (!name || !mail || !msg) {
-        say("Add your name, email and a line about what you need, then send again.", "error");
+      if (!name || !mail || !phone || !msg) {
+        say("Add your name, email, phone and a line about what you need, then send again.", "error");
         var first = null;
-        [["f_name", name], ["f_email", mail], ["f_msg", msg]].forEach(function (p) { if (!p[1]) { var el = document.getElementById(p[0]); el.setAttribute("aria-invalid", "true"); first = first || el; } });
+        [["f_name", name], ["f_email", mail], ["f_phone", phone], ["f_msg", msg]].forEach(function (p) { if (!p[1]) { var el = document.getElementById(p[0]); el.setAttribute("aria-invalid", "true"); first = first || el; } });
         if (first) first.focus();
         return;
       }
       if (!emailOk(mail)) {
         say("Please enter a valid email.", "error");
         var m = document.getElementById("f_email"); m.setAttribute("aria-invalid", "true"); m.focus();
+        return;
+      }
+      if (!phoneOk(phone)) {
+        say("Please enter a phone number with country code.", "error");
+        var ph = document.getElementById("f_phone"); ph.setAttribute("aria-invalid", "true"); ph.focus();
         return;
       }
       if (inFlight) return;
@@ -564,7 +577,7 @@
       body.set("name", name);
       body.set("organization", val("f_org"));
       body.set("email", mail);
-      body.set("phone", val("f_phone"));
+      body.set("phone", phone);
       body.set("interest", interest());
       body.set("message", whenVal() ? msg + "\n\nTimeline: " + whenVal() : msg);
       body.set("website", val("f_website")); // honeypot
