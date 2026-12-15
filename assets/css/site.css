@@ -1368,11 +1368,11 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
    The form is the page's job: it gets most of the width, a solid surface, an orange top edge and depth.
    The side column is reduced to one quiet card for calls and a link to the Offices page. */
 .contact-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 3.6vw, 56px); }
-.form-card.fx { position: relative; background: #fffdf9; border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); overflow: hidden;
+.form-card.fx { position: relative; border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+  background: linear-gradient(90deg, var(--accent), #ffb45e 60%, var(--accent)) top / 100% 4px no-repeat, #fffdf9;   /* orange top edge, clipped by the radius */
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 80px -30px rgba(40, 24, 6, .28), 0 8px 24px -12px rgba(40, 24, 6, .12); }
-.form-card.fx::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--accent), #ffb45e 60%, var(--accent)); }
-.form-card.fx::after { content: ""; position: absolute; right: -120px; top: -140px; width: 360px; height: 360px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent); }
+.form-card.fx::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(380px circle at 100% 0, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }
 .form-card.fx > * { position: relative; z-index: 1; }
 .fx-head { margin-bottom: 26px; }
 .fx-title { font-size: clamp(1.8rem, 2.9vw, 2.6rem); margin-top: 10px; }
@@ -1413,7 +1413,6 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
   .contact-side { grid-template-columns: 1fr; }
   .fx-tgroup { grid-template-columns: 1fr; gap: 6px; }
   .fx-tname { padding-top: 0; }
-  .form-card.fx::after { display: none; }
 }
 
 /* About: registered offices table (15 Dec 2026) */
@@ -1495,3 +1494,38 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
 .fx-field--phone label { left: calc(var(--cc-w, 104px) + 15px); }
 .fx-field--phone .fx-err { position: absolute; left: 0; top: 100%; }
 .fx-field--phone:has([aria-invalid="true"]) { margin-bottom: 26px; }
+
+/* Dropdown (select[data-dd]), 15 Dec 2026: searchable list in the site's style.
+   No overflow:hidden on the form card any more, so the list can extend past it. */
+.dd-host { position: relative; }
+.dd-host select { pointer-events: none; }
+.dd-trigger { position: absolute; inset: 0; width: 100%; background: transparent; border: 0; cursor: pointer; border-radius: 11px 0 0 11px; }
+.dd-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.dd-host:hover .fx-cc-show, .dd-host.is-open .fx-cc-show { color: var(--accent); }
+.fx-cc::after { transition: transform .25s var(--ease); }
+.dd-host.is-open::after { transform: rotate(-135deg); margin-top: -1px; }
+.dd-pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 40; width: min(360px, 100%); padding: 8px; border-radius: 16px; background: #fff;
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+  box-shadow: 0 24px 60px -20px rgba(30, 20, 8, .35), 0 6px 18px -8px rgba(30, 20, 8, .18);
+  transform-origin: top left; animation: dd-in .18s var(--ease); }
+.dd-pop[hidden] { display: none; }
+@keyframes dd-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+.dd-search { width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  background: color-mix(in srgb, var(--fg) 3%, #fff) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%238a857c' stroke-width='1.6'><circle cx='6' cy='6' r='4.5'/><path d='M9.5 9.5 13 13' stroke-linecap='round'/></svg>") 13px 50% no-repeat;
+  font: inherit; font-size: 15px; color: var(--fg); }
+.dd-search:focus { outline: none; border-color: var(--accent); background-color: #fff; }
+.dd-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.dd-group { padding: 10px 10px 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dd-group:not(:first-child) { margin-top: 4px; border-top: 1px solid color-mix(in srgb, var(--fg) 8%, transparent); padding-top: 12px; }
+.dd-opt { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 10px; border-radius: 9px; cursor: pointer; font-size: 14.5px; color: var(--fg-2); }
+.dd-opt[hidden], .dd-group[hidden] { display: none; }
+.dd-opt.is-active { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--fg); }
+.dd-opt[aria-selected="true"] { color: var(--fg); font-weight: 500; }
+.dd-opt[aria-selected="true"] .dd-code::after { content: ""; display: inline-block; width: 10px; height: 5px; margin-left: 8px; border-left: 1.8px solid var(--accent); border-bottom: 1.8px solid var(--accent); transform: rotate(-45deg) translateY(-3px); }
+.dd-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd-code { flex: none; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.dd-opt.is-active .dd-code { color: var(--fg-2); }
+.dd-empty { padding: 16px 10px; font-size: 14px; color: var(--muted); }
+.dd-empty[hidden] { display: none; }
+@media (max-width: 600px) { .dd-pop { width: 100%; } .dd-list { max-height: 46vh; } }
+@media (prefers-reduced-motion: reduce) { .dd-pop { animation: none; } }

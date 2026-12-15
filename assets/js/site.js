@@ -290,6 +290,152 @@
     });
   }
 
+  /* 4a. Dropdowns: select[data-dd] gets a searchable list in the site's style ---
+     The native <select> stays in the page as the source of truth (form data, draft
+     restore and the no-JS fallback); the custom list only sets selectedIndex and fires
+     "change". Keyboard: arrows, Home/End, Enter, Escape, and typing filters the list. */
+  var ddUid = 0;
+  $$("select[data-dd]").forEach(function (sel) {
+    var host = sel.parentNode;
+    host.classList.add("dd-host");
+    var id = "dd" + (++ddUid);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "dd-trigger";
+    btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", id + "-pop");
+    btn.setAttribute("aria-label", (sel.getAttribute("aria-label") || "Choose") + ": " + sel.options[sel.selectedIndex].text);
+    host.appendChild(btn);
+    sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+
+    var pop = document.createElement("div");
+    pop.className = "dd-pop"; pop.id = id + "-pop"; pop.hidden = true;
+    var search = document.createElement("input");
+    search.type = "text"; search.className = "dd-search"; search.autocomplete = "off"; search.spellcheck = false;
+    search.placeholder = sel.getAttribute("data-dd-search") || "Search";
+    search.setAttribute("role", "combobox"); search.setAttribute("aria-expanded", "true");
+    search.setAttribute("aria-controls", id + "-list"); search.setAttribute("aria-autocomplete", "list");
+    search.setAttribute("aria-label", search.placeholder);
+    var list = document.createElement("ul");
+    list.className = "dd-list"; list.id = id + "-list"; list.setAttribute("role", "listbox");
+    var empty = document.createElement("p"); empty.className = "dd-empty"; empty.textContent = "No matches"; empty.hidden = true;
+    pop.appendChild(search); pop.appendChild(list); pop.appendChild(empty);
+    (sel.closest(".fx-field") || host).appendChild(pop);
+
+    // Build rows from the <select>: group titles, then options ("Name (+44)" → name and code)
+    var rows = [];
+    Array.prototype.forEach.call(sel.children, function (node, gi) {
+      var opts = node.tagName === "OPTGROUP" ? node.children : [node];
+      var head = null;
+      if (node.tagName === "OPTGROUP") {
+        head = document.createElement("li"); head.className = "dd-group"; head.setAttribute("role", "presentation");
+        head.textContent = node.label; list.appendChild(head);
+      }
+      Array.prototype.forEach.call(opts, function (o) {
+        var idx = Array.prototype.indexOf.call(sel.options, o);
+        var m = o.text.match(/^(.*?)\s*\((\+[\d ]+)\)$/);
+        var li = document.createElement("li");
+        li.className = "dd-opt"; li.id = id + "-o" + idx; li.setAttribute("role", "option");
+        li.innerHTML = '<span class="dd-name"></span><span class="dd-code"></span>';
+        li.firstChild.textContent = m ? m[1] : o.text;
+        li.lastChild.textContent = m ? m[2] : "";
+        list.appendChild(li);
+        var iso = o.getAttribute("data-iso") || "";
+        rows.push({ li: li, idx: idx, head: head, group: gi, iso: iso,
+                    key: (o.text + " " + iso + (iso === "GB" ? " uk great britain england" : "") + (iso === "US" ? " usa america" : "") + (iso === "AE" ? " uae" : "")).toLowerCase() });
+      });
+    });
+    var visible = rows.slice(), active = -1;
+    var order = Array.prototype.slice.call(list.children);                 // original order, restored when the search is cleared
+    var pri = {}; rows.forEach(function (r) { if (r.group === 0 && sel.children[0].tagName === "OPTGROUP" && r.iso) pri[r.iso] = 1; });
+
+    var setActive = function (i, scroll) {
+      if (active > -1 && visible[active]) visible[active].li.classList.remove("is-active");
+      active = Math.max(0, Math.min(i, visible.length - 1));
+      var r = visible[active]; if (!r) { search.removeAttribute("aria-activedescendant"); return; }
+      r.li.classList.add("is-active"); search.setAttribute("aria-activedescendant", r.li.id);
+      if (scroll) r.li.scrollIntoView({ block: "nearest" });
+    };
+    var filter = function () {
+      var q = search.value.trim().toLowerCase().replace(/^00/, "+");
+      var searching = q.length > 0, seen = {};
+      visible = [];
+      rows.forEach(function (r) {
+        // While searching, the "Where we work" shortcuts are hidden so no country appears twice
+        var ok = searching ? (r.group > 0 || rows.length === 0) && r.key.indexOf(q) > -1 && !seen[r.idx] : true;
+        if (searching && r.group === 0) ok = false;
+        r.li.hidden = !ok; if (ok) { visible.push(r); seen[r.idx] = 1; }
+      });
+      $$(".dd-group", list).forEach(function (g) { g.hidden = searching; });
+      // Rank matches: exact code, then name starts with the query, then anywhere; ties go to our countries first
+      if (searching) {
+        var rank = function (r) {
+          var code = r.li.lastChild.textContent.replace(/\s/g, ""), name = r.li.firstChild.textContent.toLowerCase();
+          var q2 = q.replace(/\s/g, ""), qn = q2.replace(/^\+/, "");
+          var ALIAS = { uk: "GB", gb: "GB", us: "US", usa: "US", uae: "AE", nl: "NL", in: "IN" };
+          var score = (code === q2 || code === "+" + qn || ALIAS[q] === r.iso) ? 0 : name.indexOf(q) === 0 ? 1 : (code.indexOf(q2) === 0 || code.indexOf("+" + qn) === 0) ? 2 : 3;
+          return score * 2 + (pri[r.iso] ? 0 : 1);
+        };
+        visible.sort(function (x, y) { return rank(x) - rank(y) || x.key.localeCompare(y.key); });
+        visible.forEach(function (r) { list.appendChild(r.li); });
+      } else {
+        order.forEach(function (n) { list.appendChild(n); });
+      }
+      empty.hidden = visible.length > 0;
+      setActive(0, true);
+    };
+    var mark = function () {
+      rows.forEach(function (r) { var on = r.idx === sel.selectedIndex; r.li.setAttribute("aria-selected", on ? "true" : "false"); });
+      btn.setAttribute("aria-label", (sel.getAttribute("aria-label") || "Choose") + ": " + sel.options[sel.selectedIndex].text);
+    };
+    var open = function () {
+      if (!pop.hidden) return;
+      mark(); pop.hidden = false; btn.setAttribute("aria-expanded", "true"); host.classList.add("is-open");
+      search.value = ""; filter();
+      // start on the current choice (first match in the list)
+      for (var i = 0; i < visible.length; i++) if (visible[i].idx === sel.selectedIndex) { setActive(i, false); break; }
+      var r = visible[active]; if (r) list.scrollTop = r.li.offsetTop - list.clientHeight / 2;
+      search.focus({ preventScroll: true });
+      document.addEventListener("pointerdown", outside, true);
+    };
+    var close = function (refocus) {
+      if (pop.hidden) return;
+      pop.hidden = true; btn.setAttribute("aria-expanded", "false"); host.classList.remove("is-open");
+      document.removeEventListener("pointerdown", outside, true);
+      if (refocus) btn.focus({ preventScroll: true });
+    };
+    var choose = function (r) {
+      if (!r) return;
+      sel.selectedIndex = r.idx; mark(); close(false);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    var outside = function (e) { if (!pop.contains(e.target) && !host.contains(e.target)) close(false); };
+
+    btn.addEventListener("click", function () { pop.hidden ? open() : close(true); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      else if (e.key.length === 1 && /\S/.test(e.key)) { open(); search.value = e.key; filter(); e.preventDefault(); }
+    });
+    search.addEventListener("input", filter);
+    search.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1, true); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1, true); }
+      else if (e.key === "Home" && !search.value) { e.preventDefault(); setActive(0, true); }
+      else if (e.key === "End" && !search.value) { e.preventDefault(); setActive(visible.length - 1, true); }
+      else if (e.key === "Enter") { e.preventDefault(); choose(visible[active]); }
+      else if (e.key === "Escape") { e.preventDefault(); close(true); }
+      else if (e.key === "Tab") { close(false); }
+    });
+    list.addEventListener("click", function (e) {
+      var li = e.target.closest(".dd-opt"); if (!li) return;
+      for (var i = 0; i < rows.length; i++) if (rows[i].li === li) { choose(rows[i]); break; }
+    });
+    list.addEventListener("mousemove", function (e) {
+      var li = e.target.closest(".dd-opt"); if (!li || li.classList.contains("is-active")) return;
+      for (var i = 0; i < visible.length; i++) if (visible[i].li === li) { setActive(i, false); break; }
+    });
+    sel.addEventListener("change", mark);
+  });
+
   /* 4b. Legal pages: "On this page" list follows the section being read ---- */
   (function legalToc() {
     var toc = $("[data-toc]");
