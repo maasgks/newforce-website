@@ -1536,3 +1536,54 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
 @keyframes hero-word { from { opacity: 0; transform: translateY(110%) rotate(2deg); } }
 html.js:not(.reduced):not(.hero-done) .hero [data-reveal] { animation: hero-up 1.1s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--d, 0s); }
 html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-word 1.1s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.15s + var(--i, 0) * .06s); }
+
+/* Offices page cards, city first (15 Dec 2026)
+   City is the headline, role is a tag, local time sits top right. Every card has the same rows
+   (address, phone or contact, legal entity). The address opens Maps; the icon beside it copies it. */
+.oc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.oc-grid > * { min-width: 0; }
+.oc { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(26px, 3vw, 40px); border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 6%, transparent), color-mix(in srgb, var(--fg) 2.5%, transparent));
+  transition: border-color .35s, transform .5s var(--ease); }
+.oc::before { content: ""; position: absolute; left: 28px; right: 28px; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .7; }
+.oc:hover { border-color: color-mix(in srgb, var(--fg) 22%, transparent); }
+.oc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.oc-tag { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; color: var(--fg-2);
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); }
+.oc-time { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+.oc-time i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.oc-time .clock { color: var(--fg-2); }
+.oc-city { margin-top: clamp(28px, 3.4vw, 44px); font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1; color: var(--fg); }
+.oc-country { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.oc-rows { margin: clamp(24px, 3vw, 36px) 0 0; padding-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); display: grid; gap: 18px; }
+.oc-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.oc-row dt { font-size: 13px; color: var(--muted); }
+.oc-row dd { margin: 0; color: var(--fg); font-size: 1rem; line-height: 1.5; }
+.oc-row dd a:not(.link-arrow):not(.oc-addr) { transition: color .25s; }
+.oc-row dd a:not(.link-arrow):not(.oc-addr):hover { color: var(--accent); }
+.oc-sub { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+.oc-addr-wrap { display: flex; align-items: flex-start; gap: 10px; }
+.oc-addr { display: inline-flex; align-items: flex-start; gap: 8px; color: var(--fg); }
+.oc-addr address { font-style: normal; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease), color .25s; }
+.oc-addr:hover address { background-size: 100% 1px; color: var(--fg); }
+.oc-ext { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; color: var(--accent); transition: background-color .25s, color .25s; }
+.oc-ext svg { width: 9px; height: 9px; }
+.oc-addr:hover .oc-ext { background: var(--accent); color: var(--ink); }
+.oc-copy { position: relative; flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; margin-top: -4px; margin-left: auto; border-radius: 9px; color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); background: transparent; cursor: pointer; transition: color .25s, border-color .25s, background-color .25s; }
+.oc-copy svg { width: 14px; height: 14px; }
+.oc-copy:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
+.oc-copy .lbl { position: absolute; bottom: calc(100% + 8px); right: 0; padding: 5px 9px; border-radius: 7px; background: var(--snow); color: var(--ink); font-size: 12px; white-space: nowrap;
+  opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.oc-copy:hover .lbl, .oc-copy:focus-visible .lbl, .oc-copy.is-done .lbl { opacity: 1; transform: none; }
+.oc-copy.is-done { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+.oc--future { background: transparent; border-style: dashed; }
+.oc--future::before { display: none; }
+.oc--future .oc-tag { border-style: dashed; }
+.oc-time--future { font-family: var(--mono); }
+@media (max-width: 860px) { .oc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .oc-row { grid-template-columns: 1fr; gap: 2px; }
+  .oc-city { font-size: 2.2rem; }
+}
