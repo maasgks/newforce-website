@@ -1369,7 +1369,7 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
    The side column is reduced to one quiet card for calls and a link to the Offices page. */
 .contact-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 3.6vw, 56px); }
 .form-card.fx { position: relative; border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
-  background: linear-gradient(90deg, var(--accent), #ffb45e 60%, var(--accent)) top / 100% 4px no-repeat, #fffdf9;   /* orange top edge, clipped by the radius */
+  background: #fffdf9;
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 80px -30px rgba(40, 24, 6, .28), 0 8px 24px -12px rgba(40, 24, 6, .12); }
 .form-card.fx::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(380px circle at 100% 0, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }
@@ -1587,3 +1587,9 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
   .oc-row { grid-template-columns: 1fr; gap: 2px; }
   .oc-city { font-size: 2.2rem; }
 }
+
+/* Contact form card: orange edge drawn as a border that follows the rounded corners and fades down the sides */
+.form-card.fx::before { content: ""; position: absolute; inset: -1px; z-index: 2; border-radius: inherit; padding: 2.5px; pointer-events: none;
+  background: linear-gradient(180deg, var(--accent) 0, color-mix(in srgb, var(--accent) 55%, transparent) 70px, transparent 220px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
