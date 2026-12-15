@@ -317,6 +317,7 @@
     search.setAttribute("aria-label", search.placeholder);
     var list = document.createElement("ul");
     list.className = "dd-list"; list.id = id + "-list"; list.setAttribute("role", "listbox");
+    list.setAttribute("data-lenis-prevent", "");   // let the wheel and touch scroll the list, not the page
     var empty = document.createElement("p"); empty.className = "dd-empty"; empty.textContent = "No matches"; empty.hidden = true;
     pop.appendChild(search); pop.appendChild(list); pop.appendChild(empty);
     (sel.closest(".fx-field") || host).appendChild(pop);
