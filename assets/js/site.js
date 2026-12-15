@@ -498,6 +498,46 @@
     });
   })();
 
+  /* 4g. Route arc ([data-mx-route]): a plane flies India → destination as the steps advance */
+  (function motionRoute() {
+    $$("[data-mx-route]").forEach(function (r) {
+      var v = r.closest("[data-mx]"), svg = $(".mx-arc", r), base = $(".base", svg), lit = $(".lit", svg), plane = $(".mx-plane", r), tag = $(".mx-plane-tag", r);
+      var P = JSON.parse(v.getAttribute("data-route-p") || "[0,1]"), L = JSON.parse(v.getAttribute("data-route-lab") || "[]");
+      var cur = P[0], raf = null;
+      var place = function (p) {
+        var len = base.getTotalLength(); if (!len) return;
+        var a = base.getPointAtLength(len * p), b = base.getPointAtLength(Math.min(len, len * p + 1)), c = base.getPointAtLength(Math.max(0, len * p - 1));
+        var ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+        plane.style.transform = "translate(" + a.x + "px," + a.y + "px)";
+        plane.style.setProperty("--ang", ang + "deg");
+        lit.style.strokeDashoffset = 100 - p * 100;
+      };
+      var draw = function () {
+        var rb = r.getBoundingClientRect(), f = $$(".mx-flw", r).map(function (e) { return e.getBoundingClientRect(); });
+        var x1 = f[0].right - rb.left + 10, y1 = f[0].top - rb.top + f[0].height / 2, x2 = f[1].left - rb.left - 10, y2 = f[1].top - rb.top + f[1].height / 2;
+        var h = Math.min((x2 - x1) * 0.3, (y1 - 46) / 1.0);   // leaves room for the tag above the plane
+        var d = "M" + x1 + "," + y1 + " C" + (x1 + (x2 - x1) * 0.22) + "," + (y1 - h * 1.3) + " " + (x2 - (x2 - x1) * 0.22) + "," + (y2 - h * 1.3) + " " + x2 + "," + y2;
+        base.setAttribute("d", d); lit.setAttribute("d", d); place(cur);
+      };
+      var go = function (to, ms) {
+        cancelAnimationFrame(raf);
+        if (!ms) { cur = to; place(cur); return; }
+        var from = cur, t0 = null;
+        var tick = function (t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          cur = from + (to - from) * e; place(cur); if (k < 1) raf = requestAnimationFrame(tick); };
+        raf = requestAnimationFrame(tick);
+      };
+      v.addEventListener("mx:step", function (e) {
+        var k = Math.min(e.detail.k, P.length - 1);
+        go(P[k], e.detail.animate ? 900 : 0);
+        tag.textContent = L[k] || ""; tag.classList.toggle("is-on", !!L[k]);
+      });
+      draw(); place(cur);
+      if ("ResizeObserver" in window) new ResizeObserver(draw).observe(r);
+      window.addEventListener("load", draw);
+    });
+  })();
+
   /* 4d. Motion visuals v2 ([data-mx]): one timeline per visual, plays once in view */
   (function motionStories() {
     var vis = $$("[data-mx]");
@@ -511,11 +551,12 @@
     };
     vis.forEach(function (v) {
       var n = parseInt(v.getAttribute("data-steps"), 10) || 1, gap = parseInt(v.getAttribute("data-gap"), 10) || 750, t0 = parseInt(v.getAttribute("data-t0"), 10) || 300;
-      var fill = $(".mx-fill", v);
+      var fill = $(".mx-fill", v), nn = parseInt(v.getAttribute("data-nodes"), 10) || n, endCur = v.hasAttribute("data-end-cur");
       var set = function (k, animate) {
-        if (fill) fill.style.setProperty("--p", n > 1 ? Math.min(1, (k - 1) / (n - 1)) : 1);
+        if (fill) fill.style.setProperty("--p", nn > 1 ? Math.max(0, Math.min(1, (k - 1) / (nn - 1))) : 1);
         $$("[data-mx-node]", v).forEach(function (el) { var i = parseInt(el.getAttribute("data-mx-node"), 10);
-          el.classList.toggle("is-done", i < k || (k >= n && i === n)); el.classList.toggle("is-cur", i === k && k < n); });
+          el.classList.toggle("is-done", i < k || (!endCur && k >= n && i === n)); el.classList.toggle("is-cur", i === k && (k < n || endCur)); });
+        v.dispatchEvent(new CustomEvent("mx:step", { detail: { k: k, animate: animate } }));
         $$("[data-mx-row]", v).forEach(function (el) { var i = parseInt(el.getAttribute("data-mx-row"), 10), was = el.classList.contains("is-in");
           el.classList.toggle("is-in", i <= k); el.classList.toggle("is-new", i === k);
           if (animate && i === k && !was) $$("[data-mx-count]", el).forEach(function (c) { count(c, 900); }); });
@@ -630,9 +671,10 @@
       var draw = function () {
         var nb = net.getBoundingClientRect();
         W.forEach(function (w) {
-          var a = pt(node(w.s.f).getBoundingClientRect(), w.s.fa, nb), b = pt(node(w.s.t).getBoundingClientRect(), w.s.ta, nb);
-          var dist = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(28, dist * (w.s.fa === w.s.ta ? 0.32 : 0.45));
-          if (w.s.fa === "top" && w.s.ta === "top") k = Math.min(k, (Math.min(a[1], b[1]) - 12) / 0.75);   // keep the arc inside the diagram
+          var nar = net.clientWidth < 470, fa = nar && w.s.fa_n ? w.s.fa_n : w.s.fa, ta = nar && w.s.ta_n ? w.s.ta_n : w.s.ta;
+          var a = pt(node(w.s.f).getBoundingClientRect(), fa, nb), b = pt(node(w.s.t).getBoundingClientRect(), ta, nb);
+          var dist = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(dist < 80 ? 8 : 28, dist * (fa === ta ? 0.32 : 0.45));
+          if (fa === "top" && ta === "top") k = Math.min(k, (Math.min(a[1], b[1]) - 12) / 0.75);   // keep the arc inside the diagram
           if (a[3] && b[3] && a[3] !== b[3]) k = Math.min(k, Math.abs(b[1] - a[1]) * 0.55);   // vertical S-curves stay inside the gap
           var c1 = [a[0] + a[2] * k, a[1] + a[3] * k], c2 = [b[0] + b[2] * k, b[1] + b[3] * k];
           var d = "M" + a[0] + "," + a[1] + " C" + c1[0] + "," + c1[1] + " " + c2[0] + "," + c2[1] + " " + b[0] + "," + b[1];
@@ -647,6 +689,12 @@
       var set = function (k) {
         $$("[data-mx-at]", v).forEach(function (el) { el.classList.toggle("is-in", parseInt(el.getAttribute("data-mx-at"), 10) <= k); });
         W.forEach(function (w) { var on = w.s.at <= k; w.g.classList.toggle("is-on", on); w.lab.classList.toggle("is-on", on); });
+        $$("[data-mx-count]", v).forEach(function (el) {
+          var at = parseInt(el.getAttribute("data-count-at") || "1", 10), to = parseFloat(el.getAttribute("data-mx-count")), pre = el.getAttribute("data-prefix") || "";
+          if (k < at) { el.textContent = pre + "0"; return; }
+          if (k === at && !reduced) { var t0 = null; var tick = function (t) { if (t0 === null) t0 = t; var q = Math.min(1, (t - t0) / 1000), e = 1 - Math.pow(2, -10 * q);
+            el.textContent = pre + Math.round(q === 1 ? to : to * e).toLocaleString("en-GB"); if (q < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+        });
         v.classList.toggle("is-done", k >= n);
         if (k >= 1) draw();
       };
