@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f0eb">
 <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css?v=fc7c045550">
+<link rel="stylesheet" href="../assets/css/site.css?v=be8609616a">
 <script>document.documentElement.classList.add("js");</script>
 
 </head>
@@ -175,33 +175,59 @@
         <h2 class="h2" data-split>Benefits, expenses and local commerce <span class="dim">on one platform.</span></h2>
       </div>
     </div>
-    <div class="feat-grid" data-stagger>
-      <article class="feat">
+    <!-- Feature showcase (15 Dec 2026): list on the left, the selected feature's illustration on one large stage; stacked cards on phones. -->
+    <div class="fs" data-fs>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">01</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-onc-1" aria-expanded="true">Employee Benefits</button></h3>
+          <p class="fs-desc">Enables organisations to manage employee benefits through a structured expense management platform.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
         <!-- Real EMS app screenshots (EMS mobile app, captured 14 Dec 2026 with demo data); standard phone status bar added. -->
-        <div class="feat-art feat-art--shot"><img src="../assets/img/onc-benefits.webp" width="1200" height="615" loading="lazy" alt="The ONC employee app showing My benefits, with the month’s ₹11,200 entitlement and how much is left in the meal, fuel, telecom and festival gift allowances."></div>
-        <div class="feat-body"><span class="num">01</span><h3>Employee Benefits</h3><p>Enables organisations to manage employee benefits through a structured expense management platform.</p></div>
-      </article>
-      <article class="feat">
+        <div class="fs-art feat-art--shot" id="fs-onc-1"><img src="../assets/img/onc-benefits.webp" width="1200" height="615" loading="lazy" alt="The ONC employee app showing My benefits, with the month’s ₹11,200 entitlement and how much is left in the meal, fuel, telecom and festival gift allowances."></div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">02</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-onc-2" aria-expanded="false">Expense Management</button></h3>
+          <p class="fs-desc">Supports corporate expense workflows, including expense claims, approvals and tracking.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
         <!-- Real EMS app screenshots (EMS mobile app, captured 14 Dec 2026 with demo data); standard phone status bar added. -->
-        <div class="feat-art feat-art--shot"><img src="../assets/img/onc-expenses.webp" width="1200" height="615" loading="lazy" alt="A claim in the ONC employee app moving from submission with a receipt, through manager and finance approval, to reimbursement."></div>
-        <div class="feat-body"><span class="num">02</span><h3>Expense Management</h3><p>Supports corporate expense workflows, including expense claims, approvals and tracking.</p></div>
-      </article>
-      <article class="feat">
+        <div class="fs-art feat-art--shot" id="fs-onc-2"><img src="../assets/img/onc-expenses.webp" width="1200" height="615" loading="lazy" alt="A claim in the ONC employee app moving from submission with a receipt, through manager and finance approval, to reimbursement."></div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">03</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-onc-3" aria-expanded="false">Prepaid Card Programme</button></h3>
+          <p class="fs-desc">Connects employer-defined benefits and expenses with a multi-wallet prepaid card programme.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
         <!-- Actual card artwork (supplied 14 Dec 2026), shown as printed. PENDING: the card carries the RBL Bank, Emirates NBD and RuPay marks and the OpenDhi name; the change-plan doc bars bank and partner names on product pages, so this needs sign-off before launch. Wallet balances are the EMS app demo data. -->
-        <div class="feat-art feat-art--shot card-art"><img src="../assets/img/onc-card-scene.webp" width="1200" height="615" loading="lazy" alt="">
+        <div class="fs-art feat-art--shot card-art" id="fs-onc-3"><img src="../assets/img/onc-card-scene.webp" width="1200" height="615" loading="lazy" alt="">
 <button type="button" class="flipcard" aria-label="Turn the card over to see the back">
 <span class="flipcard-tilt"><span class="flipcard-in">
 <img class="fc-front" src="../assets/img/onc-card-front.webp" width="1240" height="770" loading="lazy" alt="Front of the Multi+ Corporate Card, a RuPay prepaid card issued with RBL Bank.">
 <img class="fc-back" src="../assets/img/onc-card-back.webp" width="1240" height="770" loading="lazy" alt="Back of the card: customer care number, signature strip, transit icons, a QR code to log in to the app, and the card's terms.">
 </span></span></button>
 <span class="flip-hint" aria-hidden="true"><span class="h-hover">Hover over the card to see the back</span><span class="h-touch">Tap the card to see the back</span></span></div>
-        <div class="feat-body"><span class="num">03</span><h3>Prepaid Card Programme</h3><p>Connects employer-defined benefits and expenses with a multi-wallet prepaid card programme.</p></div>
-      </article>
-      <article class="feat">
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">04</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-onc-4" aria-expanded="false">Local Commerce</button></h3>
+          <p class="fs-desc">Connects employees with participating local businesses and nearby merchants through a community marketplace.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
         <!-- Real app screenshots (supplied 14 Dec 2026): buyer app food home and seller app new-order card. A bank name was removed from the drop address. -->
-        <div class="feat-art feat-art--shot"><img src="../assets/img/onc-local-commerce.webp" width="1200" height="615" loading="lazy" alt="The ONC buyer app showing nearby food stores, next to the seller app showing a new delivery order with Accept and Reject."></div>
-        <div class="feat-body"><span class="num">04</span><h3>Local Commerce</h3><p>Connects employees with participating local businesses and nearby merchants through a community marketplace.</p></div>
-      </article>
+        <div class="fs-art feat-art--shot" id="fs-onc-4"><img src="../assets/img/onc-local-commerce.webp" width="1200" height="615" loading="lazy" alt="The ONC buyer app showing nearby food stores, next to the seller app showing a new delivery order with Accept and Reject."></div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -325,6 +351,6 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/SplitText.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/site.js?v=fc7c045550" defer></script>
+<script src="../assets/js/site.js?v=be8609616a" defer></script>
 </body>
 </html>

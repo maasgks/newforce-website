@@ -56,25 +56,51 @@
         <h2 class="h2" data-split>One platform <span class="dim">for people in other countries.</span></h2>
       </div>
     </div>
-    <div class="feat-grid" data-stagger>
-      <article class="feat">
+    <!-- Feature showcase (15 Dec 2026): list on the left, the selected feature's illustration on one large stage; stacked cards on phones. -->
+    <!-- PENDING: immigration scope (countries and permit types) to be confirmed before adding detail -->
+    <div class="fs" data-fs>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">01</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-adt-1" aria-expanded="true">Employer of record</button></h3>
+          <p class="fs-desc">Employ people in a country where you have no local entity, on compliant local contracts.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
         <!-- Illustrations of what each ADT feature does, drawn as live HTML from _src/partials/pv-adti-*.html (14 Dec 2026). Names and figures are demo data from the ADT Revamp prototype; the country mix and amounts are illustrative. PENDING: sign-off on names and figures. -->
-<div class="feat-art feat-art--shot">{{pv_adti_eor}}</div>
-        <div class="feat-body"><span class="num">01</span><h3>Employer of record</h3><p>Employ people in a country where you have no local entity, on compliant local contracts.</p></div>
-      </article>
-      <article class="feat">
-        <div class="feat-art feat-art--shot">{{pv_adti_payroll}}</div>
-        <div class="feat-body"><span class="num">02</span><h3>Global payroll</h3><p>Run payroll for people in several countries from one place.</p></div>
-      </article>
-      <!-- PENDING: immigration scope (countries and permit types) to be confirmed before adding detail -->
-      <article class="feat">
-        <div class="feat-art feat-art--shot">{{pv_adti_immigration}}</div>
-        <div class="feat-body"><span class="num">03</span><h3>Immigration support</h3><p>Work permits and visas for people relocating for work.</p></div>
-      </article>
-      <article class="feat">
-        <div class="feat-art feat-art--shot">{{pv_adti_compliance}}</div>
-        <div class="feat-body"><span class="num">04</span><h3>Workforce compliance</h3><p>Keep local employment rules, contracts and filings in order.</p></div>
-      </article>
+<div class="fs-art feat-art--shot" id="fs-adt-1">{{pv_adti_eor}}</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">02</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-adt-2" aria-expanded="false">Global payroll</button></h3>
+          <p class="fs-desc">Run payroll for people in several countries from one place.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
+        <div class="fs-art feat-art--shot" id="fs-adt-2">{{pv_adti_payroll}}</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">03</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-adt-3" aria-expanded="false">Immigration support</button></h3>
+          <p class="fs-desc">Work permits and visas for people relocating for work.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
+        <div class="fs-art feat-art--shot" id="fs-adt-3">{{pv_adti_immigration}}</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">04</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-adt-4" aria-expanded="false">Workforce compliance</button></h3>
+          <p class="fs-desc">Keep local employment rules, contracts and filings in order.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
+        <div class="fs-art feat-art--shot" id="fs-adt-4">{{pv_adti_compliance}}</div>
+      </div>
+    </div>
     </div>
   </div>
 </section>

@@ -455,6 +455,53 @@
     sel.addEventListener("change", mark);
   });
 
+  /* 4c. Feature showcase on product pages (desktop): pick a feature, or let it advance on its own */
+  $$("[data-fs]").forEach(function (fs) {
+    var items = $$(".fs-item", fs), btns = items.map(function (it) { return $(".fs-btn", it); });
+    var mq = window.matchMedia("(min-width: 901px)");
+    var current = 0, auto = !reduced, inView = false;
+    $$(".adti", fs).forEach(function (a) { a.setAttribute("data-fit", "contain"); });   // whole illustration visible on the stage
+    var show = function (i, fromUser) {
+      current = (i + items.length) % items.length;
+      items.forEach(function (it, k) {
+        var on = k === current;
+        it.classList.toggle("is-active", on);
+        btns[k].setAttribute("aria-expanded", on ? "true" : "false");
+        var art = $(".fs-art", it);
+        if (art) { if (on || !mq.matches) art.removeAttribute("aria-hidden"); else art.setAttribute("aria-hidden", "true"); }
+      });
+      if (fromUser) { auto = false; fs.classList.remove("is-auto"); }
+      // restart the progress bar
+      var bar = $(".fs-bar i", items[current]); if (bar && auto) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
+    };
+    btns.forEach(function (b, k) {
+      b.addEventListener("click", function () { if (mq.matches) show(k, true); });
+      b.addEventListener("keydown", function (e) {
+        if (!mq.matches) return;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); show(current + 1, true); btns[current].focus(); }
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); show(current - 1, true); btns[current].focus(); }
+      });
+    });
+    items.forEach(function (it, k) {
+      var bar = $(".fs-bar i", it);
+      if (bar) bar.addEventListener("animationend", function () { if (auto && mq.matches && k === current) show(current + 1, false); });
+    });
+    var pause = function (on) { fs.classList.toggle("is-paused", on || !inView); };
+    fs.addEventListener("mouseenter", function () { pause(true); });
+    fs.addEventListener("mouseleave", function () { pause(false); });
+    fs.addEventListener("focusin", function () { pause(true); });
+    fs.addEventListener("focusout", function () { pause(false); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; pause(fs.matches(":hover")); }, { threshold: 0.35 }).observe(fs);
+    } else inView = true;
+    var setMode = function () {
+      fs.classList.toggle("is-auto", auto && mq.matches);
+      show(current, false);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", setMode);
+    setMode(); pause(false);
+  });
+
   /* 4b. Legal pages: "On this page" list follows the section being read ---- */
   (function legalToc() {
     var toc = $("[data-toc]");
@@ -462,6 +509,9 @@
     var links = $$("a", toc), secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
     var mq = window.matchMedia("(max-width: 960px)");
     if (mq.matches) toc.removeAttribute("open");            // collapsed on phones and tablets
+    // On desktop the list is always open: the "On this page" label is not a toggle there
+    var sum = $("summary", toc);
+    if (sum) sum.addEventListener("click", function (e) { if (!mq.matches) e.preventDefault(); });
     links.forEach(function (a) { a.addEventListener("click", function () { if (mq.matches) toc.removeAttribute("open"); }); });
     var set = function () {
       var line = window.innerHeight * 0.3, cur = 0;

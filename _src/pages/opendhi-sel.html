@@ -64,24 +64,50 @@
         <h2 class="h2" data-split>One journey, <span class="dim">across every system it touches.</span></h2>
       </div>
     </div>
-    <div class="feat-grid" data-stagger>
-      <article class="feat">
-        <div class="feat-art feat-art--shot">{{pv_seli_journey}}</div>
-        <div class="feat-body"><span class="num">01</span><h3>Business journeys, end to end</h3><p>A process that spans several systems runs as one journey instead of a set of hand-offs.</p></div>
-      </article>
-      <!-- PENDING: which systems can be named on the page (e.g. SAP S/4HANA) — Sada. The labels in the illustration are generic. -->
-      <article class="feat">
-        <div class="feat-art feat-art--shot">{{pv_seli_systems}}</div>
-        <div class="feat-body"><span class="num">02</span><h3>Works with the systems you have</h3><p>SEL connects to your existing systems rather than replacing them.</p></div>
-      </article>
-      <article class="feat">
-        <div class="feat-art feat-art--shot">{{pv_seli_approval}}</div>
-        <div class="feat-body"><span class="num">03</span><h3>Maker and checker approval</h3><p>Each step is prepared by one person and approved by another before it moves on.</p></div>
-      </article>
-      <article class="feat">
-        <div class="feat-art feat-art--shot">{{pv_seli_audit}}</div>
-        <div class="feat-body"><span class="num">04</span><h3>Full audit trail</h3><p>Who did what, and when, is recorded at every step.</p></div>
-      </article>
+    <!-- Feature showcase (15 Dec 2026): list on the left, the selected feature's illustration on one large stage; stacked cards on phones. -->
+    <!-- PENDING: which systems can be named on the page (e.g. SAP S/4HANA) — Sada. The labels in the illustration are generic. -->
+    <div class="fs" data-fs>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">01</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-sel-1" aria-expanded="true">Business journeys, end to end</button></h3>
+          <p class="fs-desc">A process that spans several systems runs as one journey instead of a set of hand-offs.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
+        <div class="fs-art feat-art--shot" id="fs-sel-1">{{pv_seli_journey}}</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">02</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-sel-2" aria-expanded="false">Works with the systems you have</button></h3>
+          <p class="fs-desc">SEL connects to your existing systems rather than replacing them.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
+        <div class="fs-art feat-art--shot" id="fs-sel-2">{{pv_seli_systems}}</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">03</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-sel-3" aria-expanded="false">Maker and checker approval</button></h3>
+          <p class="fs-desc">Each step is prepared by one person and approved by another before it moves on.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
+        <div class="fs-art feat-art--shot" id="fs-sel-3">{{pv_seli_approval}}</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-tab">
+          <span class="fs-num">04</span>
+          <h3 class="fs-title"><button type="button" class="fs-btn" aria-controls="fs-sel-4" aria-expanded="false">Full audit trail</button></h3>
+          <p class="fs-desc">Who did what, and when, is recorded at every step.</p>
+          <span class="fs-bar" aria-hidden="true"><i></i></span>
+        </div>
+
+        <div class="fs-art feat-art--shot" id="fs-sel-4">{{pv_seli_audit}}</div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
