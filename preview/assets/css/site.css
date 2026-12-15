@@ -1421,3 +1421,77 @@ html:not(.js) .mm-stack { overflow: visible; } html:not(.js) .mm-panel { positio
 .table .row-future td { color: var(--muted); }
 .table .row-future td:first-child { color: var(--fg); }
 .tag-future { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-right: 10px; border-radius: 999px; border: 1px dashed var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); vertical-align: 2px; }
+
+/* Legal pages: Privacy, Terms, Accessibility (15 Dec 2026)
+   Standard legal layout: page switcher, sticky numbered contents, readable measure, contact card at the end. */
+.hero--legal .h1 { max-width: 20ch; }
+.hero--legal .hero-card { gap: 28px; }
+.lg { padding-top: clamp(36px, 5vw, 64px); }
+.lg-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: clamp(32px, 4.5vw, 56px); background: color-mix(in srgb, var(--fg) 2.5%, transparent); flex-wrap: wrap; }
+.lg-tab { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 999px; font-size: 14.5px; color: var(--fg-2); transition: background-color .25s, color .25s; }
+.lg-tab:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.lg-tab[aria-current="page"] { background: var(--ink); color: var(--snow); }
+.lg-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.lg-aside { position: sticky; top: 110px; }
+.lg-toc summary { list-style: none; cursor: default; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.lg-toc summary::-webkit-details-marker { display: none; }
+.lg-toc ol { list-style: none; margin: 0; padding: 10px 0 0; }
+.lg-toc a { position: relative; display: flex; gap: 12px; padding: 8px 0 8px 14px; font-size: 14.5px; line-height: 1.4; color: var(--muted); transition: color .25s; }
+.lg-toc a::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: transparent; transition: background-color .25s; }
+.lg-toc a:hover { color: var(--fg); }
+.lg-toc a[aria-current="true"] { color: var(--fg); }
+.lg-toc a[aria-current="true"]::before { background: var(--accent); }
+.lg-n { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--accent); flex: none; padding-top: 2px; }
+.lg-body { max-width: 72ch; }
+.lg-sec { padding: clamp(26px, 3vw, 36px) 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+.lg-sec:first-child { border-top: 0; padding-top: 0; }
+.lg-sec h2 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 16px; color: var(--fg); }
+.lg-sec h2 .lg-n { font-size: 12.5px; padding: 0; }
+.lg-sec p, .lg-sec li { color: var(--fg-2); font-size: 1.02rem; line-height: 1.7; }
+.lg-sec p + p, .lg-sec ul + p, .lg-sec p + ul { margin-top: 14px; }
+.lg-sec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lg-sec li { position: relative; padding: 14px 18px 14px 40px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--fg) 2%, transparent); }
+.lg-sec li::before { content: ""; position: absolute; left: 18px; top: 1.6em; width: 12px; height: 1.5px; background: var(--accent); }
+.lg-sec strong { color: var(--fg); font-weight: 500; }
+.lg-body a:not(.btn) { color: var(--fg); border-bottom: 1px solid var(--accent); transition: color .2s; }
+.lg-body a:not(.btn):hover { color: var(--accent); }
+.lg-contact { display: flex; align-items: center; justify-content: space-between; gap: 20px 28px; flex-wrap: wrap; margin-top: clamp(28px, 3.5vw, 44px); padding: clamp(22px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--ink); color: var(--snow); }
+.lg-contact-t { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; }
+.lg-contact-p { color: #cfccc5; font-size: 15px; margin-top: 6px; }
+.lg-body .lg-contact-p a { color: var(--snow); }
+.lg-contact .btn { background: var(--snow); color: var(--ink); }
+@media (max-width: 960px) {
+  .lg-grid { grid-template-columns: 1fr; gap: 24px; }
+  .lg-aside { position: sticky; top: 92px; z-index: 5; }
+  .lg-toc { border: 1px solid var(--line); border-radius: 16px; background: var(--bg); padding: 0 18px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.25); }
+  .lg-toc summary { cursor: pointer; border-bottom: 0; padding: 15px 0; display: flex; justify-content: space-between; }
+  .lg-toc summary::after { content: "+"; color: var(--accent); font-size: 16px; line-height: 1; }
+  .lg-toc[open] summary::after { content: "−"; }
+  .lg-toc[open] summary { border-bottom: 1px solid var(--line); }
+  .lg-toc ol { padding-bottom: 10px; max-height: 55vh; overflow-y: auto; }
+}
+@media (max-width: 600px) {
+  .lg-tabs { display: flex; width: 100%; }
+  .lg-tab { flex: 1 1 auto; justify-content: center; padding: 0 12px; font-size: 13.5px; }
+  .lg-sec li { padding: 12px 14px 12px 34px; }
+  .lg-sec li::before { left: 14px; }
+  .lg-contact .btn { width: 100%; justify-content: space-between; }
+}
+
+/* Contact form: phone with country code picker (15 Dec 2026)
+   A native <select> sits invisibly over a short "GB +44" label, so the full country list stays
+   accessible and keyboard-friendly while the field stays compact. */
+.fx-field--phone { display: flex; align-items: stretch; height: 52px; border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); border-radius: 12px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.fx-field--phone:hover { border-color: color-mix(in srgb, var(--fg) 30%, transparent); }
+.fx-field--phone:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.fx-field--phone:has([aria-invalid="true"]) { border-color: #d6452f; box-shadow: 0 0 0 4px rgba(214,69,47,.12); }
+.fx-cc { position: relative; flex: none; display: flex; align-items: center; padding: 0 30px 0 14px; border-right: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
+.fx-cc::after { content: ""; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; margin-top: -5px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
+.fx-cc-show { font-size: 15px; color: var(--fg); white-space: nowrap; }
+.fx-cc-show b { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .06em; color: var(--muted); margin-right: 2px; }
+.fx-cc-sel { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.fx-cc:has(.fx-cc-sel:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 10px 0 0 10px; }
+.fx-field--phone input { flex: 1; min-width: 0; height: 100%; border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 12px 12px 0; }
+.fx-field--phone label { left: calc(var(--cc-w, 104px) + 15px); }
+.fx-field--phone .fx-err { position: absolute; left: 0; top: 100%; }
+.fx-field--phone:has([aria-invalid="true"]) { margin-bottom: 26px; }

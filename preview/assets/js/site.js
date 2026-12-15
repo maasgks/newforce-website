@@ -290,6 +290,25 @@
     });
   }
 
+  /* 4b. Legal pages: "On this page" list follows the section being read ---- */
+  (function legalToc() {
+    var toc = $("[data-toc]");
+    if (!toc) return;
+    var links = $$("a", toc), secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var mq = window.matchMedia("(max-width: 960px)");
+    if (mq.matches) toc.removeAttribute("open");            // collapsed on phones and tablets
+    links.forEach(function (a) { a.addEventListener("click", function () { if (mq.matches) toc.removeAttribute("open"); }); });
+    var set = function () {
+      var line = window.innerHeight * 0.3, cur = 0;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+      links.forEach(function (a, i) { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    var q = false;
+    window.addEventListener("scroll", function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; set(); }); }, { passive: true });
+    set();
+  })();
+
   /* 5. Timeline and stepper ------------------------------------ */
   $$(".timeline").forEach(function (tl) {
     var past = $("line.past", tl);
@@ -505,7 +524,7 @@
     var KEY = "nf-enquiry-draft", FIELDS = ["f_name", "f_email", "f_org", "f_phone", "f_msg"];
     var save = function () {
       try {
-        var d = { topic: interest(), when: whenVal() };
+        var d = { topic: interest(), when: whenVal(), cc: (document.getElementById("f_cc") || {}).options ? document.getElementById("f_cc").options[document.getElementById("f_cc").selectedIndex].getAttribute("data-iso") : "" };
         FIELDS.forEach(function (id) { d[id] = val(id); });
         localStorage.setItem(KEY, JSON.stringify(d));
       } catch (e) {}
@@ -518,6 +537,31 @@
         if (dr.when) $$('input[name="when"]', f).forEach(function (r) { if (r.value === dr.when) r.checked = true; });
       }
     } catch (e) {}
+    // Country calling code: picked from the visitor's time zone unless a draft says otherwise
+    var cc = document.getElementById("f_cc");
+    var ccIso = function () { var o = cc && cc.options[cc.selectedIndex]; return o ? o.getAttribute("data-iso") : ""; };
+    var ccSet = function (iso) {
+      if (!cc) return;
+      for (var i = 0; i < cc.options.length; i++) if (cc.options[i].getAttribute("data-iso") === iso) { cc.selectedIndex = i; break; }
+      ccShow();
+    };
+    var ccShow = function () {
+      if (!cc) return;
+      var b = $("[data-cc-iso]", f), c = $("[data-cc-code]", f);
+      if (b) b.textContent = ccIso(); if (c) c.textContent = cc.value;
+      var box = cc.closest(".fx-cc"), fld = cc.closest(".fx-field--phone");
+      if (box && fld) fld.style.setProperty("--cc-w", box.offsetWidth + "px");   // floating label starts right of the picker
+    };
+    if (cc) {
+      var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var TZ = { "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Europe/London": "GB", "Europe/Amsterdam": "NL", "Europe/Brussels": "BE",
+                 "Europe/Berlin": "DE", "Europe/Dublin": "IE", "Europe/Paris": "FR", "Europe/Warsaw": "PL", "Europe/Oslo": "NO",
+                 "Europe/Stockholm": "SE", "Europe/Zurich": "CH", "Europe/Rome": "IT", "Asia/Dubai": "AE", "Asia/Muscat": "OM", "Asia/Hong_Kong": "HK" };
+      var guess = TZ[tz] || (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit)/.test(tz) ? "US" : "GB");
+      var savedIso = null; try { savedIso = (JSON.parse(localStorage.getItem(KEY) || "null") || {}).cc; } catch (e) {}
+      ccSet(savedIso || guess);
+      cc.addEventListener("change", function () { ccShow(); var ph = document.getElementById("f_phone"); if (ph) { ph.removeAttribute("aria-invalid"); ph.focus(); } });
+    }
     f.addEventListener("input", save);
     f.addEventListener("change", save);
     $$("input, textarea", f).forEach(function (el) { el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); }); });
@@ -539,11 +583,18 @@
         local.charAt(0) !== "." && local.charAt(local.length - 1) !== "." && mail.indexOf("..") === -1;
     };
 
-    // Phone: digits with optional +, spaces, dashes, dots and brackets; 8 to 15 digits (E.164 allows up to 15)
-    var phoneOk = function (ph) {
-      if (!/^\+?[0-9\s().-]+$/.test(ph)) return false;
-      var digits = ph.replace(/\D/g, "").length;
-      return digits >= 8 && digits <= 15;
+    // Phone: the number as typed plus the chosen country code. A number typed or pasted with its own
+    // "+" or "00" prefix is used as it is. Returns "+CC NATIONAL" or "" when it cannot be a real number
+    // (national part 6-14 digits, whole number at most 15 digits, as E.164 allows).
+    var fullPhone = function (ph) {
+      if (!/^[+0-9\s().\-\/]+$/.test(ph)) return "";
+      var raw = ph.replace(/[^\d+]/g, "");
+      if (raw.indexOf("00") === 0) raw = "+" + raw.slice(2);
+      if (raw.charAt(0) === "+") { var d = raw.slice(1).replace(/\D/g, ""); return d.length >= 8 && d.length <= 15 ? "+" + d : ""; }
+      var nat = raw.replace(/\D/g, "").replace(/^0+/, "");                // drop the trunk 0 (07700… → 7700…)
+      var code = cc ? cc.value : "";
+      var total = code.replace(/\D/g, "").length + nat.length;
+      return nat.length >= 6 && nat.length <= 14 && total <= 15 ? (code + " " + nat).trim() : "";
     };
 
     f.addEventListener("submit", function (ev) {
@@ -562,8 +613,9 @@
         var m = document.getElementById("f_email"); m.setAttribute("aria-invalid", "true"); m.focus();
         return;
       }
-      if (!phoneOk(phone)) {
-        say("Please enter a phone number with country code.", "error");
+      var phoneFull = fullPhone(phone);
+      if (!phoneFull) {
+        say("Please check the phone number and the country code.", "error");
         var ph = document.getElementById("f_phone"); ph.setAttribute("aria-invalid", "true"); ph.focus();
         return;
       }
@@ -577,7 +629,7 @@
       body.set("name", name);
       body.set("organization", val("f_org"));
       body.set("email", mail);
-      body.set("phone", phone);
+      body.set("phone", phoneFull);
       body.set("interest", interest());
       body.set("message", whenVal() ? msg + "\n\nTimeline: " + whenVal() : msg);
       body.set("website", val("f_website")); // honeypot
@@ -592,7 +644,7 @@
         return res.json().catch(function () { return { status: 0 }; }).then(function (data) { return { ok: res.ok, data: data }; });
       }).then(function (r) {
         if (r.ok && r.data.status === 1) {
-          f.reset(); try { localStorage.removeItem(KEY); } catch (e) {} upd();
+          f.reset(); try { localStorage.removeItem(KEY); } catch (e) {} upd(); if (cc) ccSet(guess);
           say("Thank you. Your inquiry has reached our team and we will reply shortly.", "ok");
           if (done) {
             var nm = $("[data-name]", done); if (nm) nm.textContent = name ? ", " + name.split(" ")[0] : "";

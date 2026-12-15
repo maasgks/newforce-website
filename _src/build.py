@@ -59,7 +59,8 @@ PAGE_FILES = {"": "index.html", "about": "about.html", "offices": "offices.html"
               "it-consulting": "it-consulting.html", "ai-data-centers": "ai-data-centers.html",
               "netsuite-services": "netsuite-services.html",
               "products/opendhi-adt": "products/opendhi-adt.html", "products/opendhi-sel": "products/opendhi-sel.html",
-              "products/opendhi-onc": "products/opendhi-onc.html"}
+              "products/opendhi-onc": "products/opendhi-onc.html",
+              "privacy": "privacy.html", "terms": "terms.html", "accessibility": "accessibility.html"}
 
 
 def to_preview(html, out_name):
