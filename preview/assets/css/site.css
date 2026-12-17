@@ -2842,3 +2842,29 @@ input:autofill, textarea:autofill { filter: none; }
   .base--wide .base-map { padding: 0 18px 18px; }
   .base-sec .base--wide .base-map > svg { position: relative; inset: auto; display: block; width: calc(100% + 36px); height: 240px; margin: 0 -18px 4px; }
 }
+
+/* ---- Dhi ADT "Run from the Netherlands" (v3): one balanced row — map tile left, details card right ---- */
+.base-bento { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 22px); align-items: stretch; }
+.base-bento .base-map { position: relative; min-height: clamp(300px, 30vw, 420px); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: radial-gradient(45% 60% at 38% 40%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%), var(--card); }
+.base-sec .base-bento .base-map > svg { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: radial-gradient(80% 90% at 42% 45%, #000 58%, transparent 100%); mask-image: radial-gradient(80% 90% at 42% 45%, #000 58%, transparent 100%); }
+.base-bento .base-pin { stroke-width: 1.2; }
+.base-bento .base-wave { stroke-width: .6; }
+.base-bento .base-tag text { font-size: 7.6px; font-weight: 500; }
+.base-bento .base-name { left: clamp(16px, 2vw, 26px); bottom: clamp(16px, 2vw, 26px); }
+.base-panel { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.base-panel .base-facts { padding: 8px clamp(18px, 2.2vw, 28px) 0; }
+.base-panel .base-facts > div { grid-template-columns: 112px 1fr; }
+.base-panel .base-facts > div:last-child { border-bottom: 0; }
+.base-panel .base-acts { padding: 10px clamp(18px, 2.2vw, 28px) clamp(20px, 2.2vw, 26px); border-top: 1px solid var(--line); }
+.base-sec .base-head { margin-bottom: clamp(28px, 3.4vw, 44px); }
+@media (max-width: 960px) {
+  .base-bento { grid-template-columns: 1fr; }
+  .base-bento .base-map { min-height: 260px; }
+}
+/* Product feature rows: tighter rhythm so the four explainers read as one group */
+.fr { gap: clamp(40px, 5vw, 76px); }
+@media (max-width: 600px) {
+  .base-panel .base-facts > div { grid-template-columns: 1fr; gap: 6px; }
+  .base-bento .base-tag, .base-bento .base-pin { transform-box: view-box; transform-origin: 169px 96px; transform: scale(1.45); }
+}
