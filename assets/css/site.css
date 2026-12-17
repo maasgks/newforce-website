@@ -2868,3 +2868,4 @@ input:autofill, textarea:autofill { filter: none; }
   .base-panel .base-facts > div { grid-template-columns: 1fr; gap: 6px; }
   .base-bento .base-tag, .base-bento .base-pin { transform-box: view-box; transform-origin: 169px 96px; transform: scale(1.45); }
 }
+.pcard .adti .ai-now { box-shadow: 0 0 0 4px rgba(242,138,26,.18); }
