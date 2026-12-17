@@ -1405,3 +1405,29 @@
     });
   });
 })();
+
+/* Closing CTA: glow follows the pointer, easing behind it */
+(function () {
+  if (!window.matchMedia("(hover: hover)").matches) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".cta--art").forEach(function (panel) {
+    var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    function step() {
+      x += (tx - x) * (reduce ? 1 : 0.12); y += (ty - y) * (reduce ? 1 : 0.12);
+      panel.style.setProperty("--cx", x.toFixed(1) + "px");
+      panel.style.setProperty("--cy", y.toFixed(1) + "px");
+      raf = (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) ? requestAnimationFrame(step) : 0;
+    }
+    panel.addEventListener("pointerenter", function (e) {
+      var r = panel.getBoundingClientRect();
+      x = tx = e.clientX - r.left; y = ty = e.clientY - r.top;
+      panel.classList.add("is-hover"); step();
+    });
+    panel.addEventListener("pointermove", function (e) {
+      var r = panel.getBoundingClientRect();
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    panel.addEventListener("pointerleave", function () { panel.classList.remove("is-hover"); });
+  });
+})();

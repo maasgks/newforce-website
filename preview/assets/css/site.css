@@ -2543,9 +2543,14 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 @keyframes csSheen { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
 @keyframes csOrb { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; } 50% { transform: translate(-12%, -10%) scale(1.15); opacity: 1; } }
 @media (min-width: 1025px) {
-  .cta--art > :not(.glow):not(.cta-art) { max-width: 58%; }
+  .cta--art > :not(.glow):not(.cta-art):not(.cta-cursor) { max-width: 58%; }
   .cta--art .h2 { max-width: min(16ch, 58%); font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
 }
 @media (max-width: 1024px) { .cta-art { width: 70%; opacity: 0.45; } }
 @media (max-width: 640px) { .cta-art { width: 100%; opacity: 0.3; } .cta-art .cs1, .cta-art .cs2 { display: none; } }
+/* glow that follows the pointer inside the panel */
+.cta-cursor { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease);
+  background: radial-gradient(460px circle at var(--cx, 70%) var(--cy, 50%), rgba(242, 138, 26, 0.34), rgba(242, 138, 26, 0.1) 45%, transparent 70%); }
+.cta--art.is-hover .cta-cursor { opacity: 1; }
+@media (hover: none) { .cta-cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cta-art * { animation: none !important; } }
