@@ -15,7 +15,7 @@ and tick it off here.
 | Page | Item | Owner | What the site does now |
 |---|---|---|---|
 | OpenDhi ONC | Every claim on the page needs ONC owner sign-off | Rahul | Page built as drafted, minus the items below |
-| OpenDhi ADT | US trademark check on the name "ADT" before any US-facing use | Deepali | Page built as drafted |
+| Dhi ADT | US trademark check on the name "ADT" before any US-facing use | Deepali | Page built as drafted |
 
 ## Contact details
 
@@ -85,7 +85,7 @@ and tick it off here.
 ## For the dev team before launch
 
 - **Form topics:** the enquiry form posts to `/contact-submit` exactly as today, but the
-  "What is this about?" list now also sends `NetSuite managed services`, `OpenDhi ADT`,
+  "What is this about?" list now also sends `NetSuite managed services`, `Dhi ADT`,
   `OpenDhi SEL` and `OpenDhi ONC`. Check the server accepts these values.
 - **Form topics are now multi-select (17 Dec 2026):** `interest` still carries one value (the first
   topic ticked), so the server handler is unchanged. When more than one is ticked, the full list is added
@@ -136,7 +136,7 @@ The insights sign-up was merged into the closing section on the five service pag
 | Closing section, sign-up band (service pages) | "Pick your topics (optional)" | Marketing | **Shown** above the topic choices |
 | Closing section, sign-up band (service pages) | Promise line is still "Insights sent when we publish." | Marketing | Consider a stronger line (what readers get and how often) |
 | Closing section, sign-up band (ADT, SEL, ONC pages) | "Not ready for a demo?" | Marketing | **Shown** as the band's label |
-| Closing section, sign-up band (ADT, SEL, ONC pages) | "Get OpenDhi ADT / SEL / ONC updates" | Marketing (ADT: also the US trademark check) | **Shown** as the band's heading |
+| Closing section, sign-up band (ADT, SEL, ONC pages) | "Get Dhi ADT / SEL / ONC updates" | Marketing (ADT: also the US trademark check) | **Shown** as the band's heading |
 | Closing section, sign-up band (ADT, SEL, ONC pages) | "New features, release notes and customer stories, sent when we ship." | Marketing + each product owner (ONC: Rahul) | **Shown**. Only keep it if each product team will actually send these |
 | Contact form, "What is it about?" | Hint "pick all that apply" | Marketing | **Shown** next to the label |
 | Contact form, message hint when several topics are ticked | "A line on each: what you are looking at, and roughly how big." | Marketing | **Shown** under the message box |
@@ -147,7 +147,7 @@ The insights sign-up was merged into the closing section on the five service pag
 |---|---|---|
 | **Hyderabad address differs between pages.** Footer and offices map: "Unit 16, 19th Floor, The Headquarters, Orbit, Knowledge City, Raidurg, Hyderabad 500032". Offices page card: "Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad 500081". Structured data uses the footer version. | India office to confirm | Search engines and AI tools trust a business more when its address is identical everywhere |
 | Company profiles to link (LinkedIn, Clutch, Crunchbase, Google Business Profile…) | Marketing | Added as `sameAs` in the structured data, they tie the site to one recognised company entity |
-| Titles longer than 60 characters (OpenDhi ADT 74, BPO 62) and descriptions longer than 160 (ONC 211, ADT 183, BPO 171) | Marketing | Google cuts them off in results; the copy is left as supplied |
+| Titles longer than 60 characters (Dhi ADT 74, BPO 62) and descriptions longer than 160 (ONC 211, ADT 183, BPO 171) | Marketing | Google cuts them off in results; the copy is left as supplied |
 | After launch: add the site to Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml` | Dev / marketing | Bing's index feeds ChatGPT and Copilot search; both tools show indexing problems |
 | Google Business Profile for the Milton Keynes, Amsterdam and Hyderabad offices | Each office | Local results and map listings |
 
@@ -155,3 +155,14 @@ The insights sign-up was merged into the closing section on the five service pag
 ## Dec 2026 — design feedback round (Pallavi)
 - Closing call-to-action glass panels now show the three offices with live local time: "NL · Office / Amsterdam", "UK · Registered office / Milton Keynes", "IN · Delivery center / Hyderabad". Labels match the footer office list; decorative (aria-hidden), not indexed. Please confirm the labels.
 - No other wording changed in this round.
+
+## Dec 2026 — copy doc "Newforce website: draft page copy" applied
+Applied as written. Items the doc itself marks for review, now live on the preview:
+- **ADT name and address:** "OpenDhi ADT" is now "Dhi ADT" everywhere, at /products/dhi-adt. The old /products/opendhi-adt sends visitors on (needs a 301 on the live server, see README). The hero label reads "Dhi ADT · Known in Europe as Dhi ADT", word for word from the doc; it repeats itself, so please confirm. Deepali: US trademark check on the ADT name before any US-facing use.
+- **Who is who (Home, About):** now two entries (Newforce, OpenDhi), per the doc. The third "In Europe: Dhi ADT" entry was removed because it no longer says anything once the product is called Dhi ADT.
+- **ONC page:** rewritten to the doc (hero, Who it is for, Two programs on one platform, Live in India today). Rahul to confirm everything on this page, especially that flexi-benefit cards are live and "Live in India today". Feature pictures were reordered to match the new points.
+- **Footer:** new line "OpenDhi is the product brand of Newforce." (Avinash to clear the wording). Legal lines now list Open Dhi Private Limited (Worli registered office) and ADT Nederland B.V. (KvK 76553426), using the details already on the About page, which Compliance confirmed. The doc still shows the older Dadar address; the Privacy page also still names "Newforce Global Services India Private Limited" at Dadar — Legal to update that page.
+- **About timeline:** India now reads 2018 (doc: from the MCA listing, Avinash to confirm). Netherlands year still waiting on Avinash, so it stays "Europe".
+- **Offices:** Hyderabad is "Delivery center" (no "Corporate office"), with the doc address ending 500032. The About table's extra Hyderabad "Corporate office ... 500081" note was removed. Please confirm 500032 vs 500081 for The Headquarters, Orbit. US card says "No office yet" instead of "North America".
+- **Privacy and Terms:** "part of OpenDhi Group" removed; "other OpenDhi Group properties" now reads "the OpenDhi product sites". Legal to confirm.
+- **Still open from the doc:** company email address (experts@newforceltd.com stays until one is chosen); immigration scope on the ADT page; Leadership block on About (only if Shrini approves).

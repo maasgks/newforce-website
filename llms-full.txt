@@ -21,9 +21,9 @@ Newforce is founded as a services company.
 Office Queens Towers, Amsterdam Illustration: Amsterdam canal houses
 Europe
 ### Netherlands
-Newforce opens in the Netherlands. The workforce business there is known as Dhi ADT.
+Newforce opens in the Netherlands.
 Delivery center The Headquarters, Hyderabad Illustration: Charminar, Hyderabad
-Delivery
+2018
 ### India
 Product and delivery teams start work in Hyderabad.
 Entering United States Illustration: Golden Gate Bridge, San Francisco
@@ -37,8 +37,8 @@ We provide talent, process delivery, consulting and infrastructure capability un
 Our products
 ## We also build software, under one brand: OpenDhi.
 Workforce
-### OpenDhi ADT
-Hire, pay and manage people across countries. Employer of record, global payroll, immigration support and workforce compliance on one platform. Known in Europe as Dhi ADT.
+### Dhi ADT
+Hire, pay and manage people across countries. Employer of record, global payroll, immigration support and workforce compliance on one platform.
 Learn more Enterprise processes
 ### OpenDhi SEL
 Single Enterprise Landscape. Runs business journeys across the systems a company already has, with maker and checker approval and a full audit trail.
@@ -51,9 +51,7 @@ Names
 **The company Newforce**
 Newforce is the company. It provides services to enterprises and builds software products.
 **The product brand OpenDhi**
-OpenDhi is our product brand. It is the name on our three products: OpenDhi ADT, OpenDhi SEL and OpenDhi ONC.
-**In Europe Dhi ADT**
-Dhi ADT is the name our workforce business is known by in Europe. The product is OpenDhi ADT.
+OpenDhi is our product brand. It is the name on our three products: Dhi ADT, OpenDhi SEL and OpenDhi ONC.
 Our registered offices
 ## A closer look at our registered locations.
 Explore our company locations, with their official names, registration details and registered addresses.
@@ -76,7 +74,7 @@ India
 Open Dhi Private Limited
 Ministry of Corporate Affairs (ROC Mumbai), CIN U74999MH2018PTC314735
 25 September 2018
-2nd Floor, 264–265, WeWork Vaswani Chambers, Worli, Mumbai 400030 Corporate office: Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad 500081
+2nd Floor, 264–265, WeWork Vaswani Chambers, Worli, Mumbai 400030
 United States
 Entering We are entering the US market. For US inquiries, write to us
 All offices and contact numbers
@@ -172,8 +170,8 @@ OpenDhi products
 ## OpenDhi products
 OpenDhi is our product brand. Each product has its own page here and its own site.
 Workforce
-### OpenDhi ADT
-Hire, pay and manage people across countries. Employer of record, global payroll, immigration support and workforce compliance on one platform. Known in Europe as Dhi ADT.
+### Dhi ADT
+Hire, pay and manage people across countries. Employer of record, global payroll, immigration support and workforce compliance on one platform.
 Learn more Enterprise processes
 ### OpenDhi SEL
 Single Enterprise Landscape. Runs business journeys across the systems a company already has, with maker and checker approval and a full audit trail.
@@ -209,9 +207,7 @@ Names
 **The company Newforce**
 Newforce is the company. It provides services to enterprises and builds software products.
 **The product brand OpenDhi**
-OpenDhi is our product brand. It is the name on our three products: OpenDhi ADT, OpenDhi SEL and OpenDhi ONC.
-**In Europe Dhi ADT**
-Dhi ADT is the name our workforce business is known by in Europe. The product is OpenDhi ADT.
+OpenDhi is our product brand. It is the name on our three products: Dhi ADT, OpenDhi SEL and OpenDhi ONC.
 Offices
 ## Where we are
 All offices
@@ -247,7 +243,7 @@ How engagements start: Scope → Shortlist → Mobilize → Deliver → Review.
 
 URL: https://newforcesolution.com/offices
 Title: Newforce Offices | United Kingdom, Netherlands, India
-Summary: Newforce's registered office is in Milton Keynes, UK, with an office in Amsterdam and a corporate office and delivery center in Hyderabad, India.
+Summary: Newforce's registered office is in Milton Keynes, UK, with an office in Amsterdam and a delivery center in Hyderabad, India.
 
 Offices
 # Where we are.
@@ -270,18 +266,18 @@ Delflandlaan 1, 1062 EA Amsterdam
 Send an inquiry
 **Legal entity**
 ADT Nederland B.V. KvK 76553426
-Corporate office · Delivery center
+Delivery center
 ## Hyderabad
 India
 **Address**
-Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad 500081
+Unit 16, 19th Floor, The Headquarters, Orbit, Knowledge City, Raidurg, Hyderabad 500032
 **Phone**
 +91 81794 90909
 **Legal entity**
 Open Dhi Private Limited CIN U74999MH2018PTC314735 · Registered office: Worli, Mumbai 400030
 Entering Coming soon
 ## United States
-North America
+No office yet
 **Status**
 We are entering the US market.
 **Contact**
@@ -730,7 +726,7 @@ Learn more Service
 ### AI Data Centers
 Specialist infrastructure roles for organizations building AI capacity.
 Learn more Product
-### OpenDhi ADT
+### Dhi ADT
 Hiring people in a country where you have no entity? Our workforce product covers employer of record, global payroll and immigration support.
 Learn more
 ## Send us the role — we'll tell you what it takes to fill it.
@@ -742,13 +738,13 @@ Insights sent when we publish.
 
 ---
 
-URL: https://newforcesolution.com/products/opendhi-adt
-Title: OpenDhi ADT: Employer of Record, Global Payroll and Immigration | Newforce
-Summary: OpenDhi ADT helps companies hire, pay and manage people across countries: employer of record, global payroll, immigration support and workforce compliance. Known in Europe as Dhi ADT.
+URL: https://newforcesolution.com/products/dhi-adt
+Title: Dhi ADT: Employer of Record, Global Payroll and Immigration | Newforce
+Summary: Dhi ADT helps companies hire, pay and manage people across countries: employer of record, global payroll, immigration support and workforce compliance.
 
-OpenDhi ADT · Known in Europe as Dhi ADT
+Dhi ADT · Known in Europe as Dhi ADT
 # Hire, pay and manage people across countries.
-OpenDhi ADT is our workforce product. It brings employer of record, global payroll, immigration support and workforce compliance onto one platform, for companies that hire outside their home country. In Europe, it is known as Dhi ADT.
+Dhi ADT is our workforce product. It brings employer of record, global payroll, immigration support and workforce compliance onto one platform, for companies that hire outside their home country.
 Request a demo Visit adtsolution.com
 Who it is for
 ## Built for companies hiring beyond their home country.
@@ -771,7 +767,7 @@ Work permits and visas for people relocating for work.
 Keep local employment rules, contracts and filings in order.
 Where it is used today
 ## Run from the Netherlands, serving employers in Europe.
-OpenDhi ADT operates from our office in Amsterdam, where it is known as Dhi ADT.
+Dhi ADT operates from our office in the Netherlands.
 **Base**
 Queens Towers, Delflandlaan 1, 1062 EA Amsterdam
 **Local time**
@@ -780,7 +776,7 @@ CET · Central European Time
 Employer of record Global payroll Immigration support Workforce compliance
 Talk to the Amsterdam team Directions
 Related services
-## Often combined with OpenDhi ADT.
+## Often combined with Dhi ADT.
 Service
 ### Staff Augmentation
 Specialists who join your team and work under your direction.
@@ -788,42 +784,50 @@ Learn more Service
 ### BPO Solutions
 Back-office operations, including HR and finance support.
 Learn more
-OpenDhi ADT
-## See OpenDhi ADT in action.
+Dhi ADT
+## See Dhi ADT in action.
 Book a short demo, or visit the full product site.
 Request a demo Visit adtsolution.com
 Not ready for a demo?
-### Get OpenDhi ADT updates
+### Get Dhi ADT updates
 New features, release notes and customer stories, sent when we ship.
 
 ---
 
 URL: https://newforcesolution.com/products/opendhi-onc
 Title: OpenDhi ONC (Online Nearby Commerce) | Newforce
-Summary: OpenDhi ONC (Online Nearby Commerce): an integrated employee benefits and expense management platform, connecting employers and employees through a prepaid card programme, with access to a community marketplace.
+Summary: OpenDhi ONC connects local sellers with nearby buyers, and gives employers an expense and flexi-benefit card program for their staff.
 
-OpenDhi product
-# OpenDhi ONC — Online Nearby Commerce
-An integrated employee benefits and expense management platform, connecting employers and employees through a prepaid card programme, with access to a community marketplace.
+OpenDhi ONC · Online Nearby Commerce
+# Local commerce, and a card program for your people.
+OpenDhi ONC (Online Nearby Commerce) connects local sellers with nearby buyers. It also gives employers an expense and flexi-benefit card program for their staff.
 Request a demo Visit ONC on opendhi.com
+Who it is for
+## Built for local sellers, nearby buyers and employers.
+- Local sellers who want to reach buyers close by
+- Buyers who want to order from sellers near them
+- Employers who want to give staff expense and benefit cards with company controls
 What it does
-## Benefits, expenses and local commerce on one platform.
+## Two programs on one platform.
 01
-### Employee Benefits
-Enables organisations to manage employee benefits through a structured expense management platform.
+### Nearby commerce
+Buyers find and order from sellers close to them, through separate buyer and seller apps.
 02
-### Expense Management
-Supports corporate expense workflows, including expense claims, approvals and tracking.
+### Employer controls
+Company admins set who gets a card, what it can be used for and how spending is approved.
 03
-### Prepaid Card Programme
-Connects employer-defined benefits and expenses with a multi-wallet prepaid card programme.
+### Expense cards
+Employees pay for work expenses with a company card and track them in one place.
 04
-### Local Commerce
-Connects employees with participating local businesses and nearby merchants through a community marketplace.
+### Flexi-benefit cards
+Employers give staff a card for benefits they choose.
+Where it is used today
+## Live in India today.
+OpenDhi ONC is available in India.
 Related products
 ## The other OpenDhi products.
 Product
-### OpenDhi ADT
+### Dhi ADT
 Hire, pay and manage people across countries.
 Learn more Product
 ### OpenDhi SEL
@@ -831,7 +835,7 @@ Single Enterprise Landscape: business journeys across your existing systems.
 Learn more
 OpenDhi ONC
 ## See OpenDhi ONC in action.
-Book a demo of the employer card programme, or visit the full product site.
+Book a demo of the employer card program, or visit the full product site.
 Request a demo Visit ONC on opendhi.com
 Not ready for a demo?
 ### Get OpenDhi ONC updates
@@ -933,7 +937,7 @@ Last updated: July 28, 2026 9 sections About 3 min read Privacy Policy Terms of 
 - 08 Cookies
 - 09 Changes to this policy
 ## 01 Who we are
-This website (www.newforcesolution.com) is operated by Newforce, part of OpenDhi Group. The data controllers for personal data collected through this website are:
+This website (www.newforcesolution.com) is operated by Newforce. The data controllers for personal data collected through this website are:
 - Newforce Global Services Ltd — Registered in England & Wales, company no. 09583104. Registered office: 26 Bow Road, Brooklands, Milton Keynes, MK10 7GN, United Kingdom.
 - Newforce Global Services India Private Limited — CIN U74999MH2018PTC314735. Registered office: Office 907, 9th Floor, Sunshine Tower, Dadar (West), Mumbai 400028, India.
 To contact us about anything in this policy, or to exercise any of your rights, write to experts@newforceltd.com.
@@ -966,7 +970,7 @@ Contact us
 
 URL: https://newforcesolution.com/terms
 Title: Terms of Use | Newforce
-Summary: The terms that govern use of newforcesolution.com, operated by Newforce, part of OpenDhi Group.
+Summary: The terms that govern use of newforcesolution.com, operated by Newforce.
 
 Legal
 # Terms of Use
@@ -981,7 +985,7 @@ Last updated: July 28, 2026 9 sections About 2 min read Privacy Policy Terms of 
 - 08 Governing law
 - 09 Contact
 ## 01 About these terms
-These terms govern your use of www.newforcesolution.com (the "website"), operated by Newforce, part of OpenDhi Group. The operating entities are Newforce Global Services Ltd and Newforce Global Services India Private Limited, whose registration particulars appear in the footer of every page. By using the website you accept these terms; if you do not accept them, do not use the website.
+These terms govern your use of www.newforcesolution.com (the "website"), operated by Newforce. The operating entities are Newforce Global Services Ltd and Newforce Global Services India Private Limited, whose registration particulars appear in the footer of every page. By using the website you accept these terms; if you do not accept them, do not use the website.
 These terms apply to the website only. Any services engagement with Newforce is governed solely by the written contract agreed for that engagement, not by this page.
 ## 02 Use of the website
 You may view, download and print content from this website for your own business evaluation and internal reference. You may not republish, redistribute or commercially exploit the content; scrape, harvest or systematically extract data from the website; attempt to gain unauthorized access to any system; or use the website in any way that is unlawful or that could damage or impair it.
@@ -990,7 +994,7 @@ The content of this website — text, design, graphics and logos — is owned by
 ## 04 Content on this website
 The content of this website is provided for general information about Newforce and its capabilities. It is not an offer, a quotation, or professional advice, and it does not form part of any contract. While we work to keep the website accurate and current, it is provided "as is" and we make no warranty that it is complete, accurate or up to date at any given moment. Market and industry figures quoted on this website are attributed to their published sources and reflect those sources as at the date indicated.
 ## 05 Third-party links
-This website links to other websites, including other OpenDhi Group properties. We are not responsible for the content of any website we do not operate.
+This website links to other websites, including the OpenDhi product sites. We are not responsible for the content of any website we do not operate.
 ## 06 Liability
 To the fullest extent permitted by law, Newforce accepts no liability for any loss or damage arising from use of, or reliance on, this website or its content. Nothing in these terms excludes or limits liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, or for any other liability that cannot be excluded or limited under applicable law.
 ## 07 Changes

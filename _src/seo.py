@@ -47,7 +47,7 @@ PAGES = {
     "/it-consulting": {"kind": "service", "group": "Services", "crumb": "IT consulting", "service": "IT consulting"},
     "/ai-data-centers": {"kind": "service", "group": "Services", "crumb": "AI data centers", "service": "AI infrastructure advisory and deployment support"},
     "/netsuite-services": {"kind": "service", "group": "Services", "crumb": "NetSuite services", "service": "Oracle NetSuite managed services and staffing"},
-    "/products/opendhi-adt": {"kind": "product", "group": "OpenDhi products", "crumb": "OpenDhi ADT", "product": "OpenDhi ADT", "site": "https://www.adtsolution.com/"},
+    "/products/dhi-adt": {"kind": "product", "group": "OpenDhi products", "crumb": "Dhi ADT", "product": "Dhi ADT", "site": "https://www.adtsolution.com/"},
     "/products/opendhi-sel": {"kind": "product", "group": "OpenDhi products", "crumb": "OpenDhi SEL", "product": "OpenDhi SEL", "site": "https://www.opendhi.com/"},
     "/products/opendhi-onc": {"kind": "product", "group": "OpenDhi products", "crumb": "OpenDhi ONC", "product": "OpenDhi ONC", "site": "https://www.opendhi.com/"},
     "/privacy": {"kind": "legal", "group": "Legal", "crumb": "Privacy Policy"},
@@ -185,7 +185,7 @@ def org_node():
         "slogan": "Think Outside Local Services",
         "description": "Newforce is a UK-founded services and products company: staff augmentation, business process "
                        "outsourcing, IT consulting, AI infrastructure support and Oracle NetSuite services, plus the "
-                       "OpenDhi ADT, SEL and ONC products. Offices in the United Kingdom, the Netherlands and India.",
+                       "Dhi ADT, SEL and ONC products. Offices in the United Kingdom, the Netherlands and India.",
         "address": {"@type": "PostalAddress", "streetAddress": OFFICES[0]["street"], "addressLocality": OFFICES[0]["city"],
                     "postalCode": OFFICES[0]["postal"], "addressCountry": "GB"},
         "location": [
@@ -344,14 +344,14 @@ def run(root, pages):
     out = ["# Newforce", "",
            "> Newforce (Newforce Global Services Ltd) is a UK-founded services and products company, founded in 2015. "
            "It provides staff augmentation, business process outsourcing (BPO), IT consulting, AI infrastructure "
-           "advisory and deployment support, and Oracle NetSuite managed services, and offers the OpenDhi ADT, SEL "
+           "advisory and deployment support, and Oracle NetSuite managed services, and offers the Dhi ADT, SEL "
            "and ONC products. Registered office in Milton Keynes (UK), an office in Amsterdam (Netherlands) and a "
            "delivery center in Hyderabad (India).", "",
            "Key facts:",
            "- Legal name: Newforce Global Services Ltd; founded 2015; registered office 26 Bow Road, Brooklands, Milton Keynes, MK10 7GN, United Kingdom.",
            "- Offices: Milton Keynes (UK, registration and contracts), Amsterdam (Netherlands, base for work in Europe), Hyderabad (India, product and delivery teams). Entering the US market; no US office yet.",
            "- Services: staff augmentation, BPO, IT consulting, AI data center and infrastructure support, Oracle NetSuite managed services.",
-           "- Products: OpenDhi ADT (employer of record, global payroll, immigration, workforce compliance), OpenDhi SEL (Single Enterprise Landscape: business journeys across existing systems), OpenDhi ONC (Online Nearby Commerce: employer card programme for benefits, expenses and local commerce).",
+           "- Products: Dhi ADT (employer of record, global payroll, immigration, workforce compliance), OpenDhi SEL (Single Enterprise Landscape: business journeys across existing systems), OpenDhi ONC (Online Nearby Commerce: employer card programme for benefits, expenses and local commerce).",
            f"- Contact: {SITE}/contact (enquiry form). Phones: UK +44 78970 19789, India +91 81794 90909.",
            f"- Full text of every page: {SITE}/llms-full.txt", ""]
     for g in ["Services", "OpenDhi products", "Company", "Legal", "Other"]:

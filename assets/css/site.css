@@ -2694,7 +2694,6 @@ input:autofill, textarea:autofill { filter: none; }
 .mx-rel .mx-w.soft, .mx-lab.soft { --wc: #bdb7ad; --lc: #bdb7ad; }
 .vz-doc-q::after, .vz-doc-c::after { background: #e7e3dc; }
 .vz-rail i::after { background: #ffd29b; box-shadow: 0 0 0 3px rgba(242,138,26,.3), 0 0 14px 3px rgba(242,138,26,.55); }
-.mx-flag, .vz-flag, .adti .ai-flag { filter: grayscale(1) brightness(1.15); opacity: .7; }
 .adti .ai-g, .adti .ai-b { background: #efede9; color: #3d3a35; }
 .adti .ai-now { background: #f28a1a; box-shadow: 0 0 0 6px rgba(242,138,26,.18); }
 @keyframes vz-pulse { 0%, 100% { box-shadow: 0 0 0 .35em rgba(242,138,26,.28); } 50% { box-shadow: 0 0 0 .75em rgba(242,138,26,0); } }
@@ -2706,9 +2705,6 @@ input:autofill, textarea:autofill { filter: none; }
 .mx-sod { color: #d9d4cb; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); }
 .mx-ok { color: #1a1206; background: #f28a1a; box-shadow: 0 0 1.2em rgba(242,138,26,.4); }
 .mx-mc.is-done .mx-batch, .mx-batch { border-color: rgba(242,138,26,.4); }
-/* Flags: rows already name the country, so the flag is dropped; route endpoints keep a muted flag. */
-.vz-flag, .vz-flagw, .mx-flag, .adti .ai-flag { display: none; }
-.mx-fl { filter: grayscale(1) brightness(1.2); opacity: .75; }
 .mx-mc .mx-w.mkw, .mx-mc .mx-w.ckw { --wc: #bdb7ad; }
 /* EOR explainer, simplified: company and employee on one row joined by a straight line;
    ADT sits below and connects out of its sides, so no wire crosses a label or loops over the top. */
@@ -2805,3 +2801,14 @@ input:autofill, textarea:autofill { filter: none; }
 @media (max-width: 960px) { .sec-c { text-align: left; margin-inline: 0; } .sec-c .eyebrow { justify-content: flex-start; } }
 @media (min-width: 961px) { .sec-head--c .bench-note { padding: 0; border-left: 0; } }
 @media (max-width: 760px) { .sheet-top i { display: none; } .sheet-top { padding-bottom: 10px; } .sheets li { gap: 12px; } }
+/* "Who is who" now has two entries (Newforce, OpenDhi): two equal columns. */
+.gloss.gloss--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .gloss.gloss--2 { grid-template-columns: 1fr; } }
+.f-brand p.f-brandline { margin-top: 14px; font-size: 14px; letter-spacing: 0; color: var(--muted-d, #8f8a81); max-width: none; }
+.f-legal p { line-height: 1.7; }
+@media (min-width: 961px) {
+  .sec-head--r > div { grid-column: 2; grid-row: 1; }
+  .sec-head--r > .lede { grid-column: 1; grid-row: 1; }
+}
+.sec-c .lede { margin-top: 18px; }
+/* Flags stay in their real colours: they identify the country. Status colours stay minimal (orange = in progress). */

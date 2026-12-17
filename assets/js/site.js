@@ -946,7 +946,7 @@
       "IT consulting": "The system or project, and what is not working today.",
       "AI data centers": "Site or capacity you are planning, and the stage you are at.",
       "NetSuite managed services": "Your NetSuite setup, and what you need: support, fixes or new work.",
-      "OpenDhi ADT": "Countries you hire in, and how many people.",
+      "Dhi ADT": "Countries you hire in, and how many people.",
       "OpenDhi SEL": "The process you want to run, and the systems it touches.",
       "OpenDhi ONC": "How many staff would get cards, and what they spend on.",
       "Partnership or supplier onboarding": "Your company, and what you would like to offer or partner on.",

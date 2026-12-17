@@ -9,7 +9,7 @@ build step is needed to host it.
 index.html, about.html, offices.html, contact.html      ← finished pages
 staff-augmentation.html, bpo-solutions.html, it-consulting.html,
 ai-data-centers.html, netsuite-services.html
-products/opendhi-adt.html, opendhi-sel.html, opendhi-onc.html
+products/dhi-adt.html, opendhi-sel.html, opendhi-onc.html
 assets/css/site.css     all styles (sections are numbered at the top)
 assets/js/site.js       all behaviour: menus, scroll animations, form
 assets/vendor/          GSAP 3.15 (+ScrollTrigger, SplitText) and Lenis 1.3, self-hosted
@@ -97,3 +97,7 @@ Deploy these four files at the site root with the pages. The preview copy is mar
 Share images live in `assets/img/og/` (one per page). When a page heading changes, run
 `python _src/make_og.py` (needs Playwright and Chrome), then `python _src/build.py`.
 
+
+
+## Redirects
+The ADT product page moved from /products/opendhi-adt to /products/dhi-adt (Dec 2026). `products/opendhi-adt.html` is a small page that forwards visitors. On the live server, also set a permanent (301) redirect from /products/opendhi-adt to /products/dhi-adt so search engines move the ranking across.

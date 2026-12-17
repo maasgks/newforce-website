@@ -58,7 +58,7 @@ PAGE_FILES = {"": "index.html", "about": "about.html", "offices": "offices.html"
               "staff-augmentation": "staff-augmentation.html", "bpo-solutions": "bpo-solutions.html",
               "it-consulting": "it-consulting.html", "ai-data-centers": "ai-data-centers.html",
               "netsuite-services": "netsuite-services.html",
-              "products/opendhi-adt": "products/opendhi-adt.html", "products/opendhi-sel": "products/opendhi-sel.html",
+              "products/dhi-adt": "products/dhi-adt.html", "products/opendhi-sel": "products/opendhi-sel.html",
               "products/opendhi-onc": "products/opendhi-onc.html",
               "privacy": "privacy.html", "terms": "terms.html", "accessibility": "accessibility.html"}
 
@@ -86,6 +86,20 @@ def to_preview(html, out_name):
     return re.sub(r'\b(href|src)="/(?!/)([^"]*)"', fix, html)
 
 
+# Old addresses that moved. Each gets a small page that sends visitors (and search engines) on.
+# On the live server, also add a permanent (301) redirect for each — see README.
+REDIRECTS = {"products/opendhi-adt.html": "products/dhi-adt"}
+
+
+def redirect_page(target_href, canonical):
+    return ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n"
+            f"<title>Moved</title><meta name=\"robots\" content=\"noindex\">\n"
+            f"<link rel=\"canonical\" href=\"{canonical}\">\n"
+            f"<meta http-equiv=\"refresh\" content=\"0; url={target_href}\">\n"
+            f"<script>location.replace({target_href!r} + location.search + location.hash);</script>\n"
+            f"</head><body><p>This page has moved to <a href=\"{target_href}\">{target_href}</a>.</p></body></html>\n")
+
+
 def build_preview():
     """python _src/build.py --preview  →  writes ./preview/ for double-click viewing."""
     import shutil
@@ -98,6 +112,9 @@ def build_preview():
         dest = prev / out
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(to_preview(html, out), encoding="utf-8")
+    for old, new in REDIRECTS.items():
+        up = "../" * old.count("/")
+        (prev / old).write_text(redirect_page(up + PAGE_FILES[new], f"{LIVE}/{new}"), encoding="utf-8")
     print(f"Preview written to {prev} — open preview/index.html in a browser.")
 
 
@@ -154,6 +171,9 @@ def build():
         out.write_text(html, encoding="utf-8")
         built.append(meta["out"])
         built_meta.append((meta, meta["out"]))
+
+    for old, new in REDIRECTS.items():
+        (ROOT / old).write_text(redirect_page("/" + new, f"{LIVE}/{new}"), encoding="utf-8")
 
     import seo   # SEO and AI-visibility pass: structured data, share tags, robots.txt, sitemap.xml, llms.txt
     seo.run(ROOT, built_meta)

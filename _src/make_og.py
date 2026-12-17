@@ -18,7 +18,7 @@ OUT = ROOT / "assets/img/og"
 
 GROUP = {"staff-augmentation": "Services", "bpo-solutions": "Services", "it-consulting": "Services",
          "ai-data-centers": "Services", "netsuite-services": "Services",
-         "products-opendhi-adt": "OpenDhi ADT", "products-opendhi-sel": "OpenDhi SEL", "products-opendhi-onc": "OpenDhi ONC",
+         "products-dhi-adt": "Dhi ADT", "products-opendhi-sel": "OpenDhi SEL", "products-opendhi-onc": "OpenDhi ONC",
          "about": "About Newforce", "offices": "Offices", "contact": "Contact", "home": "Newforce",
          "privacy": "Legal", "terms": "Legal", "accessibility": "Legal"}
 
@@ -53,7 +53,10 @@ def pages():
         m = re.search(r'<link rel="canonical" href="https://newforcesolution.com([^"]*)"', s)
         path = m.group(1) if m else "/"
         slug = "home" if path == "/" else path.strip("/").replace("/", "-")
-        h1 = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1)))).strip()
+        mh = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        if not mh:   # redirect pages have no headline and need no share image
+            continue
+        h1 = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", mh.group(1)))).strip()
         yield slug, h1
 
 
