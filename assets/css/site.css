@@ -2467,3 +2467,40 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
     .bench-col .h3 { align-self: start; }
   }
 }
+
+/* Commercials: term tiles (staff augmentation) ------------------------------- */
+.terms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
+.term {
+  grid-column: span 2; position: relative; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 56px);
+  min-height: 220px; padding: clamp(24px, 2.4vw, 34px); border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line);
+  transition: border-color 0.35s, transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.term:nth-child(-n+2) { grid-column: span 3; }
+.term-n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--accent); display: flex; align-items: center; gap: 12px; }
+.term-n::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.term p { margin: auto 0 0; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.4; letter-spacing: -0.015em; color: var(--fg); max-width: 34ch; }
+.term:nth-child(-n+2) p { font-size: clamp(1.2rem, 1.7vw, 1.6rem); letter-spacing: -0.02em; }
+.term:hover { border-color: rgba(242, 138, 26, 0.55); transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(18, 17, 14, 0.35); }
+.term.is-gsap { transition: none; }
+@media (max-width: 1100px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } .term, .term:nth-child(-n+2) { grid-column: span 1; } .term:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .terms { grid-template-columns: 1fr; } .term { min-height: 0; gap: 22px; } .term p, .term:nth-child(-n+2) p { font-size: 1.1rem; } }
+
+/* Governance: controls checklist ------------------------------------------- */
+@media (min-width: 1025px) { .split--sticky > :first-child { position: sticky; top: 120px; } }
+.controls { list-style: none; margin: 0; padding: 8px clamp(20px, 2.4vw, 36px); border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); }
+.controls li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 18px; align-items: start;
+  padding: clamp(18px, 2vw, 26px) 0; font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--fg);
+}
+.controls li + li { border-top: 1px solid var(--line); }
+.ctl-ic { width: 28px; height: 28px; margin-top: -1px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ctl-ic circle { stroke: rgba(242, 138, 26, 0.35); fill: rgba(242, 138, 26, 0.08); }
+.ctl-ic path { stroke: var(--accent-deep); stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 0.7s var(--ease); }
+.controls.is-in .ctl-ic path { stroke-dashoffset: 0; }
+.controls.is-in li:nth-child(2) .ctl-ic path { transition-delay: 0.15s; }
+.controls.is-in li:nth-child(3) .ctl-ic path { transition-delay: 0.3s; }
+.controls.is-in li:nth-child(4) .ctl-ic path { transition-delay: 0.45s; }
+.controls.is-in li:nth-child(5) .ctl-ic path { transition-delay: 0.6s; }
+.controls li:hover .ctl-ic circle { fill: rgba(242, 138, 26, 0.16); }
+@media (prefers-reduced-motion: reduce) { .ctl-ic path { transition: none; stroke-dashoffset: 0; } .term { transition: none; } }

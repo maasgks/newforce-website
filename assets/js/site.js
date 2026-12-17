@@ -1388,7 +1388,7 @@
 
 /* Roles we staff board: cursor spotlight + top rule draw-in */
 (function () {
-  var boards = document.querySelectorAll("[data-bench]");
+  var boards = document.querySelectorAll("[data-bench], [data-inview]");
   if (!boards.length) return;
   boards.forEach(function (b) {
     if ("IntersectionObserver" in window) {
@@ -1397,7 +1397,7 @@
       }, { threshold: 0.2 });
       io.observe(b);
     } else { b.classList.add("is-in"); }
-    if (!window.matchMedia("(hover: hover)").matches) return;
+    if (!b.hasAttribute("data-bench") || !window.matchMedia("(hover: hover)").matches) return;
     b.addEventListener("pointermove", function (e) {
       var r = b.getBoundingClientRect();
       b.style.setProperty("--mx", (e.clientX - r.left) + "px");
