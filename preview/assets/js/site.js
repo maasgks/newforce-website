@@ -1385,3 +1385,23 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   all();
 })();
+
+/* Roles we staff board: cursor spotlight + top rule draw-in */
+(function () {
+  var boards = document.querySelectorAll("[data-bench]");
+  if (!boards.length) return;
+  boards.forEach(function (b) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { b.classList.add("is-in"); io.disconnect(); } });
+      }, { threshold: 0.2 });
+      io.observe(b);
+    } else { b.classList.add("is-in"); }
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    b.addEventListener("pointermove", function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      b.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+})();
