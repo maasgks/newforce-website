@@ -2620,7 +2620,7 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.8 5.2l2 2 4.4-4.6' fill='none' stroke='%2312110e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .nl-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 561px) {
-  .cta-nl .nl-field { padding: 5px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 5%, transparent);
+  .cta-nl .nl-field { padding: 5px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: var(--af-bg);
     transition: border-color .25s, box-shadow .25s; }
   .cta-nl .nl-field:hover { border-color: color-mix(in srgb, var(--fg) 34%, transparent); }
   .cta-nl .nl-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -2637,3 +2637,16 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 }
 .cta--nl .cta-art { bottom: var(--nl-h, 0px); height: auto; }    /* panels stay above the sign-up band, corners never cut */
 .cta--nl .cta-art .cs-orb { bottom: -10%; }
+
+/* Browser autofill (Chrome/Edge/Safari paint a light-blue box, Firefox a yellow filter over saved values):
+   keep each field's own look. Text colour stays the field's; the inset shadow repaints the field's own surface. */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-text-fill-color: var(--fg); caret-color: var(--fg);
+  -webkit-box-shadow: 0 0 0 1000px var(--af-bg, var(--bg)) inset; box-shadow: 0 0 0 1000px var(--af-bg, var(--bg)) inset;
+  transition: background-color 600000s 0s;
+}
+input:autofill, textarea:autofill { filter: none; }
+.nl-field { --af-bg: color-mix(in srgb, var(--fg) 5%, var(--night)); }
+.nl-field input { border-radius: 999px; background-clip: padding-box; }
+@media (max-width: 560px) { .nl-field input { border-radius: 14px; } }
+@media (max-width: 560px) { .cta-nl .nl-field input { background: var(--af-bg); } }
