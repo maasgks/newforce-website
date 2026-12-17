@@ -2516,3 +2516,34 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 .controls.mt-m { margin-top: clamp(24px, 3vw, 40px); }
 .bench:not(.bench--align) .bench-list { margin-top: 0; }
 .bench:not(.bench--align) .bench-col .h3 { max-width: none; padding-right: clamp(72px, 7vw, 110px); }
+
+/* Closing call-to-action: animated "matching" orbit on the right ------------- */
+.cta-art { position: absolute; z-index: -1; pointer-events: none; top: 50%; right: 2%; width: min(40%, 540px); aspect-ratio: 1; transform: translateY(-50%); }
+.cta-art svg { width: 100%; height: 100%; overflow: visible; }
+.cta-art .orbit { stroke: rgba(242, 240, 235, 0.13); stroke-width: 1; }
+.cta-art .orbit--dash { stroke-dasharray: 2 7; }
+.cta-art .spin { transform-box: view-box; transform-origin: 240px 240px; animation: ctaSpin 60s linear infinite; }
+.cta-art .ring-a { animation-duration: 28s; }
+.cta-art .ring-b { animation-duration: 46s; animation-direction: reverse; }
+.cta-art .ring-c { animation-duration: 80s; }
+.cta-art .n-lt { fill: #f2f0eb; fill-opacity: 0.7; }
+.cta-art .n-acc { fill: var(--accent); }
+.cta-art .halo { fill: var(--accent); fill-opacity: 0.18; transform-box: fill-box; transform-origin: center; animation: ctaHalo 3.2s var(--ease) infinite; }
+.cta-art .beam { stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 34 220; stroke-dashoffset: 254; opacity: 0.85; animation: ctaBeam 3.6s linear infinite; }
+.cta-art .ring-b .beam { animation-delay: 1.2s; }
+.cta-art .ring-c .beam { animation-delay: 2.4s; }
+.cta-art .rp { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; transform-box: view-box; transform-origin: 240px 240px; opacity: 0; animation: ctaRipple 6s var(--ease) infinite; }
+.cta-art .rp2 { animation-delay: 2s; } .cta-art .rp3 { animation-delay: 4s; }
+.cta-art .core-glow { transform-box: fill-box; transform-origin: center; animation: ctaBreathe 4s ease-in-out infinite; }
+@keyframes ctaSpin { to { transform: rotate(360deg); } }
+@keyframes ctaHalo { 0%, 100% { transform: scale(0.7); opacity: 0.9; } 50% { transform: scale(1.25); opacity: 0.35; } }
+@keyframes ctaBeam { 0% { stroke-dashoffset: 254; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes ctaRipple { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(5.6); opacity: 0; } }
+@keyframes ctaBreathe { 0%, 100% { transform: scale(0.9); opacity: 0.75; } 50% { transform: scale(1.12); opacity: 1; } }
+@media (min-width: 1025px) {
+  .cta--art > :not(.glow):not(.cta-art) { max-width: 58%; }
+  .cta--art .h2 { max-width: min(16ch, 58%); font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
+}
+@media (max-width: 1024px) { .cta-art { width: 70%; right: -22%; opacity: 0.4; } }
+@media (max-width: 640px) { .cta-art { width: 90%; right: -45%; top: 30%; opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .cta-art * { animation: none !important; } .cta-art .beam { stroke-dashoffset: 0; } }
