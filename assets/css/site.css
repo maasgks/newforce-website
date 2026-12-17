@@ -2555,3 +2555,28 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 .cta--art.is-hover .cta-cursor { opacity: 1; }
 @media (hover: none) { .cta-cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cta-art * { animation: none !important; } }
+
+/* Insights strip v3 (17 Dec 2026): calmer — same surface, border and type as the rest of the site */
+.nl { background: var(--card); border: 1px solid var(--line); box-shadow: none; padding: clamp(24px, 2.8vw, 36px) clamp(24px, 3vw, 40px); align-items: center; }
+.nl::before, .nl::after { display: none; }
+.nl-copy { align-items: center; gap: 18px; }
+.nl-ic { width: 44px; height: 44px; border-radius: 12px; color: var(--accent); background: transparent; border: 1px solid var(--line); box-shadow: none; }
+.nl-ic svg { width: 20px; height: 20px; }
+.nl-eyebrow { font-family: var(--mono); color: var(--muted); gap: 10px; margin-bottom: 8px; }
+.nl-eyebrow span { width: 7px; height: 7px; border-radius: 2px; box-shadow: none; animation: none; }
+.nl-h { font-size: clamp(1.2rem, 1.7vw, 1.5rem); }
+.nl-sub { margin-top: 4px; font-size: 15px; }
+.nl-topics { margin-top: 10px; gap: 0; }
+.nl-topics li { padding: 0; border: 0; background: none; border-radius: 0; font-size: 13px; color: var(--muted); }
+.nl-topics li + li::before { content: "·"; margin: 0 10px; color: var(--line); color: color-mix(in srgb, var(--fg) 30%, transparent); }
+@media (min-width: 561px) { .nl-field { background: transparent; border: 1px solid var(--line); box-shadow: none; } }
+.nl-btn { background: var(--btn-bg); color: var(--btn-fg); padding: 0 6px 0 20px; }
+.nl-btn .ico { width: 32px; height: 32px; background: var(--accent); color: var(--ink); }
+.nl-btn:hover { background: var(--btn-bg); }
+.nl-small { font-size: 12.5px; }
+@media (max-width: 560px) {
+  .nl-copy { align-items: flex-start; } .nl-ic { width: 40px; height: 40px; border-radius: 11px; }
+  .nl-field { border: 0; }
+  .nl-field input { background: transparent; border: 1px solid var(--line); }
+  .nl-topics li { font-size: 12.5px; padding: 0; }
+}
