@@ -44,6 +44,7 @@
   --gutter: clamp(20px, 4vw, 56px);
   --maxw: 1360px;
   --section: clamp(96px, 13vw, 180px);
+  --sec-y: clamp(52px, 6.8vw, 100px);   /* half of the gap between two sections */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -114,9 +115,9 @@ html.js:not(.reduced) main section[data-theme] {
 
 /* 4. Layout ---------------------------------------------------------------- */
 .wrap { width: 100%; max-width: calc(var(--maxw) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: var(--section) 0; position: relative; }
-.section--tight { padding: calc(var(--section) * 0.6) 0; }
-.section + .section--flush { padding-top: 0; }
+.section { padding: var(--sec-y) 0; position: relative; }
+.section--tight { padding: var(--sec-y) 0; }   /* same rhythm everywhere: one gap between any two sections */
+.section + .section--flush { padding-top: calc(var(--sec-y) * 0.6); }   /* paired sections: a little closer than the normal gap */
 .grid { display: grid; gap: clamp(16px, 2vw, 28px); }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -322,7 +323,7 @@ body.menu-open { overflow: hidden; }
 }
 
 /* 7. Hero ------------------------------------------------------------------- */
-.hero { padding: 18px 0 0; }
+.hero { padding: 18px 0 var(--sec-y); }   /* same gap below the top banner as between sections */
 .hero-card {
   position: relative; overflow: hidden; isolation: isolate;
   border-radius: var(--radius-xl);
@@ -1191,7 +1192,7 @@ html.reduced .story-art .drive--rtl { transform: translateX(-110px); }
 
 /* Phones: every section sized for a small screen (14 Dec 2026) ------------------------- */
 @media (max-width: 700px) {
-  :root { --section: 76px; }                         /* was at least 96px top and bottom */
+  :root { --section: 76px; --sec-y: 48px; }          /* gap between sections on phones: 96px */
   .hero-card { min-height: 0; gap: 40px; }           /* no empty band between headline and text */
   .hero--page .hero-card { min-height: 0; }
   .way { min-height: 0; gap: 28px; padding-bottom: 36px; }
@@ -1921,7 +1922,7 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 }
 
 /* Insights sign-up above the footer on service pages (15 Dec 2026) */
-.nl-section { padding-top: 0; padding-bottom: clamp(40px, 5vw, 72px); margin-top: calc(-1 * clamp(48px, 7vw, 110px)); }   /* sits just under the CTA panel */
+.nl-section { padding-top: 0; padding-bottom: var(--sec-y); margin-top: calc(-1 * var(--sec-y) + clamp(24px, 3vw, 40px)); }   /* sits just under the CTA panel */
 .nl { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); align-items: center; gap: 24px clamp(28px, 4vw, 64px);
   padding: clamp(24px, 3vw, 36px) clamp(24px, 3.4vw, 44px); border-radius: var(--radius-lg); overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
