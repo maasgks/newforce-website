@@ -2517,33 +2517,35 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 .bench:not(.bench--align) .bench-list { margin-top: 0; }
 .bench:not(.bench--align) .bench-col .h3 { max-width: none; padding-right: clamp(72px, 7vw, 110px); }
 
-/* Closing call-to-action: animated "matching" orbit on the right ------------- */
-.cta-art { position: absolute; z-index: -1; pointer-events: none; top: 50%; right: 2%; width: min(40%, 540px); aspect-ratio: 1; transform: translateY(-50%); }
-.cta-art svg { width: 100%; height: 100%; overflow: visible; }
-.cta-art .orbit { stroke: rgba(242, 240, 235, 0.13); stroke-width: 1; }
-.cta-art .orbit--dash { stroke-dasharray: 2 7; }
-.cta-art .spin { transform-box: view-box; transform-origin: 240px 240px; animation: ctaSpin 60s linear infinite; }
-.cta-art .ring-a { animation-duration: 28s; }
-.cta-art .ring-b { animation-duration: 46s; animation-direction: reverse; }
-.cta-art .ring-c { animation-duration: 80s; }
-.cta-art .n-lt { fill: #f2f0eb; fill-opacity: 0.7; }
-.cta-art .n-acc { fill: var(--accent); }
-.cta-art .halo { fill: var(--accent); fill-opacity: 0.18; transform-box: fill-box; transform-origin: center; animation: ctaHalo 3.2s var(--ease) infinite; }
-.cta-art .beam { stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 34 220; stroke-dashoffset: 254; opacity: 0.85; animation: ctaBeam 3.6s linear infinite; }
-.cta-art .ring-b .beam { animation-delay: 1.2s; }
-.cta-art .ring-c .beam { animation-delay: 2.4s; }
-.cta-art .rp { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; transform-box: view-box; transform-origin: 240px 240px; opacity: 0; animation: ctaRipple 6s var(--ease) infinite; }
-.cta-art .rp2 { animation-delay: 2s; } .cta-art .rp3 { animation-delay: 4s; }
-.cta-art .core-glow { transform-box: fill-box; transform-origin: center; animation: ctaBreathe 4s ease-in-out infinite; }
-@keyframes ctaSpin { to { transform: rotate(360deg); } }
-@keyframes ctaHalo { 0%, 100% { transform: scale(0.7); opacity: 0.9; } 50% { transform: scale(1.25); opacity: 0.35; } }
-@keyframes ctaBeam { 0% { stroke-dashoffset: 254; } 60%, 100% { stroke-dashoffset: 0; } }
-@keyframes ctaRipple { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(5.6); opacity: 0; } }
-@keyframes ctaBreathe { 0%, 100% { transform: scale(0.9); opacity: 0.75; } 50% { transform: scale(1.12); opacity: 1; } }
+/* Closing call-to-action: floating rounded glass panels on the right -------- */
+.cta-art { position: absolute; z-index: -1; pointer-events: none; inset: 0 0 0 auto; width: 46%; }
+.cta-art .cs {
+  position: absolute; border-radius: var(--radius-xl);
+  border: 1px solid rgba(242, 240, 235, 0.14);
+  background: linear-gradient(150deg, rgba(242, 240, 235, 0.09), rgba(242, 240, 235, 0.015) 55%, rgba(242, 138, 26, 0.10));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  will-change: transform;
+}
+.cta-art .cs1 { height: 56%; aspect-ratio: 4 / 5; right: 38%; top: 28%; transform: rotate(-6deg); animation: csFloat1 14s ease-in-out infinite; }
+.cta-art .cs2 { height: 64%; aspect-ratio: 4 / 5; right: 11%; top: 22%; transform: rotate(5deg); animation: csFloat2 17s ease-in-out infinite; }
+.cta-art .cs3 {
+  height: 40%; aspect-ratio: 1; right: 5%; top: 9%; transform: rotate(-3deg); overflow: hidden;
+  background: linear-gradient(140deg, rgba(242, 138, 26, 0.55), rgba(201, 106, 5, 0.18) 60%, rgba(242, 138, 26, 0.05));
+  border-color: rgba(242, 138, 26, 0.35); animation: csFloat3 19s ease-in-out infinite;
+}
+.cta-art .cs-sheen { position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.16) 50%, transparent 60%); animation: csSheen 7s ease-in-out infinite; }
+.cta-art .cs-orb { position: absolute; width: 70%; aspect-ratio: 1; right: 0; bottom: -20%; border-radius: 50%; background: radial-gradient(circle, rgba(242, 138, 26, 0.45), transparent 65%); filter: blur(40px); animation: csOrb 16s ease-in-out infinite; }
+.cta--art .glow { display: none; }
+@keyframes csFloat1 { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 50% { transform: translate(-12px, -14px) rotate(-3deg); } }
+@keyframes csFloat2 { 0%, 100% { transform: translate(0, 0) rotate(5deg); } 50% { transform: translate(10px, -12px) rotate(2deg); } }
+@keyframes csFloat3 { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(-12px, 12px) rotate(-7deg); } }
+@keyframes csSheen { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+@keyframes csOrb { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; } 50% { transform: translate(-12%, -10%) scale(1.15); opacity: 1; } }
 @media (min-width: 1025px) {
   .cta--art > :not(.glow):not(.cta-art) { max-width: 58%; }
   .cta--art .h2 { max-width: min(16ch, 58%); font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
 }
-@media (max-width: 1024px) { .cta-art { width: 70%; right: -22%; opacity: 0.4; } }
-@media (max-width: 640px) { .cta-art { width: 90%; right: -45%; top: 30%; opacity: 0.3; } }
-@media (prefers-reduced-motion: reduce) { .cta-art * { animation: none !important; } .cta-art .beam { stroke-dashoffset: 0; } }
+@media (max-width: 1024px) { .cta-art { width: 70%; opacity: 0.45; } }
+@media (max-width: 640px) { .cta-art { width: 100%; opacity: 0.3; } .cta-art .cs1, .cta-art .cs2 { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cta-art * { animation: none !important; } }
