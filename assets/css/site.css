@@ -2812,3 +2812,4 @@ input:autofill, textarea:autofill { filter: none; }
 }
 .sec-c .lede { margin-top: 18px; }
 /* Flags stay in their real colours: they identify the country. Status colours stay minimal (orange = in progress). */
+.story-dot { transition: background-color .35s ease, border-color .35s ease, box-shadow .5s ease; }

@@ -1174,6 +1174,22 @@
       return { x: r.left - m.left + r.width / 2, y: r.top - m.top + r.height / 2 };
     }
     function f(n) { return Math.round(n * 10) / 10; }
+    // Straight segment written as a curve (the measuring code below only reads M, C and A).
+    function seg(x1, y1, x2, y2) {
+      return " C" + f(x1 + (x2 - x1) / 3) + " " + f(y1 + (y2 - y1) / 3) + " " + f(x1 + (x2 - x1) * 2 / 3) + " " + f(y1 + (y2 - y1) * 2 / 3) + " " + f(x2) + " " + f(y2);
+    }
+    // Move across the page between two sections: down, a round corner, across, a round corner, down.
+    function cross(x1, y1, x2, y2) {
+      var dir = x2 > x1 ? 1 : -1, mid = (y1 + y2) / 2;
+      var r = Math.max(8, Math.min(56, (y2 - y1) / 2 - 2, Math.abs(x2 - x1) / 2));
+      var out = "";
+      if (mid - r > y1 + 0.5) out += seg(x1, y1, x1, mid - r);
+      out += " A" + f(r) + " " + f(r) + " 0 0 " + (dir > 0 ? 0 : 1) + " " + f(x1 + dir * r) + " " + f(mid);
+      out += seg(x1 + dir * r, mid, x2 - dir * r, mid);
+      out += " A" + f(r) + " " + f(r) + " 0 0 " + (dir > 0 ? 1 : 0) + " " + f(x2) + " " + f(mid + r);
+      if (y2 > mid + r + 0.5) out += seg(x2, mid + r, x2, y2);
+      return out;
+    }
 
     function build() {
       var mr = main.getBoundingClientRect();
@@ -1213,22 +1229,27 @@
         var xs = [contentLeft * 0.5, W - contentLeft * 0.5], side = 1;
         var top = function (s) { return s.getBoundingClientRect().top - mr.top; };
         var y0 = top(after[0]);
-        // straight down the empty centre column first, then out to the margin in the gap between sections
-        d += " C" + f(last.x) + " " + f(last.y + 120) + " " + f(last.x) + " " + f(y0 - 160) + " " + f(last.x) + " " + f(y0 - 90);
-        d += " C" + f(last.x) + " " + f(y0 - 20) + " " + f(xs[side]) + " " + f(y0 - 40) + " " + f(xs[side]) + " " + f(y0 + 40);
+        var padT = function (s) { return parseFloat(getComputedStyle(s).paddingTop) || 80; };
+        var padB = function (s) { return parseFloat(getComputedStyle(s).paddingBottom) || 80; };
+        // straight down the empty centre column first, then out to the margin in the gap between sections.
+        // Every hand-over leaves and arrives vertically, so the turns are round, never a notch.
+        var leaveY = y0 - Math.min(120, padB(sec) * 0.9), arriveY = y0 + padT(after[0]) * 0.75;
+        d += " C" + f(last.x) + " " + f(last.y + 120) + " " + f(last.x) + " " + f(leaveY - 60) + " " + f(last.x) + " " + f(leaveY);
+        d += cross(last.x, leaveY, xs[side], arriveY);
         for (var k = 0; k < after.length; k++) {
           var sTop = top(after[k]), sBot = sTop + after[k].offsetHeight, x = xs[side];
           var lastSec = k === after.length - 1;
-          var endY = lastSec ? sTop + Math.min(after[k].offsetHeight * 0.5, 320) : sBot - 40;
-          var midY = (sTop + endY) / 2, rr = Math.max(10, Math.min(22, contentLeft * 0.22)), ss = side ? -1 : 1;
-          // gentle wave down the margin with one small loop
-          d += " C" + f(x + ss * 18) + " " + f(sTop + 40) + " " + f(x - ss * 18) + " " + f(midY - 90) + " " + f(x) + " " + f(midY - rr);
+          var endY = lastSec ? sTop + Math.min(after[k].offsetHeight * 0.5, 320) : sBot - padB(after[k]) * 0.75;
+          var midY = (arriveY + endY) / 2, rr = Math.max(10, Math.min(22, contentLeft * 0.22)), ss = side ? -1 : 1;
+          // gentle wave down the margin with one small loop (starts straight down, matching how it arrived)
+          d += " C" + f(x) + " " + f(arriveY + 70) + " " + f(x - ss * 18) + " " + f(midY - 90) + " " + f(x) + " " + f(midY - rr);
           d += " A" + rr + " " + rr + " 0 1 " + (ss > 0 ? 1 : 0) + " " + f(x) + " " + f(midY + rr) + " A" + rr + " " + rr + " 0 1 " + (ss > 0 ? 1 : 0) + " " + f(x) + " " + f(midY - rr);
-          d += " C" + f(x + ss * 26) + " " + f(midY + 40) + " " + f(x - ss * 14) + " " + f(endY - 60) + " " + f(x) + " " + f(endY);
+          d += " C" + f(x + ss * 26) + " " + f(midY + 40) + " " + f(x) + " " + f(endY - 60) + " " + f(x) + " " + f(endY);   // ends straight down, so the corner that follows is clean
           if (!lastSec) {
             var nTop = top(after[k + 1]), other = xs[1 - side];
-            // cross over in the gap between the two sections
-            d += " C" + f(x) + " " + f(nTop + 10) + " " + f(other) + " " + f(nTop - 10) + " " + f(other) + " " + f(nTop + 40);
+            // cross over in the gap between the two sections: a smooth S that leaves and arrives vertically
+            arriveY = nTop + padT(after[k + 1]) * 0.75;
+            d += cross(x, endY, other, arriveY);
             side = 1 - side;
           }
         }
@@ -1268,6 +1289,20 @@
         }
         return best;
       });
+      // Scroll position for each sample. Plain height would draw a loop all at once (it doubles back up),
+      // so each step counts its downward move plus a share of its length, then each stretch between
+      // offices is rescaled so the line still meets every office dot at the right moment.
+      var anchors = [0].concat(dotAt.map(function (L) { return Math.round(L / STEP); }), [samples.length - 1])
+        .filter(function (v, i, arr) { return i === 0 || v > arr[i - 1]; });
+      var w = [0];
+      for (var q2 = 1; q2 < samples.length; q2++) {
+        var dy = samples[q2][2] - samples[q2 - 1][2];
+        w.push(w[q2 - 1] + Math.max(dy, 0) + 0.45 * Math.hypot(samples[q2][1] - samples[q2 - 1][1], dy));
+      }
+      for (var ai = 1; ai < anchors.length; ai++) {
+        var a0 = anchors[ai - 1], a1 = anchors[ai], ya = samples[a0][2], yb = Math.max(samples[a1][2], ya + 1), wa = w[a0], wb = w[a1] || wa + 1;
+        for (var q3 = a0; q3 <= a1; q3++) samples[q3][3] = ya + (w[q3] - wa) / (wb - wa) * (yb - ya);
+      }
       lastDrawn = -1; sy = window.scrollY;
       paint();
     }
@@ -1279,8 +1314,13 @@
       var drawn = total, j = samples.length;
       if (!reduced) {
         var target = sy + vh * 0.66 - mainTop, lo = 0, hi = samples.length;
-        while (lo < hi) { var mid = (lo + hi) >> 1; if (samples[mid][2] > target) hi = mid; else lo = mid + 1; }
+        while (lo < hi) { var mid = (lo + hi) >> 1; if (samples[mid][3] > target) hi = mid; else lo = mid + 1; }
         j = lo; drawn = j ? samples[j - 1][0] : 0;
+        // move smoothly between two samples instead of stepping
+        if (j > 0 && j < samples.length) {
+          var A = samples[j - 1], B = samples[j], t2 = (target - A[3]) / Math.max(1e-6, B[3] - A[3]);
+          drawn = A[0] + Math.max(0, Math.min(1, t2)) * (B[0] - A[0]);
+        }
       }
       if (drawn === lastDrawn) return;
       lastDrawn = drawn;
@@ -1288,9 +1328,10 @@
       var showHead = !reduced && drawn > 0 && drawn < total - 1;
       head.style.display = halo.style.display = showHead ? "" : "none";
       if (showHead) {
-        var s0 = samples[j - 1];
-        head.setAttribute("cx", s0[1]); head.setAttribute("cy", s0[2]);
-        halo.setAttribute("cx", s0[1]); halo.setAttribute("cy", s0[2]);
+        var s0 = samples[j - 1], s1 = samples[Math.min(j, samples.length - 1)], u = s1[0] > s0[0] ? (drawn - s0[0]) / (s1[0] - s0[0]) : 0;
+        var hx = s0[1] + (s1[1] - s0[1]) * u, hy = s0[2] + (s1[2] - s0[2]) * u;
+        head.setAttribute("cx", hx); head.setAttribute("cy", hy);
+        halo.setAttribute("cx", hx); halo.setAttribute("cy", hy);
       }
       items.forEach(function (it, i) {
         var lit = !it.classList.contains("is-now") && drawn >= dotAt[i] - 2;
