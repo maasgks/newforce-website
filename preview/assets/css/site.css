@@ -2544,7 +2544,7 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 @keyframes csSheen { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
 @keyframes csOrb { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; } 50% { transform: translate(-12%, -10%) scale(1.15); opacity: 1; } }
 @media (min-width: 1025px) {
-  .cta--art > :not(.glow):not(.cta-art):not(.cta-cursor) { max-width: 58%; }
+  .cta--art > :not(.glow):not(.cta-art):not(.cta-cursor):not(.cta-nl) { max-width: 58%; }
   .cta--art .h2 { max-width: min(16ch, 58%); font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
 }
 @media (max-width: 1024px) { .cta-art { width: 70%; opacity: 0.45; } }
@@ -2588,3 +2588,52 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
 .nl-field { padding: 4px; }
 .nl-btn { height: 50px; padding: 0 8px 0 22px; gap: 12px; }
 .nl-btn .ico { width: 34px; height: 34px; }
+
+/* Closing CTA, second path: insights sign-up as a frosted band at the bottom of the panel (17 Dec 2026) */
+.cta--nl { --cta-pad: clamp(32px, 6vw, 88px); }
+.cta-nl {
+  position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: 28px clamp(32px, 5vw, 80px);
+  margin: clamp(56px, 6vw, 88px) calc(-1 * var(--cta-pad)) calc(-1 * var(--cta-pad));
+  padding: clamp(32px, 3.8vw, 52px) var(--cta-pad);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--night) 58%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15); backdrop-filter: blur(22px) saturate(1.15);
+}
+.cta-nl::before { content: ""; position: absolute; top: -1px; left: var(--cta-pad); width: min(320px, 40%); height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+.cta-nl-kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.cta-nl-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.cta-nl-h { font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--fg); max-width: 18ch; }
+.cta-nl-sub { margin-top: 12px; font-size: 16px; color: var(--muted); }
+.cta-nl-form { min-width: 0; }
+.nl-pick { border: 0; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.nl-pick legend { float: left; width: 100%; margin-bottom: 10px; padding: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.nl-pick legend span { text-transform: none; letter-spacing: 0; font-family: var(--sans); }
+.nl-chip { position: relative; cursor: pointer; }
+.nl-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nl-chip span { display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--fg) 3%, transparent); color: var(--fg-2); font-size: 14px; transition: border-color .25s, background-color .25s, color .25s; }
+.nl-chip span::before { content: ""; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid color-mix(in srgb, var(--fg) 35%, transparent); transition: background-color .25s, border-color .25s;
+  background: center / 10px 10px no-repeat; }
+.nl-chip:hover span { border-color: color-mix(in srgb, var(--fg) 35%, transparent); color: var(--fg); }
+.nl-chip input:checked + span { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--fg); }
+.nl-chip input:checked + span::before { border-color: var(--accent); background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.8 5.2l2 2 4.4-4.6' fill='none' stroke='%2312110e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.nl-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 561px) {
+  .cta-nl .nl-field { padding: 5px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 5%, transparent);
+    transition: border-color .25s, box-shadow .25s; }
+  .cta-nl .nl-field:hover { border-color: color-mix(in srgb, var(--fg) 34%, transparent); }
+  .cta-nl .nl-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .cta-nl .nl-field input { height: 50px; padding: 0 18px; font-size: 16px; }
+}
+.cta-nl .nl-small { padding-left: 20px; }
+.cta-nl .nl-status { padding-left: 20px; }
+@media (max-width: 1024px) { .cta-nl { grid-template-columns: 1fr; } .cta-nl-h { max-width: none; } }
+@media (max-width: 560px) {
+  .cta-nl { margin-top: 44px; }
+  .cta-nl .nl-field { padding: 0; }
+  .cta-nl .nl-small, .cta-nl .nl-status { padding-left: 0; text-align: left; }
+  .nl-chip span { height: 36px; font-size: 13.5px; }
+}
+.cta--nl .cta-art { bottom: var(--nl-h, 0px); height: auto; }    /* panels stay above the sign-up band, corners never cut */
+.cta--nl .cta-art .cs-orb { bottom: -10%; }

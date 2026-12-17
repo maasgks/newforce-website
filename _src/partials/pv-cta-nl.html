@@ -1,0 +1,28 @@
+<!-- Insights sign-up, merged into the closing CTA panel as its second path (17 Dec 2026).
+     PENDING: marketing sign-off on two new lines added with the merge: "Not ready to talk yet?" and "Pick your topics (optional)".
+     PENDING (dev): sign-ups post to /contact-submit as an "Insights subscription" (with the ticked topics), so each one
+     reaches the business mailbox. Before launch: store subscribers in a mailing tool with an unsubscribe link. -->
+      <div class="cta-nl" role="region" aria-labelledby="nl-h">
+        <div class="cta-nl-copy">
+          <p class="cta-nl-kicker">Not ready to talk yet?</p>
+          <h3 class="cta-nl-h" id="nl-h">Stay ahead on enterprise operations</h3>
+          <p class="cta-nl-sub">Insights sent when we publish.</p>
+        </div>
+        <form class="cta-nl-form" data-nl novalidate>
+          <fieldset class="nl-pick">
+            <legend>Pick your topics <span>(optional)</span></legend>
+            <label class="nl-chip"><input type="checkbox" name="topic" value="Workforce"><span>Workforce</span></label>
+            <label class="nl-chip"><input type="checkbox" name="topic" value="Finance and BPO"><span>Finance and BPO</span></label>
+            <label class="nl-chip"><input type="checkbox" name="topic" value="IT and NetSuite"><span>IT and NetSuite</span></label>
+            <label class="nl-chip"><input type="checkbox" name="topic" value="AI data centers"><span>AI data centers</span></label>
+          </fieldset>
+          <div class="nl-field">
+            <label class="sr-only" for="nl-email">Your work email</label>
+            <input id="nl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your work email" required aria-describedby="nl-small nl-status">
+            <button class="nl-btn" type="submit">Get insights <span class="ico" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="nl-small" id="nl-small">No spam. Unsubscribe any time.</p>
+          <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>

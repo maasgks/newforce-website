@@ -122,3 +122,14 @@ and tick it off here.
 - SEL "Maker and checker": batch breakdown (NL 5 / €21,400, DE 4 / €17,300, IN 3 / €9,500 = €48,200) is sample data.
 - SEL "Audit trail": roles (Hiring manager, Finance, Client, Treasury) and before→after values are sample data.
 - Insights strip: topic chips "Workforce", "Finance and BPO", "IT and NetSuite", "AI data centers" are my wording; marketing to confirm.
+
+## New copy added with the design changes (17 Dec 2026)
+
+The insights sign-up was merged into the closing section on the five service pages as its second option. Two short lines were added that are not in the copy doc. They are shown on the site now; marketing to confirm or replace.
+
+| Where | New line | Owner | What the site does now |
+|---|---|---|---|
+| Closing section, sign-up band (service pages) | "Not ready to talk yet?" | Marketing | **Shown** as the band's label |
+| Closing section, sign-up band (service pages) | "Pick your topics (optional)" | Marketing | **Shown** above the topic choices |
+| Closing section, sign-up band (service pages) | Promise line is still "Insights sent when we publish." | Marketing | Consider a stronger line (what readers get and how often) |
+

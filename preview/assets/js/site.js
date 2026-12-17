@@ -1118,8 +1118,9 @@
       body.set("organization", "");
       body.set("email", mail);
       body.set("phone", "");
+      var topics = $$("input[name=topic]:checked", f).map(function (c) { return c.value; });
       body.set("interest", "Insights subscription");
-      body.set("message", "Please send me Newforce insights when you publish. Signed up on " + location.pathname + ".");
+      body.set("message", "Please send me Newforce insights when you publish. Topics: " + (topics.length ? topics.join(", ") : "all") + ". Signed up on " + location.pathname + ".");
       body.set("website", ($("#nl-website", f) || {}).value || "");
       body.set("elapsed", ((performance.now() - shown) / 1000).toFixed(1));
       fetch("/contact-submit", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, body: body.toString(), credentials: "same-origin" })
@@ -1429,5 +1430,15 @@
       if (!raf) raf = requestAnimationFrame(step);
     });
     panel.addEventListener("pointerleave", function () { panel.classList.remove("is-hover"); });
+  });
+})();
+
+/* Closing CTA with sign-up band: keep the floating panels above the band */
+(function () {
+  document.querySelectorAll(".cta--nl").forEach(function (panel) {
+    var band = panel.querySelector(".cta-nl"); if (!band) return;
+    var set = function () { panel.style.setProperty("--nl-h", band.offsetHeight + "px"); };
+    set();
+    if ("ResizeObserver" in window) new ResizeObserver(set).observe(band); else window.addEventListener("resize", set);
   });
 })();
