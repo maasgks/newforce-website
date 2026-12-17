@@ -1,0 +1,38 @@
+# Newforce
+
+> Newforce (Newforce Global Services Ltd) is a UK-founded services and products company, founded in 2015. It provides staff augmentation, business process outsourcing (BPO), IT consulting, AI infrastructure advisory and deployment support, and Oracle NetSuite managed services, and offers the OpenDhi ADT, SEL and ONC products. Registered office in Milton Keynes (UK), an office in Amsterdam (Netherlands) and a delivery center in Hyderabad (India).
+
+Key facts:
+- Legal name: Newforce Global Services Ltd; founded 2015; registered office 26 Bow Road, Brooklands, Milton Keynes, MK10 7GN, United Kingdom.
+- Offices: Milton Keynes (UK, registration and contracts), Amsterdam (Netherlands, base for work in Europe), Hyderabad (India, product and delivery teams). Entering the US market; no US office yet.
+- Services: staff augmentation, BPO, IT consulting, AI data center and infrastructure support, Oracle NetSuite managed services.
+- Products: OpenDhi ADT (employer of record, global payroll, immigration, workforce compliance), OpenDhi SEL (Single Enterprise Landscape: business journeys across existing systems), OpenDhi ONC (Online Nearby Commerce: employer card programme for benefits, expenses and local commerce).
+- Contact: https://newforcesolution.com/contact (enquiry form). Phones: UK +44 78970 19789, India +91 81794 90909.
+- Full text of every page: https://newforcesolution.com/llms-full.txt
+
+## Services
+
+- [AI Infrastructure Advisory & Deployment Support](https://newforcesolution.com/ai-data-centers): Delivery capability for organizations building AI infrastructure: assessment and planning, deployment support, operations support and specialist staffing.
+- [Business Process Outsourcing for Global Enterprises](https://newforcesolution.com/bpo-solutions): Process delivery you can measure, from a team you can audit: customer operations, back-office processing, finance support and data operations run to agreed service levels.
+- [Enterprise IT Consulting & Managed Delivery](https://newforcesolution.com/it-consulting): Advice that comes with the capacity to deliver it: enterprise applications, cloud and infrastructure, data and AI enablement, cybersecurity and application support.
+- [Oracle NetSuite Managed Services & Staffing](https://newforcesolution.com/netsuite-services): Run, staff and assure NetSuite without replacing your implementation partner: managed operations, NetSuite specialists and independent assurance.
+- [Vetted Tech Talent & Staff Augmentation Services](https://newforcesolution.com/staff-augmentation): Specialists who join your team and deliver under your direction: screened, contracted, compliant and accountable to measures agreed before anyone starts.
+
+## OpenDhi products
+
+- [OpenDhi ADT: Employer of Record, Global Payroll and Immigration](https://newforcesolution.com/products/opendhi-adt): OpenDhi ADT helps companies hire, pay and manage people across countries: employer of record, global payroll, immigration support and workforce compliance. Known in Europe as Dhi ADT.
+- [OpenDhi ONC (Online Nearby Commerce)](https://newforcesolution.com/products/opendhi-onc): OpenDhi ONC (Online Nearby Commerce): an integrated employee benefits and expense management platform, connecting employers and employees through a prepaid card programme, with access to a community marketplace.
+- [OpenDhi SEL (Single Enterprise Landscape)](https://newforcesolution.com/products/opendhi-sel): OpenDhi SEL runs business journeys across the systems a company already has, with maker and checker approval and a full audit trail.
+
+## Company
+
+- [About Newforce](https://newforcesolution.com/about): Newforce was founded in the UK in 2015. We provide enterprise services and build the OpenDhi products, with teams in the UK, the Netherlands and India.
+- [Contact Newforce](https://newforcesolution.com/contact): Tell us what you need delivered. Send an inquiry about Newforce services or the OpenDhi products, or reach our UK and India teams directly.
+- [Newforce: Enterprise Services and OpenDhi Products](https://newforcesolution.com/): Newforce is a UK-founded company offering staff augmentation, BPO and IT consulting, and the OpenDhi products ADT, SEL and ONC.
+- [Newforce Offices](https://newforcesolution.com/offices): Newforce's registered office is in Milton Keynes, UK, with an office in Amsterdam and a corporate office and delivery center in Hyderabad, India.
+
+## Optional
+
+- [Accessibility Statement](https://newforcesolution.com/accessibility): Newforce aims for WCAG 2.2 Level AA on newforcesolution.com. What we have done, known limitations and how to give feedback.
+- [Privacy Policy](https://newforcesolution.com/privacy): How Newforce handles personal data sent through newforcesolution.com: what we collect, why, who receives it, how long we keep it and your rights.
+- [Terms of Use](https://newforcesolution.com/terms): The terms that govern use of newforcesolution.com, operated by Newforce, part of OpenDhi Group.

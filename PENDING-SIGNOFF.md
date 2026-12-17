@@ -93,7 +93,7 @@ and tick it off here.
 - **Logo:** added (colour + white versions, from the files supplied on 9 Dec). The logo's
   tagline reads "powered by Dhi" — ownership-style wording the copy rules remove elsewhere.
   Sada to confirm this is the logo version to use.
-- **Social share image:** copy `og-newforce.png` from the current site into `assets/img/`.
+- **Social share images:** done (17 Dec 2026): one per page in `assets/img/og/`, made by `_src/make_og.py`.
 - **Privacy, Terms, Accessibility pages** are now part of this build (15 Dec 2026), new layout only.
   The legal text is copied word for word from the live pages (last updated July 28, 2026). For Legal:
   - Privacy and Terms still name "Newforce Global Services India Private Limited" and the Dadar address;
@@ -140,4 +140,14 @@ The insights sign-up was merged into the closing section on the five service pag
 | Closing section, sign-up band (ADT, SEL, ONC pages) | "New features, release notes and customer stories, sent when we ship." | Marketing + each product owner (ONC: Rahul) | **Shown**. Only keep it if each product team will actually send these |
 | Contact form, "What is it about?" | Hint "pick all that apply" | Marketing | **Shown** next to the label |
 | Contact form, message hint when several topics are ticked | "A line on each: what you are looking at, and roughly how big." | Marketing | **Shown** under the message box |
+
+## SEO and AI visibility: open points (17 Dec 2026)
+
+| Item | Owner | Why it matters |
+|---|---|---|
+| **Hyderabad address differs between pages.** Footer and offices map: "Unit 16, 19th Floor, The Headquarters, Orbit, Knowledge City, Raidurg, Hyderabad 500032". Offices page card: "Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad 500081". Structured data uses the footer version. | India office to confirm | Search engines and AI tools trust a business more when its address is identical everywhere |
+| Company profiles to link (LinkedIn, Clutch, Crunchbase, Google Business Profile…) | Marketing | Added as `sameAs` in the structured data, they tie the site to one recognised company entity |
+| Titles longer than 60 characters (OpenDhi ADT 74, BPO 62) and descriptions longer than 160 (ONC 211, ADT 183, BPO 171) | Marketing | Google cuts them off in results; the copy is left as supplied |
+| After launch: add the site to Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml` | Dev / marketing | Bing's index feeds ChatGPT and Copilot search; both tools show indexing problems |
+| Google Business Profile for the Milton Keynes, Amsterdam and Hyderabad offices | Each office | Local results and map listings |
 

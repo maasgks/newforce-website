@@ -58,7 +58,6 @@ four new `interest` values.
 
 ## Before launch
 
-- Copy `og-newforce.png` (the social share image) from the current site into `assets/img/`.
 - Work through PENDING-SIGNOFF.md.
 
 ## Design and motion notes
@@ -81,3 +80,20 @@ All 12 pages at 1440×900 and 390×844 in Chromium: no console errors, no failed
 requests (other than the logo files still to be added), no sideways scrolling,
 no content left hidden after animation, menus open and close by mouse, click
 and the Escape key, form validation and submission payload checked.
+
+## SEO and AI visibility (17 Dec 2026)
+
+`python _src/build.py` now also runs `_src/seo.py`, which:
+
+- adds to every page: robots, Open Graph and Twitter tags (with a per-page share image) and one
+  JSON-LD graph (Organization with its offices and company number, WebSite, the page, BreadcrumbList,
+  plus Service with an offer catalog on service pages and SoftwareApplication with features on product pages);
+- writes `robots.txt` (all crawlers and the main AI crawlers allowed, sitemap linked), `sitemap.xml`,
+  `llms.txt` (a short guide for AI assistants) and `llms-full.txt` (the readable text of every page).
+  Illustrations (example names and figures in the animated visuals) are left out of `llms-full.txt`.
+
+Deploy these four files at the site root with the pages. The preview copy is marked `noindex`.
+
+Share images live in `assets/img/og/` (one per page). When a page heading changes, run
+`python _src/make_og.py` (needs Playwright and Chrome), then `python _src/build.py`.
+

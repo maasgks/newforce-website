@@ -79,6 +79,7 @@ def to_preview(html, out_name):
         return f'{attr}="{LIVE}/{base}{sep}{rest}"'  # e.g. /privacy: only on the live site
 
     html = re.sub(r'<link rel="preload"[^>]*>\n', "", html)  # browsers block font preloads from local files
+    html = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', html)  # preview copy: never indexed
     # srcset holds several "url width" pairs: make each site-root URL relative too
     html = re.sub(r'\bsrcset="([^"]*)"',
                   lambda m: 'srcset="' + re.sub(r'(^|,\s*)/(?!/)', lambda n: n.group(1) + up, m.group(1)) + '"', html)
@@ -118,6 +119,7 @@ def build():
     }
 
     built = []
+    built_meta = []
     for page in sorted((SRC / "pages").glob("*.html")):
         raw = page.read_text(encoding="utf-8")
         m = re.match(r"\s*<!--meta\s+(\{.*?\})\s*-->\s*", raw, re.S)
@@ -133,10 +135,7 @@ def build():
             description=meta["description"],
             path=meta["path"],
             v=version,
-            schema=(
-                '<script type="application/ld+json">' + json.dumps(ORG_SCHEMA) + "</script>"
-                if meta.get("schema") == "org" else ""
-            ),
+            schema="",   # structured data is added for every page by seo.py (see the end of build())
         )
         for key in NAV_KEYS:
             values["cur_" + key] = 'aria-current="page"' if meta.get("nav") == key else ""
@@ -154,8 +153,11 @@ def build():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         built.append(meta["out"])
+        built_meta.append((meta, meta["out"]))
 
-    print(f"Built {len(built)} pages (asset version {version}):")
+    import seo   # SEO and AI-visibility pass: structured data, share tags, robots.txt, sitemap.xml, llms.txt
+    seo.run(ROOT, built_meta)
+    print(f"Built {len(built)} pages (asset version {version}), plus robots.txt, sitemap.xml, llms.txt, llms-full.txt:")
     for b in built:
         print("  " + b)
 
