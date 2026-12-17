@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f0eb">
 <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=fa80c889be">
+<link rel="stylesheet" href="assets/css/site.css?v=5127b23ad3">
 <script>document.documentElement.classList.add("js");</script>
 
 </head>
@@ -158,8 +158,9 @@
         </div>
         <!-- Values are sent as-is to /contact-submit as "interest". Chip text is shortened; the values are not. -->
         <fieldset class="fx-row">
-          <legend class="fx-lbl">What is it about?</legend>
-          <div class="fx-topics"><div class="fx-tgroup"><span class="fx-tname">Services</span><div class="fx-chips"><label class="fx-chip"><input type="radio" name="interest" value="Staff augmentation"><span>Staff augmentation</span></label><label class="fx-chip"><input type="radio" name="interest" value="BPO solutions"><span>BPO</span></label><label class="fx-chip"><input type="radio" name="interest" value="IT consulting"><span>IT consulting</span></label><label class="fx-chip"><input type="radio" name="interest" value="AI data centers"><span>AI data centers</span></label><label class="fx-chip"><input type="radio" name="interest" value="NetSuite managed services"><span>NetSuite</span></label><label class="fx-chip"><input type="radio" name="interest" value="Partnership or supplier onboarding"><span>Partnership</span></label><label class="fx-chip"><input type="radio" name="interest" value="Something else"><span>Something else</span></label></div></div><div class="fx-tgroup"><span class="fx-tname">OpenDhi products</span><div class="fx-chips"><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi ADT"><span>OpenDhi ADT</span></label><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi SEL"><span>OpenDhi SEL</span></label><label class="fx-chip fx-chip--prod"><input type="radio" name="interest" value="OpenDhi ONC"><span>OpenDhi ONC</span></label></div></div></div>
+          <legend class="fx-lbl">What is it about? <span class="opt">pick all that apply</span></legend>
+          <!-- PENDING: marketing sign-off on the new hint "pick all that apply" (17 Dec 2026, multi-select topics). -->
+          <div class="fx-topics"><div class="fx-tgroup"><span class="fx-tname">Services</span><div class="fx-chips"><label class="fx-chip"><input type="checkbox" name="interest" value="Staff augmentation"><span>Staff augmentation</span></label><label class="fx-chip"><input type="checkbox" name="interest" value="BPO solutions"><span>BPO</span></label><label class="fx-chip"><input type="checkbox" name="interest" value="IT consulting"><span>IT consulting</span></label><label class="fx-chip"><input type="checkbox" name="interest" value="AI data centers"><span>AI data centers</span></label><label class="fx-chip"><input type="checkbox" name="interest" value="NetSuite managed services"><span>NetSuite</span></label><label class="fx-chip"><input type="checkbox" name="interest" value="Partnership or supplier onboarding"><span>Partnership</span></label><label class="fx-chip"><input type="checkbox" name="interest" value="Something else"><span>Something else</span></label></div></div><div class="fx-tgroup"><span class="fx-tname">OpenDhi products</span><div class="fx-chips"><label class="fx-chip fx-chip--prod"><input type="checkbox" name="interest" value="OpenDhi ADT"><span>OpenDhi ADT</span></label><label class="fx-chip fx-chip--prod"><input type="checkbox" name="interest" value="OpenDhi SEL"><span>OpenDhi SEL</span></label><label class="fx-chip fx-chip--prod"><input type="checkbox" name="interest" value="OpenDhi ONC"><span>OpenDhi ONC</span></label></div></div></div>
         </fieldset>
         <div class="fx-grid">
           <div class="fx-field"><input id="f_name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="e_name"><label for="f_name">Your name <span class="req">*</span></label><p class="fx-err" id="e_name">Add your name.</p></div>
@@ -316,6 +317,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/site.js?v=fa80c889be" defer></script>
+<script src="assets/js/site.js?v=5127b23ad3" defer></script>
 </body>
 </html>

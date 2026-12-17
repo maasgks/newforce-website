@@ -933,7 +933,9 @@
     var radios = $$('input[name="interest"]', f);
     if (topic) radios.forEach(function (r) { if (r.value === topic) r.checked = true; });
     var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
-    var interest = function () { var r = radios.filter(function (x) { return x.checked; })[0]; return r ? r.value : ""; };
+    // Topics are multi-select: picked() lists every ticked topic, interest() the first (the server field takes one value)
+    var picked = function () { return radios.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }); };
+    var interest = function () { return picked()[0] || ""; };
 
     // Hint under the message follows the topic; the box grows as you type
     var msgEl = document.getElementById("f_msg"), hint = document.getElementById("h_msg");
@@ -951,7 +953,7 @@
       "Something else": baseHint
     };
     var grow = function () { if (!msgEl) return; msgEl.style.height = "auto"; msgEl.style.height = Math.min(msgEl.scrollHeight + 2, 320) + "px"; };
-    var setHint = function () { if (!hint) return; var t = HINTS[interest()]; hint.textContent = t || baseHint; hint.classList.toggle("is-topic", !!t && t !== baseHint); };
+    var setHint = function () { if (!hint) return; var ps = picked(); var t = ps.length === 1 ? HINTS[ps[0]] : (ps.length > 1 ? "A line on each: what you are looking at, and roughly how big." : ""); hint.textContent = t || baseHint; hint.classList.toggle("is-topic", !!t && t !== baseHint); };
     radios.forEach(function (r) { r.addEventListener("change", function () { setHint(); save(); }); });
     if (msgEl) msgEl.addEventListener("input", grow);
     var upd = function () { grow(); setHint(); };
@@ -961,7 +963,7 @@
     var KEY = "nf-enquiry-draft", FIELDS = ["f_name", "f_email", "f_org", "f_phone", "f_msg"];
     var save = function () {
       try {
-        var d = { topic: interest(), when: whenVal(), cc: (document.getElementById("f_cc") || {}).options ? document.getElementById("f_cc").options[document.getElementById("f_cc").selectedIndex].getAttribute("data-iso") : "" };
+        var d = { topic: picked(), when: whenVal(), cc: (document.getElementById("f_cc") || {}).options ? document.getElementById("f_cc").options[document.getElementById("f_cc").selectedIndex].getAttribute("data-iso") : "" };
         FIELDS.forEach(function (id) { d[id] = val(id); });
         localStorage.setItem(KEY, JSON.stringify(d));
       } catch (e) {}
@@ -970,7 +972,7 @@
       var dr = JSON.parse(localStorage.getItem(KEY) || "null");
       if (dr) {
         FIELDS.forEach(function (id) { var el = document.getElementById(id); if (el && !el.value && dr[id]) el.value = dr[id]; });
-        if (!topic && dr.topic) radios.forEach(function (r) { if (r.value === dr.topic) r.checked = true; });
+        if (!topic && dr.topic) { var dt = [].concat(dr.topic); radios.forEach(function (r) { if (dt.indexOf(r.value) > -1) r.checked = true; }); }
         if (dr.when) $$('input[name="when"]', f).forEach(function (r) { if (r.value === dr.when) r.checked = true; });
       }
     } catch (e) {}
@@ -1068,7 +1070,8 @@
       body.set("email", mail);
       body.set("phone", phoneFull);
       body.set("interest", interest());
-      body.set("message", whenVal() ? msg + "\n\nTimeline: " + whenVal() : msg);
+      var ps = picked();
+      body.set("message", (ps.length > 1 ? "Topics: " + ps.join(", ") + "\n\n" : "") + (whenVal() ? msg + "\n\nTimeline: " + whenVal() : msg));
       body.set("website", val("f_website")); // honeypot
       body.set("elapsed", ((performance.now() - shownAt) / 1000).toFixed(1));
 

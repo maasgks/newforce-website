@@ -87,6 +87,9 @@ and tick it off here.
 - **Form topics:** the enquiry form posts to `/contact-submit` exactly as today, but the
   "What is this about?" list now also sends `NetSuite managed services`, `OpenDhi ADT`,
   `OpenDhi SEL` and `OpenDhi ONC`. Check the server accepts these values.
+- **Form topics are now multi-select (17 Dec 2026):** `interest` still carries one value (the first
+  topic ticked), so the server handler is unchanged. When more than one is ticked, the full list is added
+  as the first line of `message` ("Topics: Staff augmentation, BPO solutions").
 - **Logo:** added (colour + white versions, from the files supplied on 9 Dec). The logo's
   tagline reads "powered by Dhi" — ownership-style wording the copy rules remove elsewhere.
   Sada to confirm this is the logo version to use.
@@ -135,4 +138,6 @@ The insights sign-up was merged into the closing section on the five service pag
 | Closing section, sign-up band (ADT, SEL, ONC pages) | "Not ready for a demo?" | Marketing | **Shown** as the band's label |
 | Closing section, sign-up band (ADT, SEL, ONC pages) | "Get OpenDhi ADT / SEL / ONC updates" | Marketing (ADT: also the US trademark check) | **Shown** as the band's heading |
 | Closing section, sign-up band (ADT, SEL, ONC pages) | "New features, release notes and customer stories, sent when we ship." | Marketing + each product owner (ONC: Rahul) | **Shown**. Only keep it if each product team will actually send these |
+| Contact form, "What is it about?" | Hint "pick all that apply" | Marketing | **Shown** next to the label |
+| Contact form, message hint when several topics are ticked | "A line on each: what you are looking at, and roughly how big." | Marketing | **Shown** under the message box |
 

@@ -2652,3 +2652,6 @@ input:autofill, textarea:autofill { filter: none; }
 @media (max-width: 560px) { .cta-nl .nl-field input { background: var(--af-bg); } }
 
 .cta-nl--product .cta-nl-h { max-width: 24ch; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+
+/* Contact form topics are multi-select: square tick instead of a round one, so it reads as "pick several" */
+.fx-topics .fx-chip input:checked + span::before { border-radius: 4px; }
