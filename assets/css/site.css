@@ -2580,3 +2580,11 @@ html.js:not(.reduced):not(.hero-done) .hero .hero-split .word { animation: hero-
   .nl-field input { background: transparent; border: 1px solid var(--line); }
   .nl-topics li { font-size: 12.5px; padding: 0; }
 }
+/* Insights strip v3.1 — line up with the closing CTA panel above it */
+.nl { border-radius: var(--radius-xl); padding: clamp(28px, 3.4vw, 44px) clamp(32px, 6vw, 88px); }
+.nl-ic { display: none; }                       /* the label already names it; the icon pushed the text off the CTA's left edge */
+.nl-topics { gap: 4px 18px; }
+.nl-topics li + li::before { content: none; }
+.nl-field { padding: 4px; }
+.nl-btn { height: 50px; padding: 0 8px 0 22px; gap: 12px; }
+.nl-btn .ico { width: 34px; height: 34px; }
