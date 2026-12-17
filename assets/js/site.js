@@ -795,7 +795,7 @@
     var tick = function () {
       els.forEach(function (el) {
         try {
-          el.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: el.getAttribute("data-tz") }).format(new Date()) + " local";
+          el.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: el.getAttribute("data-tz") }).format(new Date()) + (el.hasAttribute("data-tz-plain") ? "" : " local");
         } catch (e) { /* unknown time zone: leave the text as is */ }
       });
     };

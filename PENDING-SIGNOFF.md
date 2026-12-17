@@ -151,3 +151,7 @@ The insights sign-up was merged into the closing section on the five service pag
 | After launch: add the site to Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml` | Dev / marketing | Bing's index feeds ChatGPT and Copilot search; both tools show indexing problems |
 | Google Business Profile for the Milton Keynes, Amsterdam and Hyderabad offices | Each office | Local results and map listings |
 
+
+## Dec 2026 — design feedback round (Pallavi)
+- Closing call-to-action glass panels now show the three offices with live local time: "NL · Office / Amsterdam", "UK · Registered office / Milton Keynes", "IN · Delivery center / Hyderabad". Labels match the footer office list; decorative (aria-hidden), not indexed. Please confirm the labels.
+- No other wording changed in this round.
