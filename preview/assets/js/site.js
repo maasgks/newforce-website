@@ -1119,8 +1119,15 @@
       body.set("email", mail);
       body.set("phone", "");
       var topics = $$("input[name=topic]:checked", f).map(function (c) { return c.value; });
-      body.set("interest", "Insights subscription");
-      body.set("message", "Please send me Newforce insights when you publish. Topics: " + (topics.length ? topics.join(", ") : "all") + ". Signed up on " + location.pathname + ".");
+      var product = f.getAttribute("data-product");
+      if (product) {
+        body.set("name", "Product updates subscriber");
+        body.set("interest", "Product updates: " + product);
+        body.set("message", "Please send me " + product + " updates when you ship. Signed up on " + location.pathname + ".");
+      } else {
+        body.set("interest", "Insights subscription");
+        body.set("message", "Please send me Newforce insights when you publish. Topics: " + (topics.length ? topics.join(", ") : "all") + ". Signed up on " + location.pathname + ".");
+      }
       body.set("website", ($("#nl-website", f) || {}).value || "");
       body.set("elapsed", ((performance.now() - shown) / 1000).toFixed(1));
       fetch("/contact-submit", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" }, body: body.toString(), credentials: "same-origin" })
@@ -1129,7 +1136,7 @@
           if (r.ok && r.d.status === 1) {
             var done = document.createElement("p"); done.className = "nl-done"; done.setAttribute("tabindex", "-1");
             done.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span></span>';
-            done.lastChild.textContent = "You're on the list. We'll send insights to " + mail + " when we publish.";
+            done.lastChild.textContent = f.getAttribute("data-product") ? "You're on the list. We'll send " + f.getAttribute("data-product") + " updates to " + mail + "." : "You're on the list. We'll send insights to " + mail + " when we publish.";
             f.replaceWith(done); done.focus();
           } else { say((r.d && r.d.error) || "We couldn't sign you up just now. Please try again in a moment.", "error"); }
         })

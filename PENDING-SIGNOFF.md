@@ -132,4 +132,7 @@ The insights sign-up was merged into the closing section on the five service pag
 | Closing section, sign-up band (service pages) | "Not ready to talk yet?" | Marketing | **Shown** as the band's label |
 | Closing section, sign-up band (service pages) | "Pick your topics (optional)" | Marketing | **Shown** above the topic choices |
 | Closing section, sign-up band (service pages) | Promise line is still "Insights sent when we publish." | Marketing | Consider a stronger line (what readers get and how often) |
+| Closing section, sign-up band (ADT, SEL, ONC pages) | "Not ready for a demo?" | Marketing | **Shown** as the band's label |
+| Closing section, sign-up band (ADT, SEL, ONC pages) | "Get OpenDhi ADT / SEL / ONC updates" | Marketing (ADT: also the US trademark check) | **Shown** as the band's heading |
+| Closing section, sign-up band (ADT, SEL, ONC pages) | "New features, release notes and customer stories, sent when we ship." | Marketing + each product owner (ONC: Rahul) | **Shown**. Only keep it if each product team will actually send these |
 

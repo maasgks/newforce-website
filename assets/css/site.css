@@ -2650,3 +2650,5 @@ input:autofill, textarea:autofill { filter: none; }
 .nl-field input { border-radius: 999px; background-clip: padding-box; }
 @media (max-width: 560px) { .nl-field input { border-radius: 14px; } }
 @media (max-width: 560px) { .cta-nl .nl-field input { background: var(--af-bg); } }
+
+.cta-nl--product .cta-nl-h { max-width: 24ch; font-size: clamp(1.5rem, 2.2vw, 2rem); }
