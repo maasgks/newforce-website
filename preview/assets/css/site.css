@@ -1026,7 +1026,7 @@ html.reduced .om-arc, html.reduced .om-ring, html.reduced .status.is-open::befor
 .base-lede { margin-top: 22px; max-width: 34ch; }
 .base { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); overflow: hidden; }
 .base-map { position: relative; background: radial-gradient(60% 70% at 38% 36%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); border-bottom: 1px solid var(--line); }
-.base-map svg { display: block; width: 100%; height: auto; }
+.base-map > svg { display: block; width: 100%; height: auto; }
 .base-pin { fill: var(--accent); stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--accent) 60%, transparent)); }
 .base-wave { fill: none; stroke: var(--accent); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: base-wave 4.5s ease-out infinite; }
 .base-wave--2 { animation-delay: 1.5s; } .base-wave--3 { animation-delay: 3s; }
@@ -1047,7 +1047,7 @@ html.reduced .om-arc, html.reduced .om-ring, html.reduced .status.is-open::befor
 @media (max-width: 600px) { .base-facts > div { grid-template-columns: 1fr; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .base-wave { animation: none; opacity: .25; } .base-wave--2 { transform: scale(1.8); } .base-wave--3 { display: none; } }
 html.reduced .base-wave { animation: none; opacity: .25; }
-.base-map svg { height: clamp(230px, 24vw, 330px); }
+.base-map > svg { height: clamp(230px, 24vw, 330px); }
 .base-name { padding: 10px 16px 12px; border-radius: 16px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 0 0 1px var(--line); }
 .story-art .sway { transform-box: view-box; animation: story-sway 5s ease-in-out infinite alternate; }
 @keyframes story-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
@@ -2718,16 +2718,16 @@ input:autofill, textarea:autofill { filter: none; }
 .base-sec .base-head .base-lede { margin-inline: auto; max-width: 46ch; }
 .base-sec .base { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .base-sec .base-map { border-bottom: 0; border-right: 1px solid var(--line); min-height: 360px; }
-.base-sec .base-map svg { position: absolute; inset: 0; height: 100%; }
+.base-sec .base-map > svg { position: absolute; inset: 0; height: 100%; }
 .base-sec .base-side { display: flex; flex-direction: column; justify-content: center; padding: clamp(8px, 1.4vw, 18px) 0; }
 .base-sec .base-facts > div:last-child { border-bottom: 0; }
 @media (max-width: 860px) {
   .base-sec .base { grid-template-columns: 1fr; }
   .base-sec .base-map { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
-  .base-sec .base-map svg { position: static; height: clamp(230px, 50vw, 330px); }
+  .base-sec .base-map > svg { position: static; height: clamp(230px, 50vw, 330px); }
   .base-sec .base-head { text-align: left; } .base-sec .base-head .eyebrow { justify-content: flex-start; } .base-sec .base-head .base-lede { margin-inline: 0; }
 }
-.base-sec .base-map svg { -webkit-mask-image: radial-gradient(85% 90% at 40% 42%, #000 55%, transparent 100%); mask-image: radial-gradient(85% 90% at 40% 42%, #000 55%, transparent 100%); }
+.base-sec .base-map > svg { -webkit-mask-image: radial-gradient(85% 90% at 40% 42%, #000 55%, transparent 100%); mask-image: radial-gradient(85% 90% at 40% 42%, #000 55%, transparent 100%); }
 /* Closing call-to-action glass panels: each one is an office, with its live local time. */
 .cta-art .cs-in { position: absolute; inset: 0; display: flex; flex-direction: column; padding: clamp(14px, 1.6vw, 22px); color: #f2f0eb; }
 .cta-art .cs-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,240,235,.55); }
@@ -2813,3 +2813,32 @@ input:autofill, textarea:autofill { filter: none; }
 .sec-c .lede { margin-top: 18px; }
 /* Flags stay in their real colours: they identify the country. Status colours stay minimal (orange = in progress). */
 .story-dot { transition: background-color .35s ease, border-color .35s ease, box-shadow .5s ease; }
+
+/* ---- Dhi ADT "Run from the Netherlands": big map panel, details in their own cards below ---- */
+.base-sec .base.base--wide { display: block; }
+.base--wide .base-map { position: relative; min-height: 0; height: clamp(320px, 34vw, 500px); border: 0; overflow: hidden;
+  background: radial-gradient(42% 60% at 38% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%); }
+.base-sec .base--wide .base-map > svg { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: radial-gradient(75% 95% at 42% 50%, #000 60%, transparent 100%); mask-image: radial-gradient(75% 95% at 42% 50%, #000 60%, transparent 100%); }
+.base--wide .base-pin { stroke-width: 1; }
+.base--wide .base-wave { stroke-width: .5; }
+.base--wide .base-tag text { font-size: 6.6px; font-weight: 500; }
+.base--wide .base-name { left: clamp(18px, 2.4vw, 32px); bottom: clamp(18px, 2.4vw, 32px); }
+.base--wide .base-acts { position: absolute; right: clamp(18px, 2.4vw, 32px); bottom: clamp(18px, 2.4vw, 32px); padding: 0; justify-content: flex-end; }
+.base--wide .base-acts .chip-btn { background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.base-cards { margin: clamp(14px, 1.6vw, 22px) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.3fr); gap: clamp(14px, 1.6vw, 22px); }
+.bcard { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2.2vw, 28px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.bcard dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bcard dd { margin: 0; color: var(--fg-2); font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.45; }
+.bcard-clock { display: block; font-family: var(--mono); color: var(--accent); font-size: clamp(1.6rem, 2.4vw, 2.2rem); letter-spacing: -.02em; line-height: 1.1; }
+.bcard-sub { display: block; margin-top: 6px; font-size: .9em; color: var(--muted); }
+@media (max-width: 860px) {
+  .base-cards { grid-template-columns: 1fr; }
+  .base--wide .base-map { height: auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 230px 18px 18px; }
+  .base--wide .base-name, .base--wide .base-acts { position: relative; left: auto; right: auto; bottom: auto; justify-content: flex-start; }
+  .base--wide .base-name { align-self: flex-start; }
+}
+@media (max-width: 860px) {
+  .base--wide .base-map { padding: 0 18px 18px; }
+  .base-sec .base--wide .base-map > svg { position: relative; inset: auto; display: block; width: calc(100% + 36px); height: 240px; margin: 0 -18px 4px; }
+}
