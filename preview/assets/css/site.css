@@ -2869,3 +2869,43 @@ input:autofill, textarea:autofill { filter: none; }
   .base-bento .base-tag, .base-bento .base-pin { transform-box: view-box; transform-origin: 169px 96px; transform: scale(1.45); }
 }
 .pcard .adti .ai-now { box-shadow: 0 0 0 4px rgba(242,138,26,.18); }
+
+/* Contact form: questions shown clearly (Dec 2026) ----------------------------
+   Each question is a plain label above its box instead of a faint placeholder
+   that floats up on focus, so every question stays readable before, during
+   and after typing. Section questions read as headings, not small mono caps. */
+.fx-form { gap: 26px; }
+.fx-row { margin: 0; }
+.fx-lbl, .fx-row--inline .fx-lbl {
+  float: none; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 12px;
+  font-family: var(--sans); font-size: 16.5px; font-weight: 500; letter-spacing: -0.01em; text-transform: none; color: var(--fg);
+}
+.fx-lbl .opt { margin: 0; font-size: 13px; font-weight: 400; letter-spacing: 0; opacity: 1; color: var(--muted); }
+.fx-row--inline { display: block; }
+.fx-tname { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fx-chip span { min-height: 40px; padding: 8px 15px; font-size: 14.5px; }
+.fx-chip--sm span { min-height: 38px; padding: 7px 15px; font-size: 14px; }
+
+.fx-grid { gap: 22px 14px; }
+.fx-field { margin-top: 28px; }
+.fx-field label,
+.fx-field--phone label,
+.fx-field input:focus + label, .fx-field input:not(:placeholder-shown) + label,
+.fx-field textarea:focus + label, .fx-field textarea:not(:placeholder-shown) + label {
+  position: absolute; top: -28px; left: 2px;
+  font-family: var(--sans); font-size: 14.5px; font-weight: 500; letter-spacing: 0; text-transform: none;
+  color: var(--fg); transition: color .2s;
+}
+.fx-field input:focus + label, .fx-field textarea:focus + label { color: var(--accent-deep); }
+.fx-field .req, .fx-sub .req { color: var(--accent-deep); }
+.fx-field input, .fx-field textarea { height: 50px; padding: 0 15px; }
+.fx-field textarea { height: auto; min-height: 120px; padding: 13px 15px; }
+.fx-field--phone { height: 50px; }
+.fx-field--phone input { padding: 0 15px; }
+.fx-hint { margin-top: 8px; }
+.fx-field--phone:has([aria-invalid="true"]) { margin-bottom: 24px; }
+@media (max-width: 640px) {
+  .fx-grid { gap: 20px; }
+  .fx-lbl, .fx-row--inline .fx-lbl { font-size: 16px; }
+}
+.fx-field input::placeholder, .fx-field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); opacity: 1; }
