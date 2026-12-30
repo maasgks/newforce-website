@@ -923,6 +923,23 @@
     window.addEventListener("resize", update);
   })();
 
+  // About scenes follow each city's own clock: dawn 06-08, day 08-18, dusk 18-20, night otherwise
+  (function skyPhase() {
+    var scenes = $$("[data-s3d][data-zone]");
+    if (!scenes.length || !window.Intl) return;
+    var set = function () {
+      scenes.forEach(function (el) {
+        try {
+          var h = +new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: el.getAttribute("data-zone") }).format(new Date()) % 24;
+          var ph = h >= 6 && h < 8 ? "dawn" : h >= 8 && h < 18 ? "day" : h >= 18 && h < 20 ? "dusk" : "night";
+          if (el.getAttribute("data-phase") !== ph) el.setAttribute("data-phase", ph);
+        } catch (e) { /* unknown time zone: the scene stays in daylight */ }
+      });
+    };
+    set();
+    setInterval(set, 60000);
+  })();
+
   // Looping illustrations only animate while they are on screen
   if ("IntersectionObserver" in window) {
     var loopIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-offscreen", !e.isIntersecting); }); }, { rootMargin: "80px" });

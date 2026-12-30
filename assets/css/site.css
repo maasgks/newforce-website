@@ -3318,3 +3318,40 @@ html.reduced .iso *, html.reduced .vz3, html.reduced .vz3 * { animation: none !i
 html.reduced .story-art .frame, html.reduced .s3d * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .story-art .frame, .s3d * { animation: none !important; } }
 .story-art.is-offscreen .frame, .is-offscreen .s3d * { animation-play-state: paused !important; }
+
+/* About scenes: time of day. site.js sets data-phase (dawn, day, dusk, night) from each city's own clock. ---- */
+.story-art .s3d .sl-lights { transform: translate3d(0, 0, 0); }
+.s3-sky, .s3-stars, .s3-moon, .s3-mpath { opacity: 0; transition: opacity 1.2s ease; }
+.s3-sun { transition: transform 1.2s ease, opacity 1.2s ease; }
+.s3-light { opacity: 0; transition: opacity 1.2s ease; }
+.sl-lights { filter: drop-shadow(0 0 2.4px rgba(255, 196, 96, 0.95)); }
+.s3d[data-phase="dawn"] .s3-sky-dawn, .s3d[data-phase="dusk"] .s3-sky-dusk, .s3d[data-phase="night"] .s3-sky-night { opacity: 1; }
+.s3d[data-phase="dawn"] .s3-sun, .s3d[data-phase="dusk"] .s3-sun { transform: translateY(var(--drop, 46px)); }
+.s3d[data-phase="dusk"] .sun { fill: #e8582a; opacity: 1; }
+.s3d[data-phase="dawn"] .sun { fill: #f7b267; }
+.s3d[data-phase="dusk"] .s3-rays { opacity: 0.8; }
+.s3d[data-phase="night"] .s3-sun { opacity: 0; }
+.s3d[data-phase="night"] .s3-stars, .s3d[data-phase="night"] .s3-moon { opacity: 1; }
+.s3d[data-phase="night"] .s3-mpath { opacity: 0.5; }
+.s3d[data-phase="night"] .s3-star { animation: s3-star 5s ease-in-out infinite; }
+.s3-star { fill: #fff; }
+@keyframes s3-star { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.s3d[data-phase="night"] .sl-sky .drift { opacity: 0.16; }
+.s3d[data-phase="dusk"] .sl-sky .drift { opacity: 0.8; }
+.s3d[data-phase="night"] .fly { opacity: 0; }
+.s3d[data-phase="night"] .s3-haze { opacity: 0.25; }
+.s3d[data-phase="night"] .s3-spark { stroke: #cfe0ff; }
+.s3d[data-phase="dusk"] .s3-light.l-a, .s3d[data-phase="night"] .s3-light { opacity: 1; }
+.s3d[data-phase="night"] .s3-light[opacity] { opacity: 0.42; }
+.s3d[data-phase="night"] .s3d-gloss, .s3d[data-phase="dusk"] .s3d-gloss { opacity: 0.35; }
+.s3d-time { position: absolute; left: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 11px; border-radius: 999px;
+  background: rgba(255, 253, 249, 0.62); border: 1px solid rgba(18, 17, 14, 0.1); color: #12110e; font-size: 12.5px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.s3d-time b { font-weight: 500; }
+.s3d-time span { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.s3d-time i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.s3d[data-phase="night"] .s3d-time { background: rgba(13, 22, 48, 0.55); border-color: rgba(255, 255, 255, 0.18); color: #f2f0eb; }
+.s3d[data-phase="night"] .s3d-time i { background: #dfe9ff; }
+.s3d[data-phase="dusk"] .s3d-time i { background: #e8582a; }
+html.reduced .s3d .s3-star { animation: none !important; }
+.s3-night-off { transition: opacity 1.2s ease; }
+.s3d[data-phase="night"] .s3-night-off { opacity: 0; }     /* fewer people and less traffic at night */

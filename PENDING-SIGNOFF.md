@@ -186,3 +186,4 @@ unapproved claims and public `PENDING` comments) were left alone on request and 
 | Service hero visuals | One labelled "Example" per service page. Figures and names are illustrative. | Marketing to confirm the example wording |
 | Public registers | Companies House link is a direct link to company 09583104. KvK and MCA links go to each register's home page (no stable deep link was verified). | Deep links, if wanted |
 | Header logo | Unchanged on request. | — |
+| About scenes: time of day | Each scene follows its own city clock (London, Amsterdam, Hyderabad, San Francisco): dawn 06–08, day 08–18, dusk 18–20, night otherwise. At night most people and some traffic are hidden. | Confirm San Francisco is the right US clock to show |
