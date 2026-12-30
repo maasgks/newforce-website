@@ -83,7 +83,7 @@ def to_preview(html, out_name):
     # srcset holds several "url width" pairs: make each site-root URL relative too
     html = re.sub(r'\bsrcset="([^"]*)"',
                   lambda m: 'srcset="' + re.sub(r'(^|,\s*)/(?!/)', lambda n: n.group(1) + up, m.group(1)) + '"', html)
-    return re.sub(r'\b(href|src)="/(?!/)([^"]*)"', fix, html)
+    return re.sub(r'\b(href|src|poster)="/(?!/)([^"]*)"', fix, html)   # poster: the video still, so the preview copy finds it too
 
 
 # Old addresses that moved. Each gets a small page that sends visitors (and search engines) on.

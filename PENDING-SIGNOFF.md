@@ -180,9 +180,9 @@ unapproved claims and public `PENDING` comments) were left alone on request and 
 | Reply time | No number promised ("reply shortly" kept). | Team to agree a time |
 | Contact form | Phone optional, company required. | **Server:** `/contact-submit` must accept an empty phone and should require `organization` |
 | Office hours | Offices page now shows Open/Closed and the hours chart, like Home. | UK and Netherlands hours (09:00–18:00) are still an assumption |
-| SEL hero | Recording removed (it showed test accounts and a broken date). The drawn SEL card with sample data is shown. `assets/video/sel.mp4` deleted. | Re-record with clean demo data |
-| Dhi ADT hero | Screenshot removed (test names, internal tabs). The drawn payroll card with sample data is shown. | A clean product screenshot |
-| Office illustrations | New isometric drawings (About, Offices). Drawn from the address only; not a likeness of the buildings. | Real office photos |
+| SEL hero | Product recording is back, cut to the clean 6-second journey tracker (steps 1 to 8). The parts with test accounts and the broken date are gone. | Re-record the full journey with clean demo data |
+| Dhi ADT hero | Product screenshot is back with one test name blurred and the internal role tabs and entity switcher removed from the image. | A clean product screenshot of a payroll or contracts screen |
+| Office illustrations | About: the landmark scenes are back, rebuilt as layered 3D dioramas (sun rays, haze, cast shadows, water reflections, tilt toward the pointer). Each keeps its "Illustration: …" credit, because the landmarks are not the offices. Offices page: isometric drawings made from the address only. | Real office photos |
 | Service hero visuals | One labelled "Example" per service page. Figures and names are illustrative. | Marketing to confirm the example wording |
 | Public registers | Companies House link is a direct link to company 09583104. KvK and MCA links go to each register's home page (no stable deep link was verified). | Deep links, if wanted |
 | Header logo | Unchanged on request. | — |
