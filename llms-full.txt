@@ -821,10 +821,10 @@ OpenDhi ONC · Online Nearby Commerce
 OpenDhi ONC (Online Nearby Commerce) connects local sellers with nearby buyers. It also gives employers an expense and flexi-benefit card program for their staff.
 Request a demo Visit ONC on opendhi.com
 Who it is for
-## Built for local sellers, nearby buyers and employers.
-- Local sellers who want to reach buyers close by
-- Buyers who want to order from sellers near them
+## Built for employees and Local sellers & buyers.
 - Employers who want to give staff expense and benefit cards with company controls
+- Buyers who want to order from sellers near them
+- Local sellers who want to reach buyers close by
 What it does
 ## Two programs on one platform.
 01
