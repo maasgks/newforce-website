@@ -940,6 +940,9 @@
     setInterval(set, 60000);
   })();
 
+  // Footer copyright year: 2027 now, and it moves on by itself each January
+  $$("[data-year]").forEach(function (el) { el.textContent = Math.max(2027, new Date().getFullYear()); });
+
   // Looping illustrations only animate while they are on screen
   if ("IntersectionObserver" in window) {
     var loopIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-offscreen", !e.isIntersecting); }); }, { rootMargin: "80px" });
