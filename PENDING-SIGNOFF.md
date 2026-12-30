@@ -166,3 +166,23 @@ Applied as written. Items the doc itself marks for review, now live on the previ
 - **Offices:** Hyderabad is "Delivery center" (no "Corporate office"), with the doc address ending 500032. The About table's extra Hyderabad "Corporate office ... 500081" note was removed. Please confirm 500032 vs 500081 for The Headquarters, Orbit. US card says "No office yet" instead of "North America".
 - **Privacy and Terms:** "part of OpenDhi Group" removed; "other OpenDhi Group properties" now reads "the OpenDhi product sites". Legal to confirm.
 - **Still open from the doc:** company email address (experts@newforceltd.com stays until one is chosen); immigration scope on the ADT page; Leadership block on About (only if Shrini approves).
+
+
+## Design audit pass — 30 Dec 2026
+
+What changed, and what still needs a person. Items 3 and 7 of the audit (the India company name in Privacy/Terms, and the
+unapproved claims and public `PENDING` comments) were left alone on request and are still open.
+
+| Area | What the site does now | Still needed |
+|---|---|---|
+| Hyderabad address | "Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad, Telangana 500081" everywhere (cards, copy button, footer, Home, structured data). Confirmed by the site owner. | — |
+| Company email | experts@newforceltd.com shown on Contact, Offices and the footer (it was already on Privacy/Terms). Confirmed by the site owner. | A new address, if one is chosen |
+| Reply time | No number promised ("reply shortly" kept). | Team to agree a time |
+| Contact form | Phone optional, company required. | **Server:** `/contact-submit` must accept an empty phone and should require `organization` |
+| Office hours | Offices page now shows Open/Closed and the hours chart, like Home. | UK and Netherlands hours (09:00–18:00) are still an assumption |
+| SEL hero | Recording removed (it showed test accounts and a broken date). The drawn SEL card with sample data is shown. `assets/video/sel.mp4` deleted. | Re-record with clean demo data |
+| Dhi ADT hero | Screenshot removed (test names, internal tabs). The drawn payroll card with sample data is shown. | A clean product screenshot |
+| Office illustrations | New isometric drawings (About, Offices). Drawn from the address only; not a likeness of the buildings. | Real office photos |
+| Service hero visuals | One labelled "Example" per service page. Figures and names are illustrative. | Marketing to confirm the example wording |
+| Public registers | Companies House link is a direct link to company 09583104. KvK and MCA links go to each register's home page (no stable deep link was verified). | Deep links, if wanted |
+| Header logo | Unchanged on request. | — |

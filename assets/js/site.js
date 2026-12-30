@@ -60,6 +60,7 @@
           var target = document.querySelector(id);
           if (!target) return;
           e.preventDefault();
+          if (a.classList.contains("skip-link")) { window.scrollTo(0, 0); target.focus({ preventScroll: true }); return; }
           lenis.scrollTo(target, { offset: -100 });
           history.replaceState(null, "", id);
         });
@@ -94,8 +95,14 @@
         el.classList.remove("open");
         $(".nav-link", el).setAttribute("aria-expanded", "false");
       };
-      btn.addEventListener("click", function () { li.classList.contains("open") ? close() : open(); });
-      li.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) open(); });
+      var hoverAt = 0;
+      // A mouse click on a menu that hover has just opened keeps it open (people point, then click)
+      btn.addEventListener("click", function (e) {
+        var byMouse = e.detail > 0 && window.matchMedia("(hover: hover)").matches;
+        if (li.classList.contains("open") && byMouse && hoverAt) { hoverAt = 0; return; }
+        li.classList.contains("open") ? close() : open();
+      });
+      li.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) { if (!li.classList.contains("open")) hoverAt = Date.now(); open(); } });
       li.addEventListener("mouseleave", function () { timer = setTimeout(close, 140); });
       li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) close(); });
       li.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); btn.focus(); } });
@@ -122,6 +129,7 @@
         menu.classList.toggle("open", on);
         menu.setAttribute("aria-hidden", on ? "false" : "true");
         if (on) menu.removeAttribute("inert"); else menu.setAttribute("inert", "");
+        [document.getElementById("main"), $(".site-footer"), $(".topstrip")].forEach(function (el) { if (el) { if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } });
         document.body.classList.toggle("menu-open", on);
         if (lenis) on ? lenis.stop() : lenis.start();
       };
@@ -187,7 +195,7 @@
         t = p >= 1 ? edges[k].to : edges[k].from + (edges[k].to - edges[k].from) * ease(p);
         if (p < 1) break;
       }
-      t = Math.round(t * 1000) / 1000;
+      t = t >= 0.5 ? 1 : 0;   // snap: the 280 ms CSS transition on --t does the blend, so the page never rests on mid-grey
       if (t !== lastT) { body.style.setProperty("--t", t); lastT = t; }
       var th = t >= 0.5 ? "dark" : "light";
       if (th !== lastTheme) { body.setAttribute("data-theme", th); lastTheme = th; }
@@ -251,26 +259,26 @@
         return;
       }
       revealOnce(el, gsap.from(split.words, {
-        yPercent: 110, opacity: 0, rotate: 2, duration: 1.1, ease: "expo.out", stagger: 0.06,
+        yPercent: 60, opacity: 0, duration: 0.6, ease: "expo.out", stagger: 0.025,
         paused: true, immediateRender: true
-      }), "top 85%");
+      }), "top 92%");
     });
 
     // Single elements fade up
     $$("[data-reveal]").forEach(function (el) {
       if (el.closest(".hero")) {
-        el.style.setProperty("--d", (parseFloat(el.getAttribute("data-delay") || 0)) + "s");
+        el.style.setProperty("--d", Math.min(parseFloat(el.getAttribute("data-delay") || 0), 0.15) + "s");
         heroEls.push(el);
         return;
       }
       revealOnce(el, gsap.from(el, {
-        y: 36, opacity: 0, duration: 1.1, ease: "expo.out",
-        delay: parseFloat(el.getAttribute("data-delay") || 0), paused: true, immediateRender: true
+        y: 16, opacity: 0, duration: 0.6, ease: "expo.out",
+        delay: Math.min(parseFloat(el.getAttribute("data-delay") || 0), 0.15), paused: true, immediateRender: true
       }), "top 88%");
     });
     // Belt and braces: whatever happened, the hero is fully shown 2.5 s after the page loads
     var heroDone = function () { root.classList.add("hero-done"); };
-    setTimeout(heroDone, 2500);
+    setTimeout(heroDone, 1400);
     window.addEventListener("pageshow", function (e) { if (e.persisted) heroDone(); });
 
     // Groups: children fade up one after another
@@ -282,7 +290,7 @@
       // lift still works.
       var list = Array.prototype.slice.call(kids);
       revealOnce(group, gsap.from(list, {
-        y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.09,
+        y: 16, opacity: 0, duration: 0.5, ease: "expo.out", stagger: 0.05,
         paused: true, immediateRender: true, clearProps: "transform,opacity",
         onStart: function () { list.forEach(function (k) { k.classList.add("is-gsap"); }); },
         onComplete: function () { list.forEach(function (k) { k.classList.remove("is-gsap"); }); }
@@ -820,7 +828,7 @@
       return (h ? h + "h" : "") + (mm ? (h ? " " : "") + mm + "m" : "") + (m > 0 ? " ahead of you" : " behind you");
     };
     var hhmm = function (mins) { mins = ((mins % 1440) + 1440) % 1440; return String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0"); };
-    var cards = $$(".office[data-zone]", root);
+    var cards = $$(".office[data-zone], .ox[data-zone]", root);
     var rows = $$(".hours-row", root);
     var pins = $$(".om-pin", root);
 
@@ -898,10 +906,28 @@
       el.addEventListener("focusin", function () { focus(el.getAttribute("data-office")); });
       el.addEventListener("focusout", function () { focus(null); });
     });
+    // On the Offices page a map pin jumps to its office card
+    pins.forEach(function (pin) {
+      var card = document.getElementById("office-" + pin.getAttribute("data-office"));
+      if (!card) return;
+      pin.setAttribute("tabindex", "0"); pin.setAttribute("role", "link");
+      pin.setAttribute("aria-label", "Go to " + (pin.querySelector(".om-label") || {}).textContent);
+      var go = function () { card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); card.focus({ preventScroll: true }); };
+      pin.addEventListener("click", go);
+      pin.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      pin.addEventListener("mouseenter", function () { focus(pin.getAttribute("data-office")); });
+      pin.addEventListener("mouseleave", function () { focus(null); });
+    });
     update();
     setInterval(update, 30000);
     window.addEventListener("resize", update);
   })();
+
+  // Looping illustrations only animate while they are on screen
+  if ("IntersectionObserver" in window) {
+    var loopIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-offscreen", !e.isIntersecting); }); }, { rootMargin: "80px" });
+    $$(".story-art, .ox-art, .ox-us-art, .vz3").forEach(function (el) { loopIO.observe(el); });
+  }
 
   $$("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -909,6 +935,8 @@
       var label = $(".lbl", btn);
       var done = function () {
         btn.classList.add("is-done");
+        var live = document.getElementById("copyLive");
+        if (live) { live.textContent = ""; setTimeout(function () { live.textContent = "Address copied"; }, 30); }
         if (label) { var old = label.textContent; label.textContent = "Copied"; setTimeout(function () { label.textContent = old; btn.classList.remove("is-done"); }, 1800); }
       };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
@@ -932,6 +960,11 @@
     var topic = new URLSearchParams(location.search).get("topic");
     var radios = $$('input[name="interest"]', f);
     if (topic) radios.forEach(function (r) { if (r.value === topic) r.checked = true; });
+    // Arriving from an office card (?office=amsterdam): say where the inquiry goes and add it to the message
+    var OFFICES = { "milton-keynes": "Milton Keynes office", "amsterdam": "Amsterdam office", "hyderabad": "Hyderabad office", "us": "US inquiries" };
+    var office = OFFICES[new URLSearchParams(location.search).get("office")] || "";
+    var toEl = document.getElementById("fxTo");
+    if (office && toEl) { toEl.textContent = "To: " + office; toEl.hidden = false; }
     var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
     // Topics are multi-select: picked() lists every ticked topic, interest() the first (the server field takes one value)
     var picked = function () { return radios.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }); };
@@ -1038,24 +1071,24 @@
 
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var name = val("f_name"), mail = val("f_email"), phone = val("f_phone"), msg = val("f_msg");
+      var name = val("f_name"), mail = val("f_email"), phone = val("f_phone"), msg = val("f_msg"), org = val("f_org");
       $$("[aria-invalid]", f).forEach(function (el) { el.removeAttribute("aria-invalid"); });
-      if (!name || !mail || !phone || !msg) {
-        say("Add your name, email, phone and a line about what you need, then send again.", "error");
-        var first = null;
-        [["f_name", name], ["f_email", mail], ["f_phone", phone], ["f_msg", msg]].forEach(function (p) { if (!p[1]) { var el = document.getElementById(p[0]); el.setAttribute("aria-invalid", "true"); first = first || el; } });
-        if (first) first.focus();
-        return;
-      }
-      if (!emailOk(mail)) {
-        say("Please enter a valid email.", "error");
-        var m = document.getElementById("f_email"); m.setAttribute("aria-invalid", "true"); m.focus();
-        return;
-      }
-      var phoneFull = fullPhone(phone);
-      if (!phoneFull) {
-        say("Please check the phone number and the country code.", "error");
-        var ph = document.getElementById("f_phone"); ph.setAttribute("aria-invalid", "true"); ph.focus();
+      // Phone is optional; company is required. Every problem is flagged in one pass.
+      var phoneFull = phone ? fullPhone(phone) : "";
+      var bad = [];
+      if (!name) bad.push("f_name");
+      if (!mail || !emailOk(mail)) bad.push("f_email");
+      if (!org) bad.push("f_org");
+      if (phone && !phoneFull) bad.push("f_phone");
+      if (!msg) bad.push("f_msg");
+      if (bad.length) {
+        bad.forEach(function (id) { var el = document.getElementById(id); if (el) el.setAttribute("aria-invalid", "true"); });
+        say(bad.length > 1 ? "Please check the highlighted fields, then send again."
+          : bad[0] === "f_email" ? "Please enter a valid email."
+          : bad[0] === "f_phone" ? "Please check the phone number and the country code, or leave it empty."
+          : bad[0] === "f_org" ? "Add your company name, then send again."
+          : bad[0] === "f_name" ? "Add your name, then send again." : "Add a line about what you need, then send again.", "error");
+        var first = document.getElementById(bad[0]); if (first) first.focus();
         return;
       }
       if (inFlight) return;
@@ -1071,7 +1104,7 @@
       body.set("phone", phoneFull);
       body.set("interest", interest());
       var ps = picked();
-      body.set("message", (ps.length > 1 ? "Topics: " + ps.join(", ") + "\n\n" : "") + (whenVal() ? msg + "\n\nTimeline: " + whenVal() : msg));
+      body.set("message", (office ? "For: " + office + "\n\n" : "") + (ps.length > 1 ? "Topics: " + ps.join(", ") + "\n\n" : "") + (whenVal() ? msg + "\n\nTimeline: " + whenVal() : msg));
       body.set("website", val("f_website")); // honeypot
       body.set("elapsed", ((performance.now() - shownAt) / 1000).toFixed(1));
 
@@ -1088,13 +1121,16 @@
           say("Thank you. Your inquiry has reached our team and we will reply shortly.", "ok");
           if (done) {
             var nm = $("[data-name]", done); if (nm) nm.textContent = name ? ", " + name.split(" ")[0] : "";
-            f.hidden = true; done.hidden = false; done.focus();
+            say(""); f.hidden = true; done.hidden = false;
+            var top = card.getBoundingClientRect().top + window.scrollY - 110;
+            if (lenis) lenis.scrollTo(top, { immediate: true }); else window.scrollTo(0, top);
+            done.focus({ preventScroll: true });
           }
         } else {
-          say((r.data && r.data.error) || "We couldn't send that just now. Please try again in a moment.", "error");
+          say((r.data && r.data.error) || "This didn't send. Your text is saved here. Please try again, email experts@newforceltd.com, or call us.", "error");
         }
       }).catch(function () {
-        say("We couldn't send that just now. Please check your connection and try again.", "error");
+        say("This didn't send. Your text is saved here. Check your connection and try again, email experts@newforceltd.com, or call us.", "error");
       }).then(function () {
         inFlight = false;
         if (submit) submit.disabled = false;

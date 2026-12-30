@@ -134,6 +134,9 @@ def build():
         p.stem.replace("-", "_"): p.read_text(encoding="utf-8")
         for p in (SRC / "partials").glob("pv-*.html")
     }
+    # A visual may include another visual or an icon (one level deep), e.g. {{pv_iso_dc}} inside pv-viz-dc.html
+    inner = dict(ICONS); inner.update(visuals)
+    visuals = {k: fill(v, inner) for k, v in visuals.items()}
 
     built = []
     built_meta = []
@@ -161,7 +164,7 @@ def build():
             fill(head, values)
             + "<body>\n"
             + fill(header, values)
-            + '\n<main id="main">\n'
+            + '\n<main id="main" tabindex="-1">\n'
             + fill(body, values)
             + "\n</main>\n\n"
             + fill(footer, values)

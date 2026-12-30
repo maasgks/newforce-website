@@ -1,6 +1,8 @@
 <!--meta {"title": "Newforce Offices | United Kingdom, Netherlands, India", "description": "Newforce's registered office is in Milton Keynes, UK, with an office in Amsterdam and a delivery center in Hyderabad, India.", "path": "/offices", "out": "offices.html", "nav": "offices"} -->
+<!-- Offices page rebuilt 30 Dec 2026 after the design audit: shorter hero with jump links, illustrated office cards with clear actions,
+     the Home page map and working-hours chart, and a companies table. UK and Netherlands office hours are still an assumption (see PENDING-SIGNOFF.md). -->
 
-<section class="hero hero--page" data-theme="light">
+<section class="hero hero--page hero--compact hero--offices" data-theme="light">
   <div class="wrap">
     <div class="hero-card">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -8,76 +10,136 @@
       <div class="grain" aria-hidden="true"></div>
       <div>
         <p class="hero-eyebrow" data-reveal>Offices</p>
-        <h1 class="h1" data-split>Where we are.</h1>
+        <h1 class="h1" data-split>Offices in Milton Keynes, Amsterdam and Hyderabad.</h1>
       </div>
       <div class="hero-bottom">
-        <p class="lede" data-reveal data-delay="0.35">Newforce is registered in the United Kingdom, works in Europe from the Netherlands, and runs product and delivery teams from Hyderabad, India. We are now entering the United States.</p>
-        <div class="hero-meta" data-reveal data-delay="0.5"><span>Milton Keynes</span><span>Amsterdam</span><span>Hyderabad</span></div>
+        <p class="lede" data-reveal data-delay="0.1">Newforce is registered in the United Kingdom, works in Europe from the Netherlands, and runs product and delivery teams from Hyderabad, India. We are now entering the United States.</p>
+        <nav class="hero-jump" aria-label="Jump to an office" data-reveal data-delay="0.15">
+          <a href="#office-uk"><b>Milton Keynes</b><span><i aria-hidden="true"></i><span data-tz="Europe/London" data-tz-plain>--:--</span></span></a>
+          <a href="#office-nl"><b>Amsterdam</b><span><i aria-hidden="true"></i><span data-tz="Europe/Amsterdam" data-tz-plain>--:--</span></span></a>
+          <a href="#office-in"><b>Hyderabad</b><span><i aria-hidden="true"></i><span data-tz="Asia/Kolkata" data-tz-plain>--:--</span></span></a>
+        </nav>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" data-theme="dark">
+<div data-locator>
+<section class="section section--offices" data-theme="light">
   <div class="wrap">
-    <!-- Office details confirmed by Compliance ("Newforce – Compliance review and evidence checklist", Dec 2026). UK address still marked Pending on its Locations tab. -->
-    <div class="oc-grid" data-stagger>
-      <article class="oc">
-        <header class="oc-top"><span class="oc-tag">Registered office</span><span class="oc-time"><i aria-hidden="true"></i><span class="clock" data-tz="Europe/London"></span></span></header>
-        <h2 class="oc-city">Milton Keynes</h2>
-        <p class="oc-country">United Kingdom</p>
-        <dl class="oc-rows">
-          <div class="oc-row"><dt>Address</dt><dd class="oc-addr-wrap"><a class="oc-addr" href="https://www.google.com/maps/search/?api=1&amp;query=26%20Bow%20Road%2C%20Brooklands%2C%20Milton%20Keynes%2C%20MK10%207GN%2C%20United%20Kingdom" rel="noopener" title="Open in Maps"><address>26 Bow Road, Brooklands,<br>Milton Keynes, MK10 7GN</address><span class="oc-ext" aria-hidden="true">{{ext}}</span><span class="sr-only"> (opens in Maps)</span></a><button class="oc-copy" type="button" data-copy="26 Bow Road, Brooklands, Milton Keynes, MK10 7GN, United Kingdom" aria-label="Copy address">{{copy}}<span class="lbl" aria-hidden="true">Copy</span></button></dd></div>
-          <div class="oc-row"><dt>Phone</dt><dd><a href="tel:+447897019789">+44 78970 19789</a></dd></div>
-          <div class="oc-row"><dt>Legal entity</dt><dd>Newforce Global Services Ltd<span class="oc-sub">Company no. 09583104</span></dd></div>
-        </dl>
+    <!-- Office details confirmed by Compliance ("Newforce – Compliance review and evidence checklist", Dec 2026). Hyderabad address confirmed by the site owner, 30 Dec 2026. -->
+    <div class="ox-grid" data-stagger>
+      <article class="ox" id="office-uk" data-office="uk" data-zone="Europe/London" data-open="9" data-close="18" tabindex="-1">
+        <figure class="ox-art">{{pv_story_uk}}</figure>
+        <div class="ox-body">
+          <p class="ox-k"><span class="ox-tag">Registered office</span><span class="status" data-status></span></p>
+          <h2 class="ox-city">Milton Keynes</h2>
+          <p class="ox-when"><span class="ox-country">United Kingdom</span><span class="time" data-time>&nbsp;</span><span class="diff" data-diff></span></p>
+          <p class="ox-what">Company registration and contracts.</p>
+          <dl class="ox-rows">
+            <div><dt>Address</dt><dd><address>26 Bow Road, Brooklands,<br>Milton Keynes, MK10 7GN</address></dd></div>
+            <div><dt>Legal entity</dt><dd>Newforce Global Services Ltd<span>Company no. 09583104</span></dd></div>
+          </dl>
+          <div class="ox-acts">
+            <a class="ox-btn ox-btn--pri" href="tel:+447897019789"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5 6.6 5.6 5.2 6.8a8 8 0 0 0 4 4l1.2-1.4 3.1 1.4-.5 2.3c-.1.4-.5.7-1 .7A11.5 11.5 0 0 1 2.2 3.4c0-.5.3-.9.7-1Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg> +44 7897 019789</a>
+            <a class="ox-btn" href="https://www.google.com/maps/search/?api=1&amp;query=26%20Bow%20Road%2C%20Brooklands%2C%20Milton%20Keynes%2C%20MK10%207GN%2C%20United%20Kingdom" rel="noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.4 4.5-8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 8 4.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg> Directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+            <button class="ox-btn ox-copy" type="button" data-copy="26 Bow Road, Brooklands, Milton Keynes, MK10 7GN, United Kingdom">{{copy}}<span class="lbl">Copy address</span></button>
+          </div>
+        </div>
       </article>
 
-      <article class="oc">
-        <header class="oc-top"><span class="oc-tag">European office</span><span class="oc-time"><i aria-hidden="true"></i><span class="clock" data-tz="Europe/Amsterdam"></span></span></header>
-        <h2 class="oc-city">Amsterdam</h2>
-        <p class="oc-country">Netherlands</p>
-        <dl class="oc-rows">
-          <div class="oc-row"><dt>Address</dt><dd class="oc-addr-wrap"><a class="oc-addr" href="https://www.google.com/maps/search/?api=1&amp;query=Delflandlaan%201%2C%201062%20EA%20Amsterdam%2C%20Netherlands" rel="noopener" title="Open in Maps"><address>Delflandlaan 1,<br>1062 EA Amsterdam</address><span class="oc-ext" aria-hidden="true">{{ext}}</span><span class="sr-only"> (opens in Maps)</span></a><button class="oc-copy" type="button" data-copy="Delflandlaan 1, 1062 EA Amsterdam, Netherlands" aria-label="Copy address">{{copy}}<span class="lbl" aria-hidden="true">Copy</span></button></dd></div>
-          <div class="oc-row"><dt>Contact</dt><dd><a class="link-arrow" href="/contact#enquiry">Send an inquiry {{arrow}}</a></dd></div>
-          <div class="oc-row"><dt>Legal entity</dt><dd>ADT Nederland B.V.<span class="oc-sub">KvK 76553426</span></dd></div>
-        </dl>
+      <article class="ox" id="office-nl" data-office="nl" data-zone="Europe/Amsterdam" data-open="9" data-close="18" tabindex="-1">
+        <figure class="ox-art">{{pv_story_nl}}</figure>
+        <div class="ox-body">
+          <p class="ox-k"><span class="ox-tag">European office</span><span class="status" data-status></span></p>
+          <h2 class="ox-city">Amsterdam</h2>
+          <p class="ox-when"><span class="ox-country">Netherlands</span><span class="time" data-time>&nbsp;</span><span class="diff" data-diff></span></p>
+          <p class="ox-what">Our base for work in Europe.</p>
+          <dl class="ox-rows">
+            <div><dt>Address</dt><dd><address>Queens Towers, Delflandlaan 1,<br>1062 EA Amsterdam</address></dd></div>
+            <div><dt>Legal entity</dt><dd>ADT Nederland B.V.<span>KvK 76553426</span></dd></div>
+          </dl>
+          <div class="ox-acts">
+            <a class="ox-btn ox-btn--pri" href="/contact?office=amsterdam#enquiry">Contact the Amsterdam team {{arrow}}</a>
+            <a class="ox-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Queens%20Towers%2C%20Delflandlaan%201%2C%201062%20EA%20Amsterdam%2C%20Netherlands" rel="noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.4 4.5-8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 8 4.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg> Directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+            <button class="ox-btn ox-copy" type="button" data-copy="Queens Towers, Delflandlaan 1, 1062 EA Amsterdam, Netherlands">{{copy}}<span class="lbl">Copy address</span></button>
+          </div>
+        </div>
       </article>
 
-      <article class="oc">
-        <header class="oc-top"><span class="oc-tag">Delivery center</span><span class="oc-time"><i aria-hidden="true"></i><span class="clock" data-tz="Asia/Kolkata"></span></span></header>
-        <h2 class="oc-city">Hyderabad</h2>
-        <p class="oc-country">India</p>
-        <dl class="oc-rows">
-          <div class="oc-row"><dt>Address</dt><dd class="oc-addr-wrap"><a class="oc-addr" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Headquarters%2C%20Orbit%2C%20Knowledge%20City%2C%20Raidurg%2C%20Hyderabad%20500032%2C%20India" rel="noopener" title="Open in Maps"><address>Unit 16, 19th Floor, The Headquarters, Orbit,<br>Knowledge City, Raidurg, Hyderabad 500032</address><span class="oc-ext" aria-hidden="true">{{ext}}</span><span class="sr-only"> (opens in Maps)</span></a><button class="oc-copy" type="button" data-copy="Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad, Telangana 500081, India" aria-label="Copy address">{{copy}}<span class="lbl" aria-hidden="true">Copy</span></button></dd></div>
-          <div class="oc-row"><dt>Phone</dt><dd><a href="tel:+918179490909">+91 81794 90909</a></dd></div>
-          <div class="oc-row"><dt>Legal entity</dt><dd>Open Dhi Private Limited<span class="oc-sub">CIN U74999MH2018PTC314735 · Registered office: Worli, Mumbai 400030</span></dd></div>
-        </dl>
-      </article>
-
-      <article class="oc oc--future">
-        <header class="oc-top"><span class="oc-tag">Entering</span><span class="oc-time oc-time--future">Coming soon</span></header>
-        <h2 class="oc-city">United States</h2>
-        <p class="oc-country">No office yet</p>
-        <dl class="oc-rows">
-          <div class="oc-row"><dt>Status</dt><dd>We are entering the US market.</dd></div>
-          <div class="oc-row"><dt>Contact</dt><dd><a class="link-arrow" href="/contact#enquiry">Write to us {{arrow}}</a></dd></div>
-        </dl>
+      <article class="ox" id="office-in" data-office="in" data-zone="Asia/Kolkata" data-open="10" data-close="19" tabindex="-1">
+        <figure class="ox-art">{{pv_story_in}}</figure>
+        <div class="ox-body">
+          <p class="ox-k"><span class="ox-tag">Delivery center</span><span class="status" data-status></span></p>
+          <h2 class="ox-city">Hyderabad</h2>
+          <p class="ox-when"><span class="ox-country">India</span><span class="time" data-time>&nbsp;</span><span class="diff" data-diff></span></p>
+          <p class="ox-what">Product and delivery teams.</p>
+          <dl class="ox-rows">
+            <div><dt>Address</dt><dd><address>Floor 19, Flat No. 16, Orbit by Aurobindo Realty,<br>Knowledge City Road, Hyderabad, Telangana 500081</address></dd></div>
+            <div><dt>Legal entity</dt><dd>Open Dhi Private Limited<span>CIN U74999MH2018PTC314735 · Registered office: Worli, Mumbai 400030</span></dd></div>
+          </dl>
+          <div class="ox-acts">
+            <a class="ox-btn ox-btn--pri" href="tel:+918179490909"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5 6.6 5.6 5.2 6.8a8 8 0 0 0 4 4l1.2-1.4 3.1 1.4-.5 2.3c-.1.4-.5.7-1 .7A11.5 11.5 0 0 1 2.2 3.4c0-.5.3-.9.7-1Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg> +91 81794 90909</a>
+            <a class="ox-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Orbit%20by%20Aurobindo%20Realty%2C%20Knowledge%20City%20Road%2C%20Hyderabad%2C%20Telangana%20500081%2C%20India" rel="noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.4 4.5-8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 8 4.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg> Directions<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+            <button class="ox-btn ox-copy" type="button" data-copy="Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad, Telangana 500081, India">{{copy}}<span class="lbl">Copy address</span></button>
+          </div>
+        </div>
       </article>
     </div>
+
+    <aside class="ox-us" id="office-us" data-office="us" data-reveal>
+      <figure class="ox-us-art">{{pv_story_us}}</figure>
+      <div class="ox-us-txt">
+        <p class="ox-k"><span class="ox-tag ox-tag--dash">Entering</span></p>
+        <h2 class="ox-us-h">United States <span>No office yet.</span></h2>
+        <p>We are entering the US market with the same company name and the same products.</p>
+      </div>
+      <a class="btn btn--ghost" href="/contact?office=us#enquiry">US inquiries <span class="ico">{{arrow}}</span></a>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="hours" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Working hours</p>
+        <h2 class="h2" data-split>When you can reach all three offices.</h2>
+      </div>
+      <p class="lede" data-reveal>Times are shown in your own time zone. Offices work Monday to Friday.</p>
+    </div>
+    <div class="ox-reach">
+      <div class="om" data-reveal>{{pv_office_map}}</div>
+      {{pv_office_hours}}
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section" id="companies" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Check us</p>
+        <h2 class="h2" data-split>The companies behind each office.</h2>
+      </div>
+      <p class="lede" data-reveal>Each company is on a public register. Use the numbers below to look us up yourself.</p>
+    </div>
+    {{pv_reg}}
+    <p class="table-more" data-reveal><a class="link-arrow" href="/about#companies">Registration dates and full details {{arrow}}</a></p>
   </div>
 </section>
 
 <section class="section" data-theme="dark">
   <div class="wrap">
-    <div class="cta-panel cta cta--art">
+    <div class="cta-panel cta cta--routes">
       <div class="glow" aria-hidden="true"></div>
-      {{pv_cta_art}}
       <p class="eyebrow">Contact</p>
       <h2 class="h2" data-split>Not sure which office to contact?</h2>
       <p class="lede" data-reveal>Write to us and we'll route your message to the right team.</p>
       <div class="btn-row" data-reveal>
-        <a class="btn" href="/contact" data-magnetic>Contact us <span class="ico">{{arrow}}</span></a>
+        <a class="btn" href="/contact#enquiry" data-magnetic>Contact us <span class="ico">{{arrow}}</span></a>
+        <a class="btn btn--ghost" href="mailto:experts@newforceltd.com">experts@newforceltd.com</a>
       </div>
     </div>
   </div>

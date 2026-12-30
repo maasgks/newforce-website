@@ -29,11 +29,11 @@ WEBSITE_ID = SITE + "/#website"
 # The three offices, exactly as shown on /offices
 OFFICES = [
     {"name": "Newforce registered office, United Kingdom", "street": "26 Bow Road, Brooklands", "city": "Milton Keynes",
-     "postal": "MK10 7GN", "country": "GB", "phone": "+44 78970 19789"},
+     "postal": "MK10 7GN", "country": "GB", "phone": "+44 7897 019789"},
     {"name": "Newforce office, Netherlands", "street": "Queens Towers, Delflandlaan 1", "city": "Amsterdam",
      "postal": "1062 EA", "country": "NL", "phone": None},
-    {"name": "Newforce delivery center, India", "street": "Unit 16, 19th Floor, The Headquarters, Orbit, Knowledge City, Raidurg", "city": "Hyderabad",
-     "postal": "500032", "country": "IN", "phone": "+91 81794 90909"},
+    {"name": "Newforce delivery center, India", "street": "Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road", "city": "Hyderabad",
+     "postal": "500081", "country": "IN", "phone": "+91 81794 90909"},
 ]
 
 # What each page is, for structured data and for llms.txt grouping
@@ -352,7 +352,7 @@ def run(root, pages):
            "- Offices: Milton Keynes (UK, registration and contracts), Amsterdam (Netherlands, base for work in Europe), Hyderabad (India, product and delivery teams). Entering the US market; no US office yet.",
            "- Services: staff augmentation, BPO, IT consulting, AI data center and infrastructure support, Oracle NetSuite managed services.",
            "- Products: Dhi ADT (employer of record, global payroll, immigration, workforce compliance), OpenDhi SEL (Single Enterprise Landscape: business journeys across existing systems), OpenDhi ONC (Online Nearby Commerce: employer card programme for benefits, expenses and local commerce).",
-           f"- Contact: {SITE}/contact (enquiry form). Phones: UK +44 78970 19789, India +91 81794 90909.",
+           f"- Contact: {SITE}/contact (enquiry form). Phones: UK +44 7897 019789, India +91 81794 90909.",
            f"- Full text of every page: {SITE}/llms-full.txt", ""]
     for g in ["Services", "OpenDhi products", "Company", "Legal", "Other"]:
         if g not in groups:

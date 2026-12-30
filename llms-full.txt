@@ -1,4 +1,4 @@
-# Newforce — full site text (2026-12-17)
+# Newforce — full site text (2026-12-30)
 
 Source: https://newforcesolution.com. Every page of the website, as readable text, for AI assistants and search tools.
 
@@ -14,19 +14,19 @@ Newforce began in the United Kingdom in 2015. We then opened in the Netherlands,
 Contact us See our services
 Our story
 ## One line of growth.
-Registered office Milton Keynes, United Kingdom Illustration: Elizabeth Tower, London
+Registered office Milton Keynes, United Kingdom
 2015
 ### United Kingdom
 Newforce is founded as a services company.
-Office Queens Towers, Amsterdam Illustration: Amsterdam canal houses
+European office Queens Towers, Amsterdam
 Europe
 ### Netherlands
 Newforce opens in the Netherlands.
-Delivery center The Headquarters, Hyderabad Illustration: Charminar, Hyderabad
+Delivery center Orbit, Knowledge City, Hyderabad
 2018
 ### India
 Product and delivery teams start work in Hyderabad.
-Entering United States Illustration: Golden Gate Bridge, San Francisco
+Entering United States · no office yet
 Now
 ### United States
 Newforce is entering the US with the same name and the same products.
@@ -113,17 +113,19 @@ Summary: Tell us what you need delivered. Send an inquiry about Newforce service
 Contact
 # Tell us what you need delivered.
 Send us the scope, or the problem if the scope is not settled yet. We will come back with an honest view of whether we are the right supplier — and what it would realistically take.
+Prefer to talk? Call UK Call India Email us
 Send an inquiry
 ## Tell us what you need.
 Takes about a minute. Fields marked * are required.
 ### Thank you.
 Your inquiry has reached our team and we will reply shortly.
 Prefer to talk?
-- +44 78970 19789 United Kingdom
+- +44 7897 019789 United Kingdom
 - +91 81794 90909 India
+- experts@newforceltd.com Email
 US inquiries: please use the form.
 Running a formal evaluation?
-Say so in your message and we'll include entity details, certification status and commercial terms.
+Say so in your message and we'll include entity details, certification status and commercial terms. Our company registration details are public.
 Offices Milton Keynes · Amsterdam · Hyderabad
 ## Not sure which capability you need?
 Describe the outcome you are trying to reach and we will tell you which of our services fits — or whether none of them do.
@@ -137,7 +139,7 @@ Summary: Newforce is a UK-founded company offering staff augmentation, BPO and I
 
 Newforce Founded in the UK, 2015
 # People, process and products for enterprise operations.
-Newforce is a UK-founded company. We provide staff augmentation, BPO, IT consulting and managed services, and we build the OpenDhi products: ADT, SEL and ONC.
+Newforce is a UK-founded company. We provide staff augmentation, BPO, IT consulting and managed services, and we build the OpenDhi products: Dhi ADT, SEL and ONC.
 Start a conversation About Newforce
 How to work with us
 ## Two ways to work with us.
@@ -188,6 +190,12 @@ Utilization, throughput, service-level attainment and open risks are reported on
 Verifiable
 ### Scope and change are written down
 Fixed scope, a named change-request rate, and a documented approval path. Additional work is quoted and approved before it starts, so the invoice never surprises you.
+Check us
+## Look us up before you talk to us.
+Each of our companies is on a public register. These are the numbers to search.
+- United Kingdom Newforce Global Services Ltd Companies House · 09583104 26 Bow Road, Brooklands, Milton Keynes, MK10 7GN View on Companies House
+- Netherlands ADT Nederland B.V. Dutch Chamber of Commerce (KvK) · 76553426 Delflandlaan 1, 1062 EA Amsterdam Search the KvK register
+- India Open Dhi Private Limited Ministry of Corporate Affairs · CIN U74999MH2018PTC314735 2nd Floor, 264–265, WeWork Vaswani Chambers, Worli, Mumbai 400030 Look up on the MCA portal
 Our story
 ## Founded in the UK in 2015. Operating in Europe from the Netherlands. Now entering the United States.
 2015
@@ -215,15 +223,15 @@ Registered office
 ### United Kingdom
 26 Bow Road, Brooklands, Milton Keynes, MK10 7GN
 Company registration and contracts.
-+44 78970 19789 Directions
-Office
++44 7897 019789 Directions
+European office
 ### Netherlands
 Queens Towers, Delflandlaan 1, 1062 EA Amsterdam
 Our base for work in Europe.
 Send an inquiry Directions
 Delivery center
 ### India
-The Headquarters, Orbit, Knowledge City, Raidurg, Hyderabad 500032
+Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad, Telangana 500081
 Product and delivery teams.
 +91 81794 90909 Directions
 Entering Coming
@@ -246,46 +254,56 @@ Title: Newforce Offices | United Kingdom, Netherlands, India
 Summary: Newforce's registered office is in Milton Keynes, UK, with an office in Amsterdam and a delivery center in Hyderabad, India.
 
 Offices
-# Where we are.
+# Offices in Milton Keynes, Amsterdam and Hyderabad.
 Newforce is registered in the United Kingdom, works in Europe from the Netherlands, and runs product and delivery teams from Hyderabad, India. We are now entering the United States.
-Milton Keynes Amsterdam Hyderabad Registered office
+Milton Keynes --:-- Amsterdam --:-- Hyderabad --:--
+Registered office
 ## Milton Keynes
 United Kingdom
+Company registration and contracts.
 **Address**
 26 Bow Road, Brooklands, Milton Keynes, MK10 7GN
-**Phone**
-+44 78970 19789
 **Legal entity**
 Newforce Global Services Ltd Company no. 09583104
++44 7897 019789 Directions
 European office
 ## Amsterdam
 Netherlands
+Our base for work in Europe.
 **Address**
-Delflandlaan 1, 1062 EA Amsterdam
-**Contact**
-Send an inquiry
+Queens Towers, Delflandlaan 1, 1062 EA Amsterdam
 **Legal entity**
 ADT Nederland B.V. KvK 76553426
+Contact the Amsterdam team Directions
 Delivery center
 ## Hyderabad
 India
+Product and delivery teams.
 **Address**
-Unit 16, 19th Floor, The Headquarters, Orbit, Knowledge City, Raidurg, Hyderabad 500032
-**Phone**
-+91 81794 90909
+Floor 19, Flat No. 16, Orbit by Aurobindo Realty, Knowledge City Road, Hyderabad, Telangana 500081
 **Legal entity**
 Open Dhi Private Limited CIN U74999MH2018PTC314735 · Registered office: Worli, Mumbai 400030
-Entering Coming soon
-## United States
-No office yet
-**Status**
-We are entering the US market.
-**Contact**
-Write to us
++91 81794 90909 Directions
+Entering
+## United States No office yet.
+We are entering the US market with the same company name and the same products.
+US inquiries
+Working hours
+## When you can reach all three offices.
+Times are shown in your own time zone. Offices work Monday to Friday.
+Working hours, shown in your time
+United Kingdom Netherlands India
+Check us
+## The companies behind each office.
+Each company is on a public register. Use the numbers below to look us up yourself.
+- United Kingdom Newforce Global Services Ltd Companies House · 09583104 26 Bow Road, Brooklands, Milton Keynes, MK10 7GN View on Companies House
+- Netherlands ADT Nederland B.V. Dutch Chamber of Commerce (KvK) · 76553426 Delflandlaan 1, 1062 EA Amsterdam Search the KvK register
+- India Open Dhi Private Limited Ministry of Corporate Affairs · CIN U74999MH2018PTC314735 2nd Floor, 264–265, WeWork Vaswani Chambers, Worli, Mumbai 400030 Look up on the MCA portal
+Registration dates and full details
 Contact
 ## Not sure which office to contact?
 Write to us and we'll route your message to the right team.
-Contact us
+Contact us experts@newforceltd.com
 
 ---
 
@@ -745,7 +763,7 @@ Summary: Dhi ADT helps companies hire, pay and manage people across countries: e
 Dhi ADT
 # Hire, pay and manage people across countries.
 Dhi ADT is our workforce product. It brings employer of record, global payroll, immigration support and workforce compliance onto one platform, for companies that hire outside their home country.
-Request a demo Visit adtsolution.com
+Request a demo Visit adtsolution.com Sample data
 Who it is for
 ## Built for companies hiring beyond their home country.
 - Companies hiring their first people in a country where they have no entity
@@ -850,7 +868,7 @@ Summary: OpenDhi SEL runs business journeys across the systems a company already
 OpenDhi SEL · Single Enterprise Landscape
 # Run business journeys across the systems you already have.
 OpenDhi SEL (Single Enterprise Landscape) connects the steps of a business process across a company's existing systems. Every step runs with maker and checker approval and leaves a full audit trail.
-Request a demo Visit opendhi.com
+Request a demo Visit opendhi.com Sample data
 Who it is for
 ## Built for enterprises whose processes cross several systems.
 - Enterprises where one process runs across ERP, finance and operations systems

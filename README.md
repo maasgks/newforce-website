@@ -16,6 +16,8 @@ assets/vendor/          GSAP 3.15 (+ScrollTrigger, SplitText) and Lenis 1.3, sel
 assets/fonts/           Geist and Geist Mono (SIL Open Font License), self-hosted
 assets/img/             logo (colour + white) and favicon
 assets/video/           product videos go here (see assets/video/README.md)
+_src/partials/pv-story-*.html, pv-iso-dc.html   isometric illustrations (generated SVG)
+_src/partials/pv-viz-*.html                    service-page hero visuals ("Example" cards)
 _src/                   the source the pages are built from (do not deploy)
 PENDING-SIGNOFF.md      everything still waiting for confirmation
 ```
