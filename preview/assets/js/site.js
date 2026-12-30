@@ -923,18 +923,6 @@
     window.addEventListener("resize", update);
   })();
 
-  // About story scenes: the layered diorama leans toward the pointer (it sways by itself otherwise)
-  if (!reduced && window.matchMedia("(hover: hover)").matches) $$("[data-s3d]").forEach(function (box) {
-    var frame = box.parentElement, host = box.closest(".story-art") || frame, raf = 0, nx = 0, ny = 0;
-    var apply = function () { raf = 0; frame.style.setProperty("--px", nx.toFixed(3)); frame.style.setProperty("--py", ny.toFixed(3)); };
-    host.addEventListener("pointermove", function (e) {
-      var r = frame.getBoundingClientRect();
-      nx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); ny = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
-      frame.classList.add("is-live"); if (!raf) raf = requestAnimationFrame(apply);
-    });
-    host.addEventListener("pointerleave", function () { frame.classList.remove("is-live"); frame.style.removeProperty("--px"); frame.style.removeProperty("--py"); });
-  });
-
   // Looping illustrations only animate while they are on screen
   if ("IntersectionObserver" in window) {
     var loopIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-offscreen", !e.isIntersecting); }); }, { rootMargin: "80px" });
