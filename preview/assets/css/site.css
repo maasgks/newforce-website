@@ -3355,3 +3355,24 @@ html.reduced .story-art .frame, html.reduced .s3d * { animation: none !important
 html.reduced .s3d .s3-star { animation: none !important; }
 .s3-night-off { transition: opacity 1.2s ease; }
 .s3d[data-phase="night"] .s3-night-off { opacity: 0; }     /* fewer people and less traffic at night */
+
+/* Contact form: compact top (31 Dec 2026). "Talk to us" now lands on the card itself, and the
+   heading and topic chips take less height, so name, email and "What do you need?" show on arrival. */
+.form-card.fx { scroll-margin-top: 92px; }
+@media (min-width: 761px) {
+  .form-card.fx { padding-top: clamp(24px, 2.4vw, 32px); }
+  .fx-head { margin-bottom: 14px; }
+  .fx-head .eyebrow { margin-bottom: 8px; }
+  .fx-title { font-size: clamp(26px, 2.4vw, 32px); }
+  .fx-sub { margin-top: 4px; font-size: 14px; }
+  .fx-form { gap: 16px; }
+  .fx-lbl, .fx-row--inline .fx-lbl { margin-bottom: 6px; }
+  .fx-topics { gap: 6px; }
+  .fx-topics .fx-chips { gap: 6px; }
+  .fx-topics .fx-chip span { min-height: 32px; padding: 4px 12px; font-size: 13.5px; }
+  .fx-tgroup { grid-template-columns: 132px minmax(0, 1fr); }
+  .fx-tname { white-space: nowrap; }
+  .fx-tname { padding-top: 9px; }
+  .fx-grid { gap: 14px; }
+  .fx-field { margin-top: 26px; }
+}

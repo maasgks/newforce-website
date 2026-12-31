@@ -1549,3 +1549,25 @@
     if ("ResizeObserver" in window) new ResizeObserver(set).observe(band); else window.addEventListener("resize", set);
   });
 })();
+
+/* Land hash links (e.g. "Talk to us" -> /contact#enquiry) on the target itself, after the page
+   has settled, so the form is not left half a screen down by content that loads above it. */
+(function () {
+  var touched = false;
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { touched = true; }, { passive: true, once: true });
+  });
+  function land() {
+    var id = location.hash, t;
+    if (!id || id.length < 2) return;
+    try { t = document.querySelector(id); } catch (e) { return; }
+    if (!t) return;
+    var m = parseFloat(getComputedStyle(t).scrollMarginTop) || 92;
+    window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - m));
+  }
+  window.addEventListener("load", function () {
+    setTimeout(function () { if (!touched) land(); }, 80);
+    setTimeout(function () { if (!touched) land(); }, 700);
+  });
+  window.addEventListener("hashchange", function () { setTimeout(land, 0); });
+})();
